@@ -177,6 +177,7 @@
     .ns-sticky.l0 { border-radius: 4px; box-shadow: 0 8px 18px rgba(69,26,3,0.22); }
     .ns-sticky.l1 { border-radius: 3px; box-shadow: 2px 5px 10px rgba(69,26,3,0.16); }
     .ns-sticky.l2, .ns-sticky.l3 { border-radius: 2px; box-shadow: 1px 3px 7px rgba(69,26,3,0.12); }
+    .mm-node.skinned::before { display: none !important; }
     .ns-sticky.l0::before, .ns-sticky.l1::before {
       content: ''; position: absolute; top: -6px; left: 50%; transform: translateX(-50%);
       width: 28px; height: 10px; border-radius: 2px;
@@ -1210,30 +1211,266 @@ img,video{max-width:100%;height:auto}
       nBg: o.card, rBg: o.root, rTxt: lum(o.root) > 150 ? '#0f172a' : '#ffffff', rBdr: o.rb || o.root });
     const THEMES = [
       mkTheme({ id:'studio', name:'모던 스튜디오', cat:'고대비', desc:'깔끔한 기본 · 도트 배경 · 테이퍼 곡선', bg:'#f8fafc', card:'#ffffff', txt:'#0f172a', accent:'#2563eb', pal:['#2563eb','#059669','#d97706','#7c3aed','#e11d48','#0891b2'], root:'#0f172a', pat:'dots', patC:'#cbd5e1', br:'tapered' }),
-      mkTheme({ id:'paper', name:'페이퍼 인디고', cat:'고대비', desc:'흰 종이에 인디고 포인트 · 밑줄 카드', bg:'#ffffff', card:'#f8fafc', txt:'#1e1b4b', accent:'#4f46e5', pal:['#4f46e5','#0ea5e9','#10b981','#f59e0b','#ec4899','#8b5cf6'], root:'#4f46e5', ns:'underline' }),
-      mkTheme({ id:'nordic', name:'북유럽 미니멀', cat:'고대비', desc:'따뜻한 아이보리 · 차분한 어스 톤', bg:'#faf8f5', card:'#ffffff', txt:'#292524', accent:'#b45309', pal:['#b45309','#3f6212','#334155','#9f1239','#0f766e','#6b21a8'], root:'#292524' }),
+      mkTheme({ id:'paper', name:'페이퍼 인디고', cat:'고대비', desc:'줄 노트 · 여백선 · 클립 꽂은 인덱스 카드', bg:'#ffffff', card:'#f8fafc', txt:'#1e1b4b', accent:'#4f46e5', pal:['#4f46e5','#0ea5e9','#10b981','#f59e0b','#ec4899','#8b5cf6'], root:'#4f46e5', ns:'underline' }),
+      mkTheme({ id:'nordic', name:'북유럽 미니멀', cat:'고대비', desc:'리넨 질감 · 어스 톤 띠 카드', bg:'#faf8f5', card:'#ffffff', txt:'#292524', accent:'#b45309', pal:['#b45309','#3f6212','#334155','#9f1239','#0f766e','#6b21a8'], root:'#292524' }),
       mkTheme({ id:'highcontrast', name:'고대비 포커스', cat:'고대비', desc:'최고 시안성 · 굵은 외곽선 · 직각선', bg:'#ffffff', card:'#ffffff', txt:'#000000', accent:'#000000', pal:['#000000','#1d4ed8','#b91c1c','#047857','#6d28d9','#9a3412'], root:'#000000', ns:'highcontrast', br:'orthogonal', cs:'comic', bs:'pixel' }),
       mkTheme({ id:'midnight', name:'미드나이트', cat:'고대비', desc:'눈이 편한 다크 · 인디고 포인트', dark:true, bg:'#0f172a', card:'#1e293b', txt:'#f1f5f9', accent:'#6366f1', pal:['#818cf8','#34d399','#fbbf24','#f472b6','#38bdf8','#fb923c'], root:'#4338ca', rb:'#818cf8', pat:'dots', patC:'#334155', br:'tapered', cs:'terminal', bs:'nebula' }),
-      mkTheme({ id:'notebook', name:'모눈 공책', cat:'학습·노트', desc:'모눈 종이 · 형광펜 영역 · 포스트잇 설명', bg:'#fffdf7', card:'#ffffff', txt:'#1e293b', accent:'#1d4ed8', pal:['#1d4ed8','#15803d','#b45309','#be123c','#6d28d9','#0f766e'], root:'#1e3a8a', pat:'graph', patC:'#bfdbfe', ns:'underline', cs:'sticky', bs:'highlighter', ar:'sketch' }),
-      mkTheme({ id:'chalkboard', name:'칠판 분필', cat:'학습·노트', desc:'교실 흑판 · 분필 점선 · 분필 말풍선', dark:true, bg:'#1b3b2b', card:'#204533', txt:'#f8fafc', accent:'#eab308', pal:['#fde047','#7dd3fc','#fda4af','#86efac','#fdba74','#d8b4fe'], root:'#2d5a43', rb:'#fde047', pat:'chalk', patC:'rgba(255,255,255,0.09)', ns:'chalk', br:'dashed', font:"'Gaegu','Noto Sans KR',cursive", cs:'chalk', bs:'chalk', ar:'chalk' }),
-      mkTheme({ id:'scrapbook', name:'크래프트 메모', cat:'학습·노트', desc:'크래프트지 · 포스트잇 카드 · 스티치 선', bg:'#f4ece1', card:'#fffdf8', txt:'#292524', accent:'#78350f', pal:['#b91c1c','#0f766e','#1d4ed8','#a16207','#7e22ce','#3f6212'], root:'#78350f', pat:'cork', patC:'#dccbb6', ns:'sticky', br:'dashed', font:"'Jua','Noto Sans KR',sans-serif", cs:'sticky', bs:'kraft', ar:'sketch' }),
+      mkTheme({ id:'notebook', name:'모눈 공책', cat:'학습·노트', desc:'모눈 종이 · 마스킹테이프 · 형광펜 밑줄', bg:'#fffdf7', card:'#ffffff', txt:'#1e293b', accent:'#1d4ed8', pal:['#1d4ed8','#15803d','#b45309','#be123c','#6d28d9','#0f766e'], root:'#1e3a8a', pat:'graph', patC:'#bfdbfe', ns:'underline', cs:'sticky', bs:'highlighter', ar:'sketch' }),
+      mkTheme({ id:'chalkboard', name:'칠판 분필', cat:'학습·노트', desc:'나무 테 칠판 · 분필 점선 카드', dark:true, bg:'#1b3b2b', card:'#204533', txt:'#f8fafc', accent:'#eab308', pal:['#fde047','#7dd3fc','#fda4af','#86efac','#fdba74','#d8b4fe'], root:'#2d5a43', rb:'#fde047', pat:'chalk', patC:'rgba(255,255,255,0.09)', ns:'chalk', br:'dashed', font:"'Gaegu','Noto Sans KR',cursive", cs:'chalk', bs:'chalk', ar:'chalk' }),
+      mkTheme({ id:'scrapbook', name:'크래프트 메모', cat:'학습·노트', desc:'크래프트지 · 압정 꽂은 포스트잇 · 테이프', bg:'#f4ece1', card:'#fffdf8', txt:'#292524', accent:'#78350f', pal:['#b91c1c','#0f766e','#1d4ed8','#a16207','#7e22ce','#3f6212'], root:'#78350f', pat:'cork', patC:'#dccbb6', ns:'sticky', br:'dashed', font:"'Jua','Noto Sans KR',sans-serif", cs:'sticky', bs:'kraft', ar:'sketch' }),
       mkTheme({ id:'editorial', name:'신문 에디토리얼', cat:'학습·노트', desc:'세리프 · 이중선 · 인용구 말풍선', bg:'#f8f6f0', card:'#fdfcf8', txt:'#1c1917', accent:'#1c1917', pal:['#1c1917','#991b1b','#1e3a8a','#14532d','#78350f','#4c1d95'], root:'#1c1917', pat:'cols', patC:'#e7e5e4', ns:'seal', br:'double', font:"'Nanum Myeongjo',serif", cs:'scroll', bs:'double' }),
-      mkTheme({ id:'hanji', name:'한지 먹빛', cat:'학습·노트', desc:'한지 질감 · 붉은 낙관 · 두루마리 말풍선', bg:'#f7f2e7', card:'#fcf9f2', txt:'#1c1917', accent:'#991b1b', pal:['#991b1b','#1e3a5f','#3f6212','#78350f','#581c87','#115e59'], root:'#991b1b', pat:'fiber', patC:'#d6ccb8', decor:'hanji', ns:'seal', br:'double', font:"'Nanum Myeongjo',serif", cs:'scroll', bs:'double' }),
-      mkTheme({ id:'botanical', name:'숲속 보태니컬', cat:'자연·감성', desc:'차분한 초록 · 잎사귀 · 구름 영역', bg:'#f3f7f1', card:'#ffffff', txt:'#14532d', accent:'#15803d', pal:['#15803d','#0f766e','#a16207','#4d7c0f','#0369a1','#b45309'], root:'#14532d', pat:'dots', patC:'#bbf7d0', decor:'botanical', ns:'leaf', br:'tapered', font:"'Gowun Batang',serif", cs:'ribbon', bs:'cloud' }),
-      mkTheme({ id:'sakura', name:'봄날 벚꽃', cat:'자연·감성', desc:'벚꽃 핑크 · 수채 번짐 · 리본 말풍선', bg:'#fff5f7', card:'#ffffff', txt:'#4c0519', accent:'#be185d', pal:['#be185d','#9333ea','#0f766e','#c2410c','#1d4ed8','#a21caf'], root:'#9d174d', pat:'dots', patC:'#fbcfe8', decor:'watercolor', ns:'leaf', br:'tapered', font:"'Gowun Batang',serif", cs:'ribbon', bs:'cloud' }),
-      mkTheme({ id:'ocean', name:'오션 웨이브', cat:'자연·감성', desc:'물결 배경 · 웨이브 연결선 · 구름 말풍선', bg:'#f0f9ff', card:'#ffffff', txt:'#0c4a6e', accent:'#0284c7', pal:['#0369a1','#0d9488','#e11d48','#2563eb','#0284c7','#c2410c'], root:'#0c4a6e', pat:'waves', patC:'#bae6fd', br:'wavy', cs:'cloud', bs:'cloud' }),
-      mkTheme({ id:'sunset', name:'노을 코랄', cat:'자연·감성', desc:'따뜻한 노을빛 · 구름 영역', bg:'#fff7ed', card:'#ffffff', txt:'#431407', accent:'#c2410c', pal:['#ea580c','#db2777','#7c3aed','#0d9488','#ca8a04','#2563eb'], root:'#9a3412', pat:'dots', patC:'#fed7aa', cs:'cloud', bs:'cloud' }),
-      mkTheme({ id:'lavender', name:'라벤더 안개', cat:'자연·감성', desc:'은은한 보라 · 부드러운 곡선', bg:'#faf5ff', card:'#ffffff', txt:'#3b0764', accent:'#7e22ce', pal:['#7e22ce','#db2777','#2563eb','#0d9488','#d97706','#4f46e5'], root:'#581c87', pat:'dots', patC:'#e9d5ff', br:'tapered', cs:'ribbon', bs:'cloud' }),
-      mkTheme({ id:'mint', name:'민트 프레시', cat:'자연·감성', desc:'산뜻한 민트 · 깔끔한 카드', bg:'#f0fdfa', card:'#ffffff', txt:'#134e4a', accent:'#0f766e', pal:['#0f766e','#0284c7','#7c3aed','#d97706','#e11d48','#65a30d'], root:'#115e59', pat:'dots', patC:'#99f6e4' }),
-      mkTheme({ id:'blueprint', name:'건축 블루프린트', cat:'과학·테크', desc:'CAD 도면 격자 · 직교선 · 기술 태그', dark:true, bg:'#0c3b66', card:'#0f4c81', txt:'#f0f9ff', accent:'#0284c7', pal:['#7dd3fc','#fde047','#5eead4','#f9a8d4','#c4b5fd','#fdba74'], root:'#082f49', rb:'#7dd3fc', pat:'blueprint', patC:'rgba(186,230,253,0.18)', decor:'blueprint', ns:'chamfer', br:'orthogonal', cs:'terminal', bs:'blueprint' }),
-      mkTheme({ id:'cosmos', name:'우주 성운', cat:'과학·테크', desc:'별자리 밤하늘 · 성운 영역 · 점선 화살표', dark:true, bg:'#0b1026', card:'#171f42', txt:'#f8fafc', accent:'#6366f1', pal:['#38bdf8','#c084fc','#fbbf24','#34d399','#fb7185','#818cf8'], root:'#312e81', rb:'#818cf8', pat:'stars', patC:'rgba(224,231,255,0.5)', decor:'cosmos', cs:'terminal', bs:'nebula', ar:'dotted' }),
-      mkTheme({ id:'cyber', name:'사이버 회로판', cat:'과학·테크', desc:'PCB 회로 · 45° 배선 · 터미널 말풍선', dark:true, bg:'#09151d', card:'#102533', txt:'#ecfeff', accent:'#0891b2', pal:['#22d3ee','#34d399','#fbbf24','#f472b6','#a78bfa','#fb923c'], root:'#0e7490', rb:'#22d3ee', pat:'blueprint', patC:'rgba(34,211,238,0.12)', ns:'chamfer', br:'circuit', cs:'terminal', bs:'blueprint' }),
-      mkTheme({ id:'science', name:'과학 실험실', cat:'과학·테크', desc:'육각 분자 패턴 · 직선 결합 · 실험 태그', bg:'#f3fbfa', card:'#ffffff', txt:'#134e4a', accent:'#0f766e', pal:['#0f766e','#2563eb','#7c3aed','#d97706','#be123c','#0369a1'], root:'#115e59', pat:'hex', patC:'#ccfbf1', decor:'science', ns:'hex', br:'straight', cs:'lab', bs:'blueprint' }),
-      mkTheme({ id:'pixel', name:'픽셀 아케이드', cat:'창의·일러스트', desc:'픽셀 격자 · 직각선 · RPG 대화창', bg:'#eef2ff', card:'#ffffff', txt:'#1e1b4b', accent:'#4f46e5', pal:['#4f46e5','#db2777','#059669','#d97706','#0284c7','#dc2626'], root:'#312e81', pat:'graph', patC:'#c7d2fe', font:"'Do Hyeon','Noto Sans KR',sans-serif", ns:'pixel', br:'orthogonal', cs:'rpg', bs:'pixel' }),
-      mkTheme({ id:'comic', name:'코믹 팝아트', cat:'창의·일러스트', desc:'하프톤 망점 · 진한 만화선 · 팝 말풍선', bg:'#fffbeb', card:'#ffffff', txt:'#111827', accent:'#dc2626', pal:['#dc2626','#2563eb','#16a34a','#9333ea','#ea580c','#0284c7'], root:'#facc15', rb:'#111827', pat:'halftone', patC:'#fde68a', font:"'Jua','Noto Sans KR',sans-serif", ns:'comic', cs:'comic', bs:'pixel' }),
-      mkTheme({ id:'origami', name:'종이접기 오리가미', cat:'창의·일러스트', desc:'삼각 접힘 배경 · 접힌 모서리 · 직선 가지', bg:'#f7f8fc', card:'#ffffff', txt:'#0f172a', accent:'#e11d48', pal:['#e11d48','#2563eb','#0d9488','#d97706','#7c3aed','#059669'], root:'#1e293b', pat:'tri', patC:'#e2e8f0', ns:'fold', br:'straight', cs:'lab', bs:'dashed' })
+      mkTheme({ id:'hanji', name:'한지 먹빛', cat:'학습·노트', desc:'한지 · 먹 번짐 · 붓 획 밑줄 · 붉은 낙관', bg:'#f7f2e7', card:'#fcf9f2', txt:'#1c1917', accent:'#991b1b', pal:['#991b1b','#1e3a5f','#3f6212','#78350f','#581c87','#115e59'], root:'#991b1b', pat:'fiber', patC:'#d6ccb8', decor:'hanji', ns:'seal', br:'double', font:"'Nanum Myeongjo',serif", cs:'scroll', bs:'double' }),
+      mkTheme({ id:'botanical', name:'숲속 보태니컬', cat:'자연·감성', desc:'초록 빛 · 잎사귀 장식 카드', bg:'#f3f7f1', card:'#ffffff', txt:'#14532d', accent:'#15803d', pal:['#15803d','#0f766e','#a16207','#4d7c0f','#0369a1','#b45309'], root:'#14532d', pat:'dots', patC:'#bbf7d0', decor:'botanical', ns:'leaf', br:'tapered', font:"'Gowun Batang',serif", cs:'ribbon', bs:'cloud' }),
+      mkTheme({ id:'sakura', name:'봄날 벚꽃', cat:'자연·감성', desc:'흩날리는 꽃잎 · 벚꽃 장식 카드', bg:'#fff5f7', card:'#ffffff', txt:'#4c0519', accent:'#be185d', pal:['#be185d','#9333ea','#0f766e','#c2410c','#1d4ed8','#a21caf'], root:'#9d174d', pat:'dots', patC:'#fbcfe8', decor:'watercolor', ns:'leaf', br:'tapered', font:"'Gowun Batang',serif", cs:'ribbon', bs:'cloud' }),
+      mkTheme({ id:'ocean', name:'오션 웨이브', cat:'자연·감성', desc:'바다 그라데이션 · 물방울 · 물결 카드', bg:'#f0f9ff', card:'#ffffff', txt:'#0c4a6e', accent:'#0284c7', pal:['#0369a1','#0d9488','#e11d48','#2563eb','#0284c7','#c2410c'], root:'#0c4a6e', pat:'waves', patC:'#bae6fd', br:'wavy', cs:'cloud', bs:'cloud' }),
+      mkTheme({ id:'sunset', name:'노을 코랄', cat:'자연·감성', desc:'노을 그라데이션 · 지는 해 · 코랄 띠 카드', bg:'#fff7ed', card:'#ffffff', txt:'#431407', accent:'#c2410c', pal:['#ea580c','#db2777','#7c3aed','#0d9488','#ca8a04','#2563eb'], root:'#9a3412', pat:'dots', patC:'#fed7aa', cs:'cloud', bs:'cloud' }),
+      mkTheme({ id:'lavender', name:'라벤더 안개', cat:'자연·감성', desc:'보랏빛 안개 · 은은한 빛 번짐 · 반짝이', bg:'#faf5ff', card:'#ffffff', txt:'#3b0764', accent:'#7e22ce', pal:['#7e22ce','#db2777','#2563eb','#0d9488','#d97706','#4f46e5'], root:'#581c87', pat:'dots', patC:'#e9d5ff', br:'tapered', cs:'ribbon', bs:'cloud' }),
+      mkTheme({ id:'mint', name:'민트 프레시', cat:'자연·감성', desc:'사선 줄무늬 · 둥근 알약 카드', bg:'#f0fdfa', card:'#ffffff', txt:'#134e4a', accent:'#0f766e', pal:['#0f766e','#0284c7','#7c3aed','#d97706','#e11d48','#65a30d'], root:'#115e59', pat:'dots', patC:'#99f6e4' }),
+      mkTheme({ id:'blueprint', name:'건축 블루프린트', cat:'과학·테크', desc:'도면 격자 · 모서리 치수 표시 · 빛나는 선', dark:true, bg:'#0c3b66', card:'#0f4c81', txt:'#f0f9ff', accent:'#0284c7', pal:['#7dd3fc','#fde047','#5eead4','#f9a8d4','#c4b5fd','#fdba74'], root:'#082f49', rb:'#7dd3fc', pat:'blueprint', patC:'rgba(186,230,253,0.18)', decor:'blueprint', ns:'chamfer', br:'orthogonal', cs:'terminal', bs:'blueprint' }),
+      mkTheme({ id:'cosmos', name:'우주 성운', cat:'과학·테크', desc:'성운 그라데이션 · 별빛 · 빛나는 카드와 선', dark:true, bg:'#0b1026', card:'#171f42', txt:'#f8fafc', accent:'#6366f1', pal:['#38bdf8','#c084fc','#fbbf24','#34d399','#fb7185','#818cf8'], root:'#312e81', rb:'#818cf8', pat:'stars', patC:'rgba(224,231,255,0.5)', decor:'cosmos', cs:'terminal', bs:'nebula', ar:'dotted' }),
+      mkTheme({ id:'cyber', name:'사이버 회로판', cat:'과학·테크', desc:'네온 발광 카드 · 45° 회로 배선', dark:true, bg:'#09151d', card:'#102533', txt:'#ecfeff', accent:'#0891b2', pal:['#22d3ee','#34d399','#fbbf24','#f472b6','#a78bfa','#fb923c'], root:'#0e7490', rb:'#22d3ee', pat:'blueprint', patC:'rgba(34,211,238,0.12)', ns:'chamfer', br:'circuit', cs:'terminal', bs:'blueprint' }),
+      mkTheme({ id:'science', name:'과학 실험실', cat:'과학·테크', desc:'육각 분자 무늬 · 원자 아이콘 라벨 카드', bg:'#f3fbfa', card:'#ffffff', txt:'#134e4a', accent:'#0f766e', pal:['#0f766e','#2563eb','#7c3aed','#d97706','#be123c','#0369a1'], root:'#115e59', pat:'hex', patC:'#ccfbf1', decor:'science', ns:'hex', br:'straight', cs:'lab', bs:'blueprint' }),
+      mkTheme({ id:'pixel', name:'픽셀 아케이드', cat:'창의·일러스트', desc:'픽셀 격자 · 색 그림자 블록 카드', bg:'#eef2ff', card:'#ffffff', txt:'#1e1b4b', accent:'#4f46e5', pal:['#4f46e5','#db2777','#059669','#d97706','#0284c7','#dc2626'], root:'#312e81', pat:'graph', patC:'#c7d2fe', font:"'Do Hyeon','Noto Sans KR',sans-serif", ns:'pixel', br:'orthogonal', cs:'rpg', bs:'pixel' }),
+      mkTheme({ id:'comic', name:'코믹 팝아트', cat:'창의·일러스트', desc:'집중선 · 검은 외곽선 가지 · 팝 그림자', bg:'#fffbeb', card:'#ffffff', txt:'#111827', accent:'#dc2626', pal:['#dc2626','#2563eb','#16a34a','#9333ea','#ea580c','#0284c7'], root:'#facc15', rb:'#111827', pat:'halftone', patC:'#fde68a', font:"'Jua','Noto Sans KR',sans-serif", ns:'comic', cs:'comic', bs:'pixel' }),
+      mkTheme({ id:'origami', name:'종이접기 오리가미', cat:'창의·일러스트', desc:'접힌 모서리 · 종이 음영 카드', bg:'#f7f8fc', card:'#ffffff', txt:'#0f172a', accent:'#e11d48', pal:['#e11d48','#2563eb','#0d9488','#d97706','#7c3aed','#059669'], root:'#1e293b', pat:'tri', patC:'#e2e8f0', ns:'fold', br:'straight', cs:'lab', bs:'dashed' })
     ];
     const LEGACY_THEME = { watercolor:'sakura', corkboard:'scrapbook', autumn:'scrapbook', winter:'ocean', blocks:'pixel', honeycomb:'studio' };
+    /* ===== 테마 스킨: 테마마다 배경·카드 재질·장식·선 효과를 따로 디자인 (저장 이미지에도 그대로 나옴) ===== */
+    const relLum = (h) => { const n = parseInt(h.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255].map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }).reduce((s, v, i) => s + v * [0.2126, 0.7152, 0.0722][i], 0); };
+    const cRatio = (a, b) => { const x = relLum(a), y = relLum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+    // 배경과 대비가 부족한 색은 색감은 유지한 채 진하게(밝은 배경) 또는 밝게(어두운 배경) 보정
+    const fitC = (c, bg, min) => {
+      if (!/^#[0-9a-f]{6}$/i.test(c || '') || !/^#[0-9a-f]{6}$/i.test(bg || '')) return c;
+      const to = relLum(bg) < 0.25 ? '#ffffff' : '#000000'; let out = c, t = 0;
+      while (cRatio(out, bg) < min && t < 0.95) { t += 0.05; out = mixHex(c, to, t); }
+      return out;
+    };
+    THEMES.forEach(t => {
+      t.pal = t.pal.map(c => fitC(c, t.bg, 3.6));
+      t.txt = fitC(t.txt, t.card, 7);
+    });
+
+    const LG = (ang, ...st) => `linear-gradient(${ang}deg, ${st.join(', ')})`;
+    const A = hexA;
+    const orn = (x, y, w, h, body, extra = '') => `<svg class="mm-orn" aria-hidden="true" viewBox="0 0 ${w} ${h}" style="position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px;overflow:visible;pointer-events:none;${extra}">${body}</svg>`;
+    // 배경 그라데이션(SVG) — b: [종류, ...색 정지점]
+    const bgLin = (ang, ...stops) => ({ kind: 'lin', ang, stops });
+    const bgRad = (cx, cy, r, ...stops) => ({ kind: 'rad', cx, cy, r, stops });
+
+    const SKINS = {
+      studio: {
+        bg: bgLin(180, '#f8fafc', '#e8edf5'),
+        card: (l, c) => l === 0 ? null : l === 1
+          ? { bg: LG(180, '#ffffff', mixHex('#ffffff', c, 0.1)), bd: `1.5px solid ${A(c, 0.6)}`, sh: `0 12px 24px -12px ${A(c, 0.55)}` }
+          : { bg: '#ffffff', bd: `1.3px solid ${A(c, 0.5)}`, sh: '0 8px 16px -10px rgba(15,23,42,.35)' }
+      },
+      paper: {
+        bg: bgLin(180, '#ffffff', '#f7f7fb'), pat: 'ruled', patC: '#dbe4f3', decor: 'margin',
+        card: (l, c) => l === 0
+          ? { bg: LG(135, '#5b54f0', '#3730a3'), bd: '2px solid #312e81', sh: '5px 5px 0 rgba(49,46,129,.22)', rad: '10px', col: '#ffffff' }
+          : { bg: '#ffffff', bd: '1px solid #d9dde8', bt: `${l === 1 ? 5 : 3}px solid ${c}`, sh: '0 10px 18px -12px rgba(30,27,75,.45)', rad: '4px' },
+        orn: (l, c, w) => l === 1 ? orn(w - 22, -9, 14, 26, `<path d="M4 6 V20 a3 3 0 0 0 6 0 V4 a2 2 0 0 0 -4 0 V18" fill="none" stroke="#64748b" stroke-width="1.6" stroke-linecap="round"/>`) : ''
+      },
+      nordic: {
+        bg: bgLin(180, '#faf8f5', '#efe9df'), pat: 'linen', patC: '#e4dccf',
+        card: (l, c) => l === 0
+          ? { bg: LG(160, '#3a3430', '#1f1b18'), bd: '1px solid #1c1917', sh: '0 16px 30px -14px rgba(41,37,36,.55)', rad: '16px', col: '#faf8f5' }
+          : { bg: '#fffdf9', bd: '1px solid #ddd5c9', bl: `${l === 1 ? 6 : 4}px solid ${c}`, sh: '0 12px 22px -16px rgba(41,37,36,.5)', rad: '12px' }
+      },
+      highcontrast: {
+        card: (l, c) => l === 0 ? null : { bg: '#ffffff', bd: `${l === 1 ? 3 : 2.5}px solid #000000`, bl: `${l === 1 ? 8 : 6}px solid ${c}`, sh: '0 3px 0 #000000' }
+      },
+      midnight: {
+        bg: bgRad(0.25, 0.15, 1.1, '#26306b', '#121937', '#0a0f22'), halo: { k: 5, op: 0.22 },
+        card: (l, c) => l === 0
+          ? { bg: LG(135, '#6366f1', '#4338ca'), bd: '1.5px solid #a5b4fc', sh: '0 0 28px rgba(99,102,241,.6)', col: '#ffffff' }
+          : { bg: LG(160, mixHex('#1e293b', c, l === 1 ? 0.22 : 0.12), '#141c31'), bd: `1.4px solid ${A(c, l === 1 ? 0.85 : 0.65)}`, sh: `0 0 ${l === 1 ? 18 : 12}px ${A(c, 0.35)}` }
+      },
+      notebook: {
+        bg: bgLin(180, '#fffef9', '#fbf7ea'), decor: 'margin',
+        card: (l, c) => l === 0
+          ? { bg: LG(180, '#2747a8', '#1e3a8a'), bd: '2px dashed #bfdbfe', sh: '0 8px 16px -8px rgba(30,58,138,.5)', rad: '6px', col: '#ffffff' }
+          : l === 1 ? { bg: '#ffffff', bd: '1px solid #e2e8f0', sh: '0 8px 14px -10px rgba(30,41,59,.4)', rad: '3px' }
+          : { bg: LG(180, 'rgba(255,255,255,0)', 'rgba(255,255,255,0) 52%', `${A(c, 0.3)} 52%`, `${A(c, 0.3)} 100%`), bd: 'none', bb: `2.5px solid ${c}`, sh: 'none', rad: '2px' },
+        orn: (l, c, w) => l === 1 ? orn(w / 2 - 22, -9, 44, 16, `<rect x="0" y="0" width="44" height="16" fill="${A(c, 0.45)}" transform="rotate(-3 22 8)"/><path d="M6 0 v16 M14 0 v16 M22 0 v16 M30 0 v16 M38 0 v16" stroke="#ffffff" stroke-opacity=".35" stroke-width="3" transform="rotate(-3 22 8)"/>`) : ''
+      },
+      chalkboard: {
+        bg: bgRad(0.5, 0.45, 0.9, '#2c5a43', '#1f4331', '#132a1f'), decor: 'frame', halo: { k: 4, op: 0.12, col: '#ffffff' },
+        card: (l, c) => l === 0
+          ? { bg: 'rgba(255,255,255,0.06)', bd: '3px double #fde047', sh: 'none', col: '#fef9c3' }
+          : { bg: 'rgba(255,255,255,0.05)', bd: `${l === 1 ? 2.4 : 1.8}px dashed ${c}`, sh: 'none', col: '#f8fafc' }
+      },
+      scrapbook: {
+        bg: bgLin(170, '#ecdfc8', '#dccab0'),
+        card: (l, c) => l === 0
+          ? { bg: LG(180, '#8a4318', '#6b2f0f'), bd: '2px dashed #fcd34d', sh: '0 10px 18px -8px rgba(69,26,3,.6)', rad: '6px', col: '#fff7ed' }
+          : l === 1 ? { bg: LG(180, mixHex('#fff8c4', c, 0.06), mixHex('#fdec9a', c, 0.1)), bd: 'none', sh: '3px 10px 12px -6px rgba(69,26,3,.45)', rad: '2px', col: '#292524' }
+          : { bg: '#fffdf8', bd: '1px solid #e7dccb', sh: '1px 6px 9px -5px rgba(69,26,3,.4)', rad: '2px' },
+        orn: (l, c, w) => l === 1 ? orn(w / 2 - 8, -10, 16, 18, `<ellipse cx="8" cy="15" rx="4" ry="1.6" fill="rgba(0,0,0,.25)"/><path d="M8 9 L8 15" stroke="#57534e" stroke-width="1.6"/><circle cx="8" cy="7" r="6" fill="${c}"/><circle cx="6" cy="5" r="2" fill="#ffffff" fill-opacity=".55"/>`)
+          : l >= 2 ? orn(-8, -6, 30, 12, `<rect x="0" y="0" width="30" height="12" fill="rgba(253,230,138,.75)" transform="rotate(-18 15 6)"/>`) : ''
+      },
+      editorial: {
+        bg: bgLin(180, '#f8f6f0', '#f0ece1'),
+        card: (l, c) => l === 0
+          ? { bg: '#1c1917', bd: 'none', bt: '6px solid #1c1917', bb: '3px double #f8f6f0', sh: '0 10px 20px -12px rgba(28,25,23,.6)', rad: '0px', col: '#f8f6f0' }
+          : l === 1 ? { bg: '#fdfcf8', bd: 'none', bt: `3px solid #1c1917`, bb: '1px solid #1c1917', bl: `4px solid ${c}`, sh: '0 8px 16px -14px rgba(28,25,23,.6)', rad: '0px' }
+          : { bg: '#fdfcf8', bd: 'none', bl: `3px solid ${c}`, bb: '1px solid #a8a29e', sh: 'none', rad: '0px' }
+      },
+      hanji: {
+        bg: bgRad(0.5, 0.4, 1, '#faf6ec', '#f1e8d6', '#e6d9bf'), decor: 'ink',
+        card: (l, c) => l === 0
+          ? { bg: LG(150, '#b91c1c', '#7f1d1d'), bd: '3px double #fecaca', sh: '4px 4px 0 rgba(127,29,29,.25)', rad: '4px', col: '#fff7ed' }
+          : { bg: A('#fcf9f2', 0.94), bd: 'none', bl: `${l === 1 ? 4 : 3}px solid ${c}`, sh: '0 10px 18px -14px rgba(28,25,23,.55)', rad: '2px' },
+        orn: (l, c, w, h) => l <= 2 && l > 0 ? orn(4, h - 1, w - 8, 9, `<path d="M0 5 C${w * 0.2} 1, ${w * 0.55} 8, ${w - 8} 3 L${w - 10} 6 C${w * 0.55} 10, ${w * 0.2} 5, 2 7 Z" fill="#1c1917" fill-opacity="${l === 1 ? 0.78 : 0.45}"/>`) : ''
+      },
+      botanical: {
+        bg: bgRad(0.5, 0.3, 1, '#f8fcf5', '#eaf3e4', '#dbe9d3'), decor: 'leaves',
+        card: (l, c) => l === 0 ? null : l === 1
+          ? { bg: LG(180, '#ffffff', '#f0fdf4'), bd: `1.6px solid ${A(c, 0.7)}`, sh: `0 12px 22px -14px ${A(c, 0.6)}` }
+          : { bg: '#ffffff', bd: `1.2px solid ${A(c, 0.55)}`, sh: '0 8px 14px -12px rgba(20,83,45,.45)' },
+        orn: (l, c, w) => l === 1 ? orn(w - 16, -9, 22, 18, `<path d="M2 16 C2 6 10 1 20 2 C19 12 12 17 2 16 Z" fill="${c}" fill-opacity=".9"/><path d="M3 15 L15 6" stroke="#ffffff" stroke-opacity=".7" stroke-width="1.2"/>`) : ''
+      },
+      sakura: {
+        bg: bgLin(160, '#fff6f8', '#fde4ec'), pat: 'petals', patC: '#f9a8d4',
+        card: (l, c) => l === 0 ? null : l === 1
+          ? { bg: LG(180, '#ffffff', '#fff1f5'), bd: `1.6px solid ${A(c, 0.6)}`, sh: `0 12px 22px -14px ${A(c, 0.55)}` }
+          : { bg: '#ffffff', bd: `1.2px solid ${A(c, 0.5)}`, sh: '0 8px 14px -12px rgba(131,24,67,.4)' },
+        orn: (l, c) => l === 1 ? orn(-10, -10, 22, 22, `<g transform="translate(11 11)">${[0, 72, 144, 216, 288].map(a => `<ellipse cx="0" cy="-5.5" rx="3.6" ry="5.5" fill="#f9a8d4" stroke="#ec4899" stroke-width=".8" transform="rotate(${a})"/>`).join('')}<circle r="2.2" fill="#fde047"/></g>`) : ''
+      },
+      ocean: {
+        bg: bgLin(180, '#e0f2fe', '#f0f9ff'), decor: 'bubbles',
+        card: (l, c) => l === 0
+          ? { bg: LG(150, '#0e7490', '#0c4a6e'), bd: '1.5px solid #7dd3fc', sh: '0 14px 28px -12px rgba(12,74,110,.6)', col: '#ffffff' }
+          : l === 1 ? { bg: LG(180, '#ffffff', '#e0f2fe'), bd: `1.6px solid ${A(c, 0.65)}`, sh: `0 12px 22px -14px ${A(c, 0.6)}`, rad: '14px', ov: 1 }
+          : { bg: '#ffffff', bd: `1.2px solid ${A(c, 0.55)}`, sh: '0 8px 14px -12px rgba(12,74,110,.45)', rad: '10px' },
+        orn: (l, c, w, h) => l === 1 ? orn(1, h - 9, w - 2, 8, `<path d="M0 4 Q${w / 8} 0 ${w / 4} 4 T${w / 2} 4 T${w * 3 / 4} 4 T${w - 2} 4 V8 H0 Z" fill="${c}" fill-opacity=".22"/>`) : ''
+      },
+      sunset: {
+        bg: bgLin(180, '#fff7ed', '#ffe4e6'), decor: 'sun',
+        card: (l, c) => l === 0
+          ? { bg: LG(135, '#f97316', '#e11d48'), bd: '1.5px solid #fed7aa', sh: '0 16px 30px -12px rgba(225,29,72,.5)', col: '#ffffff' }
+          : { bg: '#ffffff', bd: `1px solid ${A(c, 0.35)}`, bt: `${l === 1 ? 4 : 3}px solid ${c}`, sh: `0 12px 22px -14px ${A(c, 0.6)}`, rad: '10px' }
+      },
+      lavender: {
+        bg: bgRad(0.5, 0.45, 0.95, '#fbf8ff', '#f1eafe', '#e4dafc'), decor: 'mist',
+        card: (l, c) => l === 0 ? null : l === 1
+          ? { bg: LG(180, '#ffffff', '#faf5ff'), bd: `1.5px solid ${A(c, 0.55)}`, sh: `0 0 22px ${A(c, 0.35)}` }
+          : { bg: '#ffffff', bd: `1.2px solid ${A(c, 0.5)}`, sh: `0 0 14px ${A(c, 0.22)}` },
+        orn: (l, c, w) => l === 1 ? orn(w - 12, -8, 16, 16, `<path d="M8 0 L9.6 6.4 L16 8 L9.6 9.6 L8 16 L6.4 9.6 L0 8 L6.4 6.4 Z" fill="${c}"/>`) : ''
+      },
+      mint: {
+        bg: bgLin(135, '#f0fdfa', '#e6fbf6'), pat: 'diag', patC: '#ccfbf1',
+        card: (l, c) => l === 0
+          ? { bg: LG(135, '#14b8a6', '#0f766e'), bd: '2px solid #99f6e4', sh: '0 12px 24px -10px rgba(15,118,110,.55)', rad: '999px', col: '#ffffff' }
+          : { bg: l === 1 ? LG(180, '#ffffff', '#f0fdfa') : '#ffffff', bd: `${l === 1 ? 2 : 1.4}px solid ${A(c, l === 1 ? 0.8 : 0.6)}`, sh: `0 10px 18px -12px ${A(c, 0.55)}`, rad: '999px' }
+      },
+      blueprint: {
+        bg: bgRad(0.5, 0.45, 1, '#155489', '#0e3f6c', '#09304f'), halo: { k: 4, op: 0.18 },
+        card: (l, c) => l === 0
+          ? { bg: '#082f49', bd: '3px double #e0f2fe', sh: 'none', rad: '0px', col: '#f0f9ff' }
+          : { bg: 'rgba(8,47,73,0.72)', bd: `1.4px solid ${A(c, 0.85)}`, sh: 'none', rad: '0px' },
+        orn: (l, c, w, h) => l <= 1 ? orn(-5, -5, w + 10, h + 10, `<path d="M0 9 V0 H9 M${w + 1} 0 H${w + 10} V9 M${w + 10} ${h + 1} V${h + 10} H${w + 1} M9 ${h + 10} H0 V${h + 1}" fill="none" stroke="${l === 0 ? '#e0f2fe' : c}" stroke-width="1.6"/>`) : ''
+      },
+      cosmos: {
+        bg: bgRad(0.72, 0.28, 1.1, '#3b1d6e', '#1a1446', '#0a0d24'), decor: 'nebula', halo: { k: 6, op: 0.22 },
+        card: (l, c) => l === 0
+          ? { bg: LG(135, '#7c3aed', '#312e81'), bd: '1.5px solid #c4b5fd', sh: '0 0 30px rgba(167,139,250,.6)', col: '#ffffff' }
+          : { bg: LG(160, mixHex('#171f42', c, l === 1 ? 0.2 : 0.1), '#121836'), bd: `1.3px solid ${A(c, l === 1 ? 0.8 : 0.6)}`, sh: `0 0 ${l === 1 ? 20 : 12}px ${A(c, 0.38)}` }
+      },
+      cyber: {
+        bg: bgRad(0.5, 0.5, 0.9, '#0d2a36', '#0a1d27', '#050f15'), halo: { k: 6, op: 0.3 },
+        card: (l, c) => l === 0
+          ? { bg: LG(135, '#0e7490', '#083344'), bd: '2px solid #22d3ee', sh: '0 0 26px rgba(34,211,238,.65)', col: '#ecfeff' }
+          : { bg: '#0a1d29', bd: `1.6px solid ${c}`, sh: `0 0 ${l === 1 ? 16 : 10}px ${A(c, 0.6)}` }
+      },
+      science: {
+        bg: bgLin(180, '#f4fcfb', '#e5f6f3'),
+        card: (l, c) => l === 0 ? null
+          : { bg: '#ffffff', bd: `1.4px solid ${A(c, 0.65)}`, bl: `${l === 1 ? 7 : 5}px solid ${c}`, sh: '0 10px 18px -12px rgba(19,78,74,.45)', rad: '6px' },
+        orn: (l, c, w) => l === 1 ? orn(w - 20, -10, 20, 20, `<circle cx="10" cy="10" r="9" fill="#ffffff" stroke="${c}" stroke-width="1.4"/><ellipse cx="10" cy="10" rx="7" ry="2.6" fill="none" stroke="${c}" stroke-width="1.1"/><ellipse cx="10" cy="10" rx="7" ry="2.6" fill="none" stroke="${c}" stroke-width="1.1" transform="rotate(60 10 10)"/><ellipse cx="10" cy="10" rx="7" ry="2.6" fill="none" stroke="${c}" stroke-width="1.1" transform="rotate(-60 10 10)"/><circle cx="10" cy="10" r="1.6" fill="${c}"/>`) : ''
+      },
+      pixel: {
+        bg: bgLin(180, '#eef2ff', '#e3e8ff'),
+        card: (l, c) => l === 0
+          ? { bg: '#312e81', bd: '4px solid #1e1b4b', sh: '6px 6px 0 #1e1b4b', rad: '0px', col: '#ffffff' }
+          : { bg: '#ffffff', bd: `${l === 1 ? 3 : 2}px solid #1e1b4b`, sh: `${l === 1 ? 5 : 3}px ${l === 1 ? 5 : 3}px 0 ${c}`, rad: '0px' }
+      },
+      comic: {
+        bg: bgRad(0.5, 0.45, 1, '#fff8d6', '#fff1b0', '#fde68a'), decor: 'burst', halo: { k: 3.5, op: 1, col: '#111827' },
+        card: (l, c) => l === 0 ? null
+          : { bg: '#ffffff', bd: `${l === 1 ? 3 : 2.5}px solid #111827`, sh: `${l === 1 ? 5 : 3}px ${l === 1 ? 5 : 3}px 0 ${l === 1 ? c : '#111827'}`, rad: l === 1 ? '14px' : '9px' }
+      },
+      origami: {
+        bg: bgLin(135, '#f8fafc', '#e9edf6'),
+        card: (l, c) => l === 0 ? null
+          : { bg: LG(135, '#ffffff', '#ffffff 55%', mixHex('#ffffff', c, 0.16)), bd: `1.4px solid ${A(c, 0.6)}`, sh: `0 12px 20px -14px ${A(c, 0.6)}` },
+        orn: (l, c, w) => l <= 1 ? orn(w - (l === 0 ? 16 : 12), 0, l === 0 ? 16 : 12, l === 0 ? 16 : 12, `<path d="M0 0 L0 ${l === 0 ? 16 : 12} L${l === 0 ? 16 : 12} ${l === 0 ? 16 : 12} Z" fill="${l === 0 ? '#475569' : mixHex(c, '#ffffff', 0.35)}"/>`) : ''
+      }
+    };
+    const skinOf = (t) => SKINS[t.id] || {};
+    THEMES.forEach(t => { const k = SKINS[t.id]; if (k && k.pat) { t.pat = k.pat; t.patC = k.patC; } });
+    // 카드에 스킨 적용 (inline !important로 기존 스타일보다 우선)
+    function applySkin(el, theme, level, col, w, h) {
+      const sk = skinOf(theme); if (!sk.card) return;
+      const s = sk.card(level, col, theme); if (!s) return;
+      const set = (k, v) => { if (v != null) el.style.setProperty(k, v, 'important'); };
+      if (s.bg) { el.style.removeProperty('background'); set('background', s.bg); }
+      if (s.bd) set('border', s.bd);
+      set('border-top', s.bt); set('border-bottom', s.bb); set('border-left', s.bl);
+      set('box-shadow', s.sh); set('border-radius', s.rad); set('color', s.col);
+      if (s.ov) set('overflow', 'hidden');
+      if (sk.orn) { const o = sk.orn(level, col, w, h); if (o) el.insertAdjacentHTML('beforeend', o); }
+    }
+    // 배경: 그라데이션 + 무늬 + 장식 (화면 기준)
+    function skinBgSvg(theme, w, h) {
+      const sk = skinOf(theme), b = sk.bg; let defs = '', body = '';
+      const stopsOf = (st) => st.map((c, i) => `<stop offset="${(i / Math.max(1, st.length - 1)).toFixed(3)}" stop-color="${c}"/>`).join('');
+      if (b && b.kind === 'lin') {
+        const r = (b.ang - 90) * Math.PI / 180, cx = w / 2, cy = h / 2, len = Math.abs(w * Math.cos(r)) / 2 + Math.abs(h * Math.sin(r)) / 2;
+        defs += `<linearGradient id="bgG" gradientUnits="userSpaceOnUse" x1="${(cx - Math.cos(r) * len).toFixed(1)}" y1="${(cy - Math.sin(r) * len).toFixed(1)}" x2="${(cx + Math.cos(r) * len).toFixed(1)}" y2="${(cy + Math.sin(r) * len).toFixed(1)}">${stopsOf(b.stops)}</linearGradient>`;
+      } else if (b && b.kind === 'rad') {
+        defs += `<radialGradient id="bgG" gradientUnits="userSpaceOnUse" cx="${(b.cx * w).toFixed(1)}" cy="${(b.cy * h).toFixed(1)}" r="${(b.r * Math.max(w, h)).toFixed(1)}">${stopsOf(b.stops)}</radialGradient>`;
+      }
+      if (b) body += `<rect x="0" y="0" width="${w}" height="${h}" fill="url(#bgG)"/>`;
+      return { defs, body };
+    }
+    function skinDecor(theme, w, h) {
+      const d = skinOf(theme).decor;
+      if (d === 'margin') return `<line x1="${Math.min(90, w * 0.08)}" y1="0" x2="${Math.min(90, w * 0.08)}" y2="${h}" stroke="#f87171" stroke-opacity=".55" stroke-width="1.6"/><line x1="${Math.min(90, w * 0.08) + 4}" y1="0" x2="${Math.min(90, w * 0.08) + 4}" y2="${h}" stroke="#f87171" stroke-opacity=".3" stroke-width="1"/>`;
+      if (d === 'frame') return `<rect x="5" y="5" width="${w - 10}" height="${h - 10}" fill="none" stroke="#7c5a3a" stroke-width="10" rx="6"/><rect x="11" y="11" width="${w - 22}" height="${h - 22}" fill="none" stroke="#3f2d1c" stroke-opacity=".6" stroke-width="2" rx="3"/><rect x="${w * 0.62}" y="${h - 24}" width="46" height="9" rx="3" fill="#f8fafc" fill-opacity=".85"/><rect x="${w * 0.62 + 56}" y="${h - 24}" width="30" height="9" rx="3" fill="#fde047" fill-opacity=".8"/>`;
+      if (d === 'ink') return `<g opacity=".1" fill="#1c1917"><circle cx="${w * 0.88}" cy="${h * 0.22}" r="${Math.min(w, h) * 0.16}"/><circle cx="${w * 0.84}" cy="${h * 0.3}" r="${Math.min(w, h) * 0.09}"/><circle cx="${w * 0.08}" cy="${h * 0.86}" r="${Math.min(w, h) * 0.12}"/></g><g opacity=".7"><rect x="${w - 76}" y="${h - 150}" width="38" height="38" rx="4" fill="#b91c1c" fill-opacity=".85"/><text x="${w - 57}" y="${h - 124}" text-anchor="middle" font-size="19" font-weight="700" fill="#fff7ed">思</text></g>`;
+      if (d === 'leaves') {
+        const leaf = (x, y, s, r, op) => `<path transform="translate(${x} ${y}) rotate(${r}) scale(${s})" d="M0 0 C10 -30 40 -42 70 -40 C66 -10 40 6 0 0 Z M0 0 L58 -34" fill="#4ade80" fill-opacity="${op}" stroke="#166534" stroke-opacity="${op + 0.15}" stroke-width="2"/>`;
+        return leaf(-10, h + 10, 2.2, -40, 0.18) + leaf(40, h - 10, 1.4, -75, 0.16) + leaf(w + 10, 70, 1.9, 150, 0.16) + leaf(w - 30, 120, 1.2, 200, 0.14);
+      }
+      if (d === 'bubbles') return `<g fill="none" stroke="#38bdf8" stroke-opacity=".35" stroke-width="1.6">${[[0.06, 0.8, 18], [0.1, 0.65, 9], [0.92, 0.3, 22], [0.88, 0.45, 11], [0.95, 0.85, 14], [0.5, 0.95, 8]].map(([x, y, r]) => `<circle cx="${x * w}" cy="${y * h}" r="${r}"/>`).join('')}</g><path d="M0 ${h - 40} Q${w / 8} ${h - 62} ${w / 4} ${h - 40} T${w / 2} ${h - 40} T${w * 3 / 4} ${h - 40} T${w} ${h - 40} V${h} H0 Z" fill="#7dd3fc" fill-opacity=".22"/><path d="M0 ${h - 22} Q${w / 10} ${h - 40} ${w / 5} ${h - 22} T${w * 2 / 5} ${h - 22} T${w * 3 / 5} ${h - 22} T${w * 4 / 5} ${h - 22} T${w} ${h - 22} V${h} H0 Z" fill="#38bdf8" fill-opacity=".18"/>`;
+      if (d === 'sun') return `<circle cx="${w * 0.86}" cy="${h * 0.82}" r="${Math.min(w, h) * 0.2}" fill="#fb923c" fill-opacity=".22"/><circle cx="${w * 0.86}" cy="${h * 0.82}" r="${Math.min(w, h) * 0.13}" fill="#f97316" fill-opacity=".2"/><g stroke="#fb7185" stroke-opacity=".25" stroke-width="2">${[0, 1, 2].map(i => `<line x1="${w * 0.6}" y1="${h * 0.9 + i * 12}" x2="${w}" y2="${h * 0.9 + i * 12}"/>`).join('')}</g>`;
+      if (d === 'mist') return `<g opacity=".35"><circle cx="${w * 0.12}" cy="${h * 0.25}" r="${Math.min(w, h) * 0.22}" fill="#ddd6fe"/><circle cx="${w * 0.9}" cy="${h * 0.78}" r="${Math.min(w, h) * 0.26}" fill="#f5d0fe"/><circle cx="${w * 0.75}" cy="${h * 0.15}" r="${Math.min(w, h) * 0.12}" fill="#c7d2fe"/></g>`;
+      if (d === 'nebula') return `<g opacity=".28"><circle cx="${w * 0.2}" cy="${h * 0.8}" r="${Math.min(w, h) * 0.28}" fill="#be185d" fill-opacity=".5"/><circle cx="${w * 0.28}" cy="${h * 0.72}" r="${Math.min(w, h) * 0.16}" fill="#6366f1" fill-opacity=".6"/></g><g opacity=".55" fill="none"><circle cx="${w - 90}" cy="${h * 0.22}" r="28" fill="#4f46e5" fill-opacity=".55"/><ellipse cx="${w - 90}" cy="${h * 0.22}" rx="56" ry="11" transform="rotate(-18 ${w - 90} ${h * 0.22})" stroke="#7dd3fc" stroke-width="2"/></g>`;
+      if (d === 'burst') { const cx = w * 0.9, cy = h * 0.2, R = Math.min(w, h) * 0.3; let p = ''; for (let i = 0; i < 16; i++) { const a = i / 16 * Math.PI * 2, b = (i + 0.5) / 16 * Math.PI * 2; p += `M${cx} ${cy} L${(cx + Math.cos(a) * R).toFixed(1)} ${(cy + Math.sin(a) * R).toFixed(1)} L${(cx + Math.cos(b) * R).toFixed(1)} ${(cy + Math.sin(b) * R).toFixed(1)} Z `; } return `<path d="${p}" fill="#facc15" fill-opacity=".35"/>`; }
+      return '';
+    }
+    // 선 테두리 빛(네온·분필) 또는 잉크 외곽선(코믹)
+    function haloOf(body, theme) {
+      const hl = skinOf(theme).halo; if (!hl) return '';
+      let b = body.replace(/stroke-width="([\d.]+)"/g, (m, v) => `stroke-width="${(parseFloat(v) + hl.k).toFixed(2)}"`);
+      if (!/stroke-width=/.test(b)) b = b.replace(/<(path|line|circle)\b/g, `<$1 stroke-width="${hl.k}"`);
+      b = b.replace(/stroke-dasharray="[^"]*"/g, '');
+      if (hl.col) b = b.replace(/stroke="(?!none)[^"]*"/g, `stroke="${hl.col}"`).replace(/fill="(?!none)[^"]*"/g, `fill="${hl.col}"`);
+      b = b.replace(/(fill|stroke)-opacity="[^"]*"/g, '');
+      return `<g opacity="${hl.op}" stroke-linecap="round" stroke-linejoin="round">${b}</g>`;
+    }
+    // 테마 고르기 화면 미리보기
+    function skinChipCss(t, l, c) {
+      const sk = skinOf(t); const s = sk.card && sk.card(l, c, t); if (!s) return '';
+      return [['background', s.bg], ['border', s.bd], ['border-top', s.bt], ['border-bottom', s.bb], ['border-left', s.bl], ['box-shadow', s.sh && s.sh.replace(/(-?\d+)px/g, (m, v) => Math.round(v / 2) + 'px')], ['border-radius', s.rad], ['color', s.col]]
+        .filter(q => q[1]).map(q => `${q[0]}:${q[1]}`).join(';');
+    }
+    function skinPreviewCss(t) {
+      const b = skinOf(t).bg; if (!b) return t.bg;
+      if (b.kind === 'lin') return `linear-gradient(${b.ang}deg, ${b.stops.join(', ')})`;
+      return `radial-gradient(circle at ${b.cx * 100}% ${b.cy * 100}%, ${b.stops.join(', ')})`;
+    }
 
     /* 9종 레이아웃 + 3종 배치 모드 */
     const LAYOUTS = [
@@ -1932,16 +2169,22 @@ img,video{max-width:100%;height:auto}
       else if (theme.pat === 'studs') pat = `<pattern id="p" width="32" height="32" patternUnits="userSpaceOnUse"><circle cx="16" cy="16" r="5" fill="none" stroke="${c}" stroke-width="1.2"/></pattern>`;
       else if (theme.pat === 'tri') pat = `<pattern id="p" width="48" height="42" patternUnits="userSpaceOnUse"><path d="M0 42L24 0L48 42Z" fill="none" stroke="${c}" stroke-width="0.8" opacity="0.55"/></pattern>`;
       else if (theme.pat === 'cols') pat = `<pattern id="p" width="140" height="40" patternUnits="userSpaceOnUse"><line x1="140" y1="0" x2="140" y2="40" stroke="${c}" stroke-width="1"/></pattern>`;
+      else if (theme.pat === 'ruled') pat = `<pattern id="p" width="28" height="28" patternUnits="userSpaceOnUse"><line x1="0" y1="27" x2="28" y2="27" stroke="${c}" stroke-width="1.2"/></pattern>`;
+      else if (theme.pat === 'linen') pat = `<pattern id="p" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M0 0L10 10M10 0L0 10" stroke="${c}" stroke-width="0.6"/></pattern>`;
+      else if (theme.pat === 'diag') pat = `<pattern id="p" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M0 22L22 0" stroke="${c}" stroke-width="2.2"/></pattern>`;
+      else if (theme.pat === 'petals') pat = `<pattern id="p" width="150" height="150" patternUnits="userSpaceOnUse"><ellipse cx="30" cy="34" rx="5" ry="8" fill="${c}" transform="rotate(30 30 34)"/><ellipse cx="112" cy="70" rx="4" ry="7" fill="${c}" transform="rotate(-40 112 70)"/><ellipse cx="62" cy="122" rx="5" ry="8" fill="${c}" transform="rotate(70 62 122)"/><circle cx="130" cy="130" r="2" fill="${c}"/></pattern>`;
       else if (theme.pat === 'fiber' || theme.pat === 'cork' || theme.pat === 'chalk') pat = `<pattern id="p" width="48" height="48" patternUnits="userSpaceOnUse"><circle cx="12" cy="16" r="1.2" fill="${c}"/><circle cx="36" cy="34" r="1.4" fill="${c}" opacity="0.7"/></pattern>`;
 
-      let decor = '';
-      if (theme.decor === 'botanical') decor = `<g opacity="0.22" fill="#86efac" stroke="#15803d" stroke-width="2"><path d="M-10 ${h} Q60 ${h-90} 140 ${h-120} M40 ${h-50} Q20 ${h-95} 65 ${h-110} Q90 ${h-75} 40 ${h-50}Z"/></g>`;
+      let decor = skinDecor(theme, w, h);
+      if (decor) {}
+      else if (theme.decor === 'botanical') decor = `<g opacity="0.22" fill="#86efac" stroke="#15803d" stroke-width="2"><path d="M-10 ${h} Q60 ${h-90} 140 ${h-120} M40 ${h-50} Q20 ${h-95} 65 ${h-110} Q90 ${h-75} 40 ${h-50}Z"/></g>`;
       else if (theme.decor === 'cosmos') decor = `<g opacity="0.3" fill="none"><circle cx="${w-85}" cy="120" r="30" fill="#4f46e5" opacity="0.4"/><ellipse cx="${w-85}" cy="120" rx="58" ry="12" transform="rotate(-18 ${w-85} 120)" stroke="#7dd3fc" stroke-width="2"/></g>`;
       else if (theme.decor === 'blueprint') decor = `<g opacity="0.22" stroke="#7dd3fc" stroke-width="1.2" fill="none"><circle cx="${w-70}" cy="125" r="32"/><path d="M${w-110} 125H${w-30}M${w-70} 85V165"/></g>`;
       else if (theme.decor === 'watercolor') decor = `<g opacity="0.22"><circle cx="80" cy="120" r="90" fill="#fbcfe8"/><circle cx="${w-80}" cy="130" r="100" fill="#bae6fd"/></g>`;
       else if (theme.decor === 'hanji') decor = `<g opacity="0.18"><rect x="${w-70}" y="96" width="34" height="34" rx="4" fill="none" stroke="#991b1b" stroke-width="2.5"/><text x="${w-53}" y="119" text-anchor="middle" fill="#991b1b" font-size="17" font-weight="700">思</text></g>`;
       else if (theme.decor === 'science') decor = `<g opacity="0.2" stroke="#0f766e" stroke-width="2" fill="none"><circle cx="${w-75}" cy="120" r="11"/><circle cx="${w-46}" cy="102" r="7"/><line x1="${w-65}" y1="114" x2="${w-52}" y2="106"/></g>`;
-      svg.innerHTML = `<defs>${pat}</defs>${pat ? `<rect width="100%" height="100%" fill="url(#p)" opacity="${theme.dark ? 0.85 : 0.6}"/>` : ''}${decor}`;
+      const gb = skinBgSvg(theme, w, h);
+      svg.innerHTML = `<defs>${gb.defs}${pat}</defs>${gb.body}${pat ? `<rect width="100%" height="100%" fill="url(#p)" opacity="${theme.dark ? 0.85 : 0.6}"/>` : ''}${decor}`;
     }
 
     function branchPts(pp, cp) {
@@ -1981,7 +2224,7 @@ img,video{max-width:100%;height:auto}
       const bx = x2 - ux * len, by = y2 - uy * len;
       const arrow = `<path d="M${x2} ${y2} L${bx - uy * hw} ${by + ux * hw} L${bx + uy * hw} ${by - ux * hw} Z" fill="${col}" stroke="${col}" stroke-width="1" stroke-linejoin="round"/>`;
       const dot = `<circle cx="${x1}" cy="${y1}" r="${2.4 + sw * 0.55}" fill="${col}" stroke="${theme.dark ? theme.nBg : '#ffffff'}" stroke-width="1.6"/>`;
-      return body + dot + arrow;
+      return haloOf(body, theme) + body + dot + arrow;
     }
     function buildBranchBody(pp, cp, theme) {
       const { x1, y1, x2, y2, ori } = branchPts(pp, cp);
@@ -2443,6 +2686,7 @@ img,video{max-width:100%;height:auto}
         bindResize(rz, id);
         actsLayer.appendChild(rz);
 
+        if (!(p.level === 0 && n.color)) { applySkin(el, theme, p.level, p.level === 0 ? theme.rBg : p.color, p.w, p.h); if (skinOf(theme).card) el.classList.add('skinned'); }
         bindNodeEvents(el, id);
         wrap.appendChild(el);
 
@@ -3789,11 +4033,11 @@ img,video{max-width:100%;height:auto}
       const list = activeThemeCat === '전체' ? THEMES : THEMES.filter(t => t.cat === activeThemeCat);
       document.getElementById('theme-grid').innerHTML = list.map(t => `
         <button data-tid="${t.id}" class="text-left rounded-2xl border-2 p-3 transition hover:shadow-md ${map.themeId===t.id?'ring-2 ring-blue-300':'border-current/15'}" style="border-color:${map.themeId===t.id?'var(--ui-accent)':''}">
-          <div class="h-24 rounded-xl mb-2.5 p-2.5 flex items-center justify-between border border-black/10 relative overflow-hidden" style="background:${t.bg}">
-            <span class="px-2.5 py-1 text-[11px] font-extrabold shadow-sm z-10" style="background:${t.rBg};color:${t.rTxt};border:2px solid ${t.rBdr};border-radius:${t.ns==='pixel'?'0px':t.ns==='pill'?'999px':'8px'}">중심 주제</span>
+          <div class="h-24 rounded-xl mb-2.5 p-2.5 flex items-center justify-between border border-black/10 relative overflow-hidden" style="background:${skinPreviewCss(t)}">
+            <span class="px-2.5 py-1 text-[11px] font-extrabold shadow-sm z-10" style="background:${t.rBg};color:${t.rTxt};border:2px solid ${t.rBdr};border-radius:${t.ns==='pixel'?'0px':t.ns==='pill'?'999px':'8px'};${skinChipCss(t, 0, t.rBg)}">중심 주제</span>
             <svg viewBox="0 0 60 50" class="w-14 h-12 opacity-80"><path d="M0 25 C25 25 35 10 60 10 M0 25 C25 25 35 40 60 40" fill="none" stroke="${t.pal[0]}" stroke-width="2.5"/></svg>
             <div class="flex flex-col gap-1 z-10">
-              <span class="px-2 py-0.5 text-[10px] font-bold" style="background:${t.nBg};color:${t.txt};border:1.5px solid ${t.pal[0]};border-radius:${t.ns==='pixel'?'0px':'6px'}">주제 카드</span>
+              <span class="px-2 py-0.5 text-[10px] font-bold" style="background:${t.nBg};color:${t.txt};border:1.5px solid ${t.pal[0]};border-radius:${t.ns==='pixel'?'0px':'6px'};${skinChipCss(t, 1, t.pal[0])}">주제 카드</span>
               <span class="px-2 py-0.5 text-[9.5px] font-bold" style="background:${t.dark?'#1e293b':'#fef08a'};color:${t.dark?'#fef08a':'#422006'};border:1.5px solid ${t.pal[1]};border-radius:6px">설명 말풍선</span>
             </div>
           </div>
@@ -3996,6 +4240,11 @@ img,video{max-width:100%;height:auto}
           this.defs.push(`<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${f2(v.x0)}" y1="${f2(v.y0)}" x2="${f2(v.x1)}" y2="${f2(v.y1)}">${v.stops.map(s2 => `<stop offset="${f2(s2[0])}" stop-color="${s2[1]}"/>`).join('')}</linearGradient>`);
           return `url(#${id})`;
         }
+        if (v.kind === 'rad') {
+          const id = this.id('g');
+          this.defs.push(`<radialGradient id="${id}" gradientUnits="userSpaceOnUse" cx="${f2(v.x1)}" cy="${f2(v.y1)}" r="${f2(v.r1)}">${v.stops.map(s2 => `<stop offset="${f2(s2[0])}" stop-color="${s2[1]}"/>`).join('')}</radialGradient>`);
+          return `url(#${id})`;
+        }
         if (v.kind === 'pat') {
           const id = this.id('p'), k = v.k || 1;
           this.defs.push(`<pattern id="${id}" patternUnits="userSpaceOnUse" width="${f2(v.w / k)}" height="${f2(v.h / k)}"><image href="${v.url}" width="${f2(v.w / k)}" height="${f2(v.h / k)}"/></pattern>`);
@@ -4004,6 +4253,7 @@ img,video{max-width:100%;height:auto}
         return 'none';
       }
       createLinearGradient(x0, y0, x1, y1) { const g = { kind: 'lin', x0, y0, x1, y1, stops: [] }; g.addColorStop = (o, c) => g.stops.push([o, c]); return g; }
+      createRadialGradient(x0, y0, r0, x1, y1, r1) { const g = { kind: 'rad', x1, y1, r1, stops: [] }; g.addColorStop = (o, c) => g.stops.push([o, c]); return g; }
       createPattern(img) {
         const url = img.toDataURL ? img.toDataURL('image/png') : img.src;
         const p = { kind: 'pat', url, w: img.width, h: img.height, k: 1 };
@@ -4060,6 +4310,14 @@ img,video{max-width:100%;height:auto}
       const patterns = {};
       const patternFor = (id, st) => {
         if (patterns[id] !== undefined) return patterns[id];
+        const ge = svg.querySelector('linearGradient#' + id + ', radialGradient#' + id);
+        if (ge) {
+          const g = ge.tagName.toLowerCase() === 'lineargradient'
+            ? ctx.createLinearGradient(num(ge.getAttribute('x1'), 0), num(ge.getAttribute('y1'), 0), num(ge.getAttribute('x2'), 0), num(ge.getAttribute('y2'), 0))
+            : ctx.createRadialGradient(num(ge.getAttribute('cx'), 0), num(ge.getAttribute('cy'), 0), 0, num(ge.getAttribute('cx'), 0), num(ge.getAttribute('cy'), 0), num(ge.getAttribute('r'), 1));
+          ge.querySelectorAll('stop').forEach(sp => { try { g.addColorStop(Math.min(1, Math.max(0, num(sp.getAttribute('offset'), 0))), sp.getAttribute('stop-color') || '#000'); } catch (e) {} });
+          return (patterns[id] = g);
+        }
         const pe = svg.querySelector('pattern#' + id); if (!pe) return (patterns[id] = null);
         const pw = num(pe.getAttribute('width'), 20), ph = num(pe.getAttribute('height'), 20), k = 3;
         const tile = document.createElement('canvas'); tile.width = Math.ceil(pw * k); tile.height = Math.ceil(ph * k);
