@@ -307,6 +307,7 @@
           <div id="hdr-map-title" class="text-[13px] font-extrabold max-w-[125px] sm:max-w-[165px] truncate">궁극의 마인드맵</div>
           <div class="text-[10.5px] font-semibold opacity-75">내 맵 <span id="hdr-map-count">1/5</span> · <span id="hdr-map-kb">0KB</span></div>
         </div>
+        <svg viewBox="0 0 24 24" class="w-4 h-4 opacity-60 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
       </button>
 
       <div class="h-6 w-px bg-current opacity-15 flex-shrink-0"></div>
@@ -345,7 +346,7 @@
 
       <button id="btn-export" class="ui-btn flex items-center gap-1.5 px-3 h-[42px] rounded-xl border border-current/15 text-[13px] font-bold">
         <span data-icon="image" class="w-5 h-5"></span>
-        <span>저장/내보내기</span>
+        <span>저장·불러오기</span>
       </button>
 
       <button id="btn-help" class="ui-btn flex items-center gap-1.5 px-3 h-[42px] rounded-xl border border-current/15 text-[13px] font-bold">
@@ -641,9 +642,9 @@
         </div>
         <div class="flex flex-wrap gap-2">
           <button id="btn-new-map" class="flex-1 py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold">+ 새 마인드맵</button>
-          <button id="btn-export-json" class="py-2.5 px-3 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-xs font-bold">JSON 백업</button>
+          <button id="btn-export-json" class="py-2.5 px-3 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-xs font-bold">작업 파일 저장</button>
           <label class="py-2.5 px-3 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-xs font-bold cursor-pointer">
-            JSON 불러오기<input id="imp-json" type="file" accept=".json,application/json" class="hidden" />
+            작업 파일 불러오기<input id="imp-json" type="file" accept=".json,.svg,application/json,image/svg+xml" class="hidden" />
           </label>
         </div>
       </div>
@@ -656,11 +657,21 @@
     <div class="bg-white text-slate-900 w-full max-w-2xl max-h-[88vh] rounded-3xl shadow-2xl flex flex-col overflow-hidden">
       <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100">
         <div>
-          <h3 class="text-base font-extrabold">저장 및 이미지 내보내기</h3>
-          <p class="text-xs text-slate-500 mt-0.5">저장 버튼이 안 되는 환경에서는 미리보기 이미지를 길게 눌러(PC는 우클릭) 저장하세요.</p>
+          <h3 class="text-base font-extrabold">저장 · 불러오기</h3>
+          <p class="text-xs text-slate-500 mt-0.5">나중에 이어서 고치려면 '작업 파일'로, 발표·인쇄용은 아래 그림으로 저장하세요.</p>
         </div>
         <button data-close="modal-export" class="flex-shrink-0 ml-3 px-3 py-1.5 rounded-xl bg-slate-100 text-xs font-bold">닫기</button>
       </div>
+      <div class="px-4 py-3 border-b border-slate-100">
+        <div class="text-[11px] font-extrabold text-slate-500 mb-2">작업 파일 · 다시 불러와서 이어서 편집 (사진 원본 포함)</div>
+        <div class="grid grid-cols-2 gap-2">
+          <button id="btn-work-save" class="py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold">작업 파일 저장</button>
+          <label class="py-3 rounded-xl bg-white hover:bg-slate-50 border-2 border-slate-900 text-slate-900 text-sm font-bold text-center cursor-pointer">
+            작업 파일 불러오기<input id="imp-work" type="file" accept=".json,.svg,application/json,image/svg+xml" class="hidden" />
+          </label>
+        </div>
+      </div>
+      <div class="px-4 pt-3 text-[11px] font-extrabold text-slate-500">그림으로 내보내기 (발표·인쇄·공유용)</div>
       <div class="flex-1 overflow-auto p-4 bg-slate-100 flex items-center justify-center">
         <img id="export-preview-img" alt="고해상도 PNG 미리보기" class="max-w-full max-h-[50vh] rounded-xl shadow-md border border-slate-200 bg-white" />
       </div>
@@ -979,7 +990,7 @@
     let storageWarned = false, bridgeTimer = 0;
     function warnStorageOnce() {
       if (storageWarned) return; storageWarned = true;
-      toast('이 화면에서는 브라우저 저장이 막혀 있어요(웹앱의 iframe 보안 설정). 새로고침하면 사라질 수 있으니 JSON 백업을 해 두세요.', 'warn');
+      toast('이 화면에서는 브라우저 저장이 막혀 있어요(웹앱의 iframe 보안 설정). 새로고침하면 사라질 수 있으니 [저장·불러오기 → 작업 파일 저장]을 해 두세요.', 'warn');
     }
     function saveStore() {
       if (map) { map.updatedAt = Date.now(); store.maps[map.id] = map; store.activeId = map.id; }
@@ -989,7 +1000,7 @@
           localStorage.setItem(STICKER_KEY, JSON.stringify(stickers));
         } catch (e) {
           const quota = e && (e.name === 'QuotaExceededError' || e.name === 'NS_ERROR_DOM_QUOTA_REACHED' || e.code === 22 || e.code === 1014);
-          toast(quota ? '저장 공간이 가득 찼습니다. 사진·손글씨가 많은 맵은 JSON 백업 후 정리해 주세요.' : '이 브라우저에서 저장하지 못했습니다. JSON 백업을 해 두세요.', 'err');
+          toast(quota ? '저장 공간이 가득 찼습니다. 사진·손글씨가 많은 맵은 작업 파일로 저장한 뒤 정리해 주세요.' : '이 브라우저에서 저장하지 못했습니다. [저장·불러오기 → 작업 파일 저장]을 해 두세요.', 'err');
         }
       } else {
         warnStorageOnce();
@@ -3473,9 +3484,10 @@
         nodesSVG += `<rect x="${p.x-p.w/2}" y="${p.y-p.h/2}" width="${p.w}" height="${p.h}" rx="${p.level===0?22:12}" fill="${p.level===0?(n.color||theme.rBg):theme.nBg}" stroke="${p.level===0?(n.color||theme.rBdr):p.color}" stroke-width="2"/>
           <text x="${p.x}" y="${p.y+4}" text-anchor="middle" fill="${p.level===0?theme.rTxt:theme.txt}" font-size="${p.fs}" font-weight="700" font-family="Noto Sans KR,sans-serif">${esc(plainText(n.html))}</text>`;
       });
-      const out = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x0} ${y0} ${x1-x0} ${y1-y0}"><rect x="${x0}" y="${y0}" width="${x1-x0}" height="${y1-y0}" fill="${theme.bg}"/>${document.getElementById('world-bounds-svg').innerHTML}${document.getElementById('world-lines-svg').innerHTML}${nodesSVG}${document.getElementById('world-draw-svg').innerHTML}</svg>`;
-      const a = document.createElement('a'); a.download = `${map.title || 'mindmap'}.svg`; a.href = URL.createObjectURL(new Blob([out], { type: 'image/svg+xml' })); a.click();
-      toast('SVG 파일이 저장되었습니다.');
+      // 다시 불러올 수 있도록 맵 데이터를 SVG 안에 함께 넣어 둠
+      const mmData = btoa(unescape(encodeURIComponent(JSON.stringify(map))));
+      const out = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x0} ${y0} ${x1-x0} ${y1-y0}"><metadata id="ultimate-mindmap-data">${mmData}</metadata><rect x="${x0}" y="${y0}" width="${x1-x0}" height="${y1-y0}" fill="${theme.bg}"/>${document.getElementById('world-bounds-svg').innerHTML}${document.getElementById('world-lines-svg').innerHTML}${nodesSVG}${document.getElementById('world-draw-svg').innerHTML}</svg>`;
+      saveBlob(new Blob([out], { type: 'image/svg+xml' }), exportName('svg'));
     };
     document.getElementById('btn-copy-md').onclick = () => {
       const lines = [];
@@ -3494,29 +3506,35 @@
       store.maps[nm.id] = nm; store.activeId = nm.id; map = nm; undoStack = []; redoStack = []; selectedId = null;
       saveStore(); render(); fitView(); closeModal('modal-maps');
     };
-    document.getElementById('btn-export-json').onclick = () => {
-      (async () => {
-        const assets = {};
-        for (const n of Object.values(map.nodes)) for (const at of (n.att || [])) {
-          if (at.ref) { try { const v = await AssetDB.get(at.ref); if (v) assets[at.ref] = v; } catch (e) {} }
-        }
-        const out = Object.keys(assets).length ? Object.assign({}, map, { assets }) : map;
-        const a = document.createElement('a'); a.download = `${map.title || 'mindmap'}.json`;
-        a.href = URL.createObjectURL(new Blob([JSON.stringify(out)], { type: 'application/json' })); a.click();
-        toast('JSON 백업 파일이 저장되었습니다. (첨부 원본 포함)');
-      })();
-    };
+    async function saveWorkFile() {
+      const assets = {};
+      for (const n of Object.values(map.nodes)) for (const at of (n.att || [])) {
+        if (at.ref) { try { const v = await AssetDB.get(at.ref); if (v) assets[at.ref] = v; } catch (e) {} }
+      }
+      const out = Object.keys(assets).length ? Object.assign({}, map, { assets }) : map;
+      const d = new Date(), ymd = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      const name = ((map.title || 'mindmap').replace(/[\\/:*?"<>|#&']/g, ' ').trim() || 'mindmap') + ` 작업파일 ${ymd}.json`;
+      saveBlob(new Blob([JSON.stringify(out)], { type: 'application/json' }), name);
+    }
+    document.getElementById('btn-export-json').onclick = saveWorkFile;
+    document.getElementById('btn-work-save').onclick = saveWorkFile;
+    document.getElementById('imp-work').onchange = (e) => { document.getElementById('imp-json').onchange(e); };
     document.getElementById('imp-json').onchange = (e) => {
       const f = e.target.files?.[0]; if (!f) return;
       const rd = new FileReader();
       rd.onload = async () => {
         let obj = null; try { obj = JSON.parse(rd.result); } catch (err) {}
+        if (!obj && /<svg/i.test(rd.result)) {
+          const mm = /<metadata id="ultimate-mindmap-data">([^<]+)<\/metadata>/.exec(rd.result);
+          if (!mm) { toast('이 SVG에는 마인드맵 데이터가 없습니다. 이번 버전에서 저장한 SVG만 불러올 수 있어요.', 'err'); return; }
+          try { obj = JSON.parse(decodeURIComponent(escape(atob(mm[1].trim())))); } catch (err) { obj = null; }
+        }
         if (obj && obj.assets) {
           for (const [k, v] of Object.entries(obj.assets)) { try { await AssetDB.put(k, v); } catch (err) {} }
           delete obj.assets;
         }
-        if (window.UltimateMindMapAPI.importAll(obj || rd.result)) { toast('JSON 마인드맵을 불러왔습니다.'); closeModal('modal-maps'); }
-        else toast('올바른 JSON 파일이 아닙니다.', 'err');
+        if (window.UltimateMindMapAPI.importAll(obj || rd.result)) { toast('작업 파일을 불러왔습니다.'); closeModal('modal-maps'); closeModal('modal-export'); }
+        else toast('마인드맵 작업 파일이 아닙니다.', 'err');
       };
       rd.readAsText(f); e.target.value = '';
     };
