@@ -41,8 +41,9 @@
       color: var(--ui-text);
       border-color: var(--ui-border);
       box-shadow: var(--ui-shadow);
-      backdrop-filter: blur(12px);
     }
+    /* 확대·이동 중에는 애니메이션·그림자 계산을 멈춰 매 프레임 부담을 줄임 */
+    body.is-moving .mm-node, body.is-moving .mm-act, body.is-moving .mm-callout { transition: none !important; }
     .ui-btn {
       color: var(--ui-text);
       flex-shrink: 0;
@@ -2683,23 +2684,34 @@
       const r = vpEl.getBoundingClientRect();
       return { x: (cx - r.left - view.tx) / view.scale, y: (cy - r.top - view.ty) / view.scale };
     }
-    function applyTransform() {
-      const wEl = document.getElementById('world'); wEl.style.transform = `translate(${view.tx}px, ${view.ty}px) scale(${view.scale})`;
-      // 움직이는 동안만 GPU 레이어 사용, 멈추면 현재 배율로 다시 선명하게 그림
-      wEl.style.willChange = 'transform'; clearTimeout(applyTransform._t);
-      applyTransform._t = setTimeout(() => { wEl.style.willChange = 'auto'; }, 160);
-      wEl.style.setProperty('--inv', Math.max(0.05, Math.min(6, 1 / view.scale)).toFixed(3));
-      wEl.style.setProperty('--actS', Math.max(1, Math.min(1.45, 1 / view.scale)).toFixed(3));
+    // ===== 매끄러운 확대/이동 =====
+    // 움직이는 동안: 지도 한 장의 위치·배율만 바꿈(GPU). 멈추면: 선명하게 다시 그리고 버튼 크기·편집창 위치 등 무거운 일을 한 번만 처리
+    const worldEl = document.getElementById('world');
+    let viewMoving = false, settleT = 0, rafT = 0;
+    function settleView() {
+      if (pinch || panning) { settleT = setTimeout(settleView, 120); return; }
+      viewMoving = false;
+      worldEl.style.willChange = 'auto';
+      document.body.classList.remove('is-moving');
+      worldEl.style.setProperty('--inv', Math.max(0.05, Math.min(6, 1 / view.scale)).toFixed(3));
+      worldEl.style.setProperty('--actS', Math.max(1, Math.min(1.45, 1 / view.scale)).toFixed(3));
       document.getElementById('btn-zoom-reset').textContent = `${Math.round(view.scale * 100)}%`;
       if (selectedId && !floatPanel.classList.contains('hidden')) positionFloatPanel(selectedId);
     }
+    function applyTransform() {
+      worldEl.style.transform = `translate3d(${view.tx}px, ${view.ty}px, 0) scale(${view.scale})`;
+      if (!viewMoving) { viewMoving = true; worldEl.style.willChange = 'transform'; document.body.classList.add('is-moving'); }
+      clearTimeout(settleT); settleT = setTimeout(settleView, 180);
+    }
+    // 손가락·휠 이벤트가 한 프레임에 여러 번 와도 화면 갱신은 프레임당 한 번만
+    function applyTransformRaf() { if (!rafT) rafT = requestAnimationFrame(() => { rafT = 0; applyTransform(); }); }
     // 사실상 제한 없는 확대/축소 (1% ~ 3000%)
     const ZOOM_MIN = 0.01, ZOOM_MAX = 30;
     function zoomAt(ns, cx, cy) {
       const s = Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, ns));
       const r = vpEl.getBoundingClientRect(), px = cx - r.left, py = cy - r.top;
       const wx = (px - view.tx) / view.scale, wy = (py - view.ty) / view.scale;
-      view.scale = s; view.tx = px - wx * s; view.ty = py - wy * s; applyTransform();
+      view.scale = s; view.tx = px - wx * s; view.ty = py - wy * s; applyTransformRaf();
     }
     function fitView() {
       const ps = Object.values(posMap); if (!ps.length) return;
@@ -2911,7 +2923,7 @@
         return;
       }
       if (bgTap && Math.hypot(cx - bgTap.x, cy - bgTap.y) > 6) bgTap = null;
-      if (panning) { view.tx = panStart.tx + (cx - panStart.x); view.ty = panStart.ty + (cy - panStart.y); applyTransform(); }
+      if (panning) { view.tx = panStart.tx + (cx - panStart.x); view.ty = panStart.ty + (cy - panStart.y); applyTransformRaf(); }
       if (drag) onNodeDragMove(cx, cy);
     }
 
@@ -2939,13 +2951,23 @@
     vpEl.addEventListener('mousedown', (e) => { if (e.button === 0 && Date.now() - lastTouchAt > 900) handlePointerDown(e.clientX, e.clientY, e.target); });
     window.addEventListener('mousemove', (e) => { if (Date.now() - lastTouchAt > 900) handlePointerMove(e.clientX, e.clientY); });
     window.addEventListener('mouseup', () => { if (Date.now() - lastTouchAt > 900) handlePointerUp(); });
-    vpEl.addEventListener('wheel', (e) => { e.preventDefault(); zoomAt(view.scale * (e.deltaY < 0 ? 1.1 : 0.91), e.clientX, e.clientY); }, { passive: false });
+    vpEl.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      const dy = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY;
+      if (!e.ctrlKey && !e.metaKey && Math.abs(e.deltaX) + Math.abs(dy) < 60 && e.deltaMode === 0 && (Math.abs(e.deltaX) > 0 || !Number.isInteger(e.deltaY))) {
+        // 트랙패드 두 손가락 스크롤 = 화면 이동
+        view.tx -= e.deltaX; view.ty -= dy; applyTransformRaf(); return;
+      }
+      // 마우스 휠·트랙패드 집기 = 부드러운 확대/축소 (움직인 양에 비례)
+      const k = Math.exp(-dy * (e.ctrlKey ? 0.012 : 0.0018));
+      zoomAt(view.scale * Math.max(0.5, Math.min(2, k)), e.clientX, e.clientY);
+    }, { passive: false });
 
     vpEl.addEventListener('touchstart', (e) => {
       if (e.touches.length === 2) {
         panning = false; drag = null; activeStroke = null; bgTap = null;
         const [a, b] = e.touches;
-        pinch = { d: Math.hypot(b.clientX - a.clientX, b.clientY - a.clientY), mx: (a.clientX + b.clientX)/2, my: (a.clientY + b.clientY)/2, s: view.scale, tx: view.tx, ty: view.ty };
+        pinch = { d: Math.hypot(b.clientX - a.clientX, b.clientY - a.clientY), mx: (a.clientX + b.clientX)/2, my: (a.clientY + b.clientY)/2, s: view.scale, tx: view.tx, ty: view.ty, r: vpEl.getBoundingClientRect() };
       } else if (e.touches.length === 1) handlePointerDown(e.touches[0].clientX, e.touches[0].clientY, e.target);
     }, { passive: true });
     vpEl.addEventListener('touchmove', (e) => {
@@ -2953,10 +2975,10 @@
         e.preventDefault();
         const [a, b] = e.touches, nd = Math.hypot(b.clientX - a.clientX, b.clientY - a.clientY);
         const ns = Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, pinch.s * (nd / (pinch.d || 1))));
-        const r = vpEl.getBoundingClientRect();
+        const r = pinch.r;
         const wx = (pinch.mx - r.left - pinch.tx) / pinch.s, wy = (pinch.my - r.top - pinch.ty) / pinch.s;
         view.scale = ns; view.tx = ((a.clientX + b.clientX)/2 - r.left) - wx * ns; view.ty = ((a.clientY + b.clientY)/2 - r.top) - wy * ns;
-        applyTransform();
+        applyTransformRaf();
       } else if (e.touches.length === 1 && (panning || drag || activeStroke || lassoDrag || groupDrag)) {
         e.preventDefault(); handlePointerMove(e.touches[0].clientX, e.touches[0].clientY);
       }
