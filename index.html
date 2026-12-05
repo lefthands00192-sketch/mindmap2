@@ -284,6 +284,7 @@
     body.is-multi .mm-resize, body.is-exporting .mm-resize { display: none !important; }
     .mm-acts { position: absolute; display: flex; gap: 7px; transform-origin: center top; transform: translate(-50%, 5px) scale(var(--actS, 1)); }
     body.is-multi .mm-acts, body.is-exporting .mm-acts { display: none !important; }
+    body.is-exporting #fab-hist { display: none !important; }
     .mm-act { position: relative; width: 23px; height: 23px; min-width: 23px; padding: 0; border-radius: 999px; border: 2px solid #fff; color: #fff;
       display: inline-flex; align-items: center; justify-content: center; cursor: pointer; white-space: nowrap;
       font: 800 11px 'Pretendard Variable', Pretendard, 'Noto Sans KR', sans-serif;
@@ -781,7 +782,26 @@
       <button id="lb-del" class="px-3 py-1.5 rounded-xl bg-rose-600 text-white text-xs font-bold">삭제</button>
       <button id="lb-close" class="px-3 py-1.5 rounded-xl bg-white text-slate-900 text-xs font-bold">닫기</button>
     </div>
-    <div id="lb-wrap" class="min-w-full min-h-full flex items-center justify-center p-4"><img id="lightbox-img" class="rounded-xl" style="max-width:100%;max-height:calc(100vh - 32px)" alt="" /></div>
+    <div id="lb-wrap" class="min-w-full min-h-full flex items-center justify-center p-4 pb-28"><img id="lightbox-img" class="rounded-xl" style="max-width:100%;max-height:calc(100vh - 150px)" alt="" /></div>
+    <div id="lb-tools" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-10 flex flex-wrap items-center justify-center gap-2 px-3 py-2.5 rounded-2xl bg-white text-slate-900 text-xs font-bold shadow-2xl w-[min(94vw,460px)]">
+      <span class="flex-shrink-0">카드 속 크기</span>
+      <input id="lb-size" type="range" min="40" max="480" step="2" class="flex-1 min-w-[120px] accent-blue-600" />
+      <span id="lb-size-v" class="w-10 text-right tabular-nums">84</span>
+      <button id="lb-crop" class="px-3 py-1.5 rounded-xl bg-slate-900 text-white">자르기</button>
+      <button id="lb-orig" class="px-3 py-1.5 rounded-xl bg-slate-100">원본으로</button>
+    </div>
+    <div id="lb-cropbar" class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2 px-3 py-2.5 rounded-2xl bg-white text-slate-900 text-xs font-bold shadow-2xl">
+      <span>네모 안을 끌어 옮기고, 모서리를 끌어 크기 조절</span>
+      <button id="lb-crop-apply" class="px-3 py-1.5 rounded-xl bg-blue-600 text-white">자르기 적용</button>
+      <button id="lb-crop-cancel" class="px-3 py-1.5 rounded-xl bg-slate-100">취소</button>
+    </div>
+    <div id="lb-cropbox" class="hidden" style="position:fixed;z-index:15;border:2px solid #fff;box-shadow:0 0 0 9999px rgba(0,0,0,.55);touch-action:none;cursor:move">
+      <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.35) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.35) 1px,transparent 1px);background-size:33.33% 33.33%;pointer-events:none"></div>
+      <span data-c="nw" style="position:absolute;left:-12px;top:-12px;width:24px;height:24px;border-radius:999px;background:#fff;border:3px solid #2563eb;cursor:nwse-resize"></span>
+      <span data-c="ne" style="position:absolute;right:-12px;top:-12px;width:24px;height:24px;border-radius:999px;background:#fff;border:3px solid #2563eb;cursor:nesw-resize"></span>
+      <span data-c="sw" style="position:absolute;left:-12px;bottom:-12px;width:24px;height:24px;border-radius:999px;background:#fff;border:3px solid #2563eb;cursor:nesw-resize"></span>
+      <span data-c="se" style="position:absolute;right:-12px;bottom:-12px;width:24px;height:24px;border-radius:999px;background:#fff;border:3px solid #2563eb;cursor:nwse-resize"></span>
+    </div>
   </div>
   <div id="modal-dialog" class="hidden fixed inset-0 z-[60] bg-slate-900/55 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white text-slate-900 w-full max-w-sm rounded-3xl shadow-2xl p-5 space-y-3.5">
@@ -796,6 +816,15 @@
   </div>
 
   <div id="popover" class="hidden fixed z-50 bg-white text-slate-900 rounded-2xl shadow-2xl border border-slate-200 p-3.5 w-64 max-w-[90vw]"></div>
+  <div id="fab-hist" class="fixed left-3 bottom-[96px] z-30 flex flex-col gap-2">
+    <button id="fab-undo" class="relative w-12 h-12 rounded-full bg-white text-slate-900 shadow-xl border border-slate-200 flex items-center justify-center disabled:opacity-40" title="되돌리기 (Ctrl+Z)" aria-label="되돌리기">
+      <svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>
+      <span id="fab-undo-n" class="hidden absolute -top-1 -right-1 min-w-[20px] h-5 px-1 rounded-full bg-blue-600 text-white text-[10px] font-extrabold flex items-center justify-center"></span>
+    </button>
+    <button id="fab-redo" class="w-12 h-12 rounded-full bg-white text-slate-900 shadow-xl border border-slate-200 flex items-center justify-center disabled:opacity-40" title="다시 실행 (Ctrl+Y)" aria-label="다시 실행">
+      <svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14l5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg>
+    </button>
+  </div>
   <div id="toast-box" class="fixed bottom-[96px] left-1/2 -translate-x-1/2 z-[70] flex flex-col gap-1.5 pointer-events-none"></div>
 
   <script>
@@ -1062,7 +1091,7 @@
           if (p && p.maps) { store = p; map = store.maps[store.activeId] || store.maps[Object.keys(store.maps)[0]]; saveStore(); render(); fitView(); return true; }
           if (p && p.rootId && p.nodes) {
             const id = p.id || uid('map'); p.id = id; p.strokes = p.strokes || []; p.groups = p.groups || [];
-            store.maps[id] = p; store.activeId = id; map = p; undoStack = []; redoStack = []; selectedId = null;
+            switchHistory(p); store.maps[id] = p; store.activeId = id; map = p; selectedId = null;
             saveStore(); render(); fitView(); return true;
           }
           return false;
@@ -1075,28 +1104,81 @@
     /* =========================================================================
        4. 실행취소 / 다시실행
        ========================================================================= */
+    // ===== 되돌리기 기록: 사실상 무제한 =====
+    // 사진처럼 큰 데이터는 한 번만 보관하고 기록에는 이름표만 남겨서, 수천 단계를 쌓아도 가볍게 유지
+    const histPool = new Map();
+    const HIST_BIG = 1500, HIST_CAP_CHARS = 40e6;
+    const poolKey = (v) => { let h = 0; for (let i = 0; i < v.length; i += Math.max(1, (v.length / 4000) | 0)) h = (h * 31 + v.charCodeAt(i)) | 0; return v.length + ':' + h; };
+    const snap = (m) => JSON.stringify(m, (k, v) => {
+      if (typeof v === 'string' && v.length > HIST_BIG && /^data:/.test(v)) { const key = poolKey(v); if (!histPool.has(key)) histPool.set(key, v); return '@@P:' + key; }
+      return v;
+    });
+    const unsnap = (str) => JSON.parse(str, (k, v) => (typeof v === 'string' && v.startsWith('@@P:') && histPool.has(v.slice(4))) ? histPool.get(v.slice(4)) : v);
+    const histByMap = {};
+    let histChars = 0, histSaveT = 0;
+    function trimHist() {
+      histChars = undoStack.reduce((a, x) => a + x.length, 0) + redoStack.reduce((a, x) => a + x.length, 0);
+      while (histChars > HIST_CAP_CHARS && undoStack.length > 50) histChars -= undoStack.shift().length;
+    }
+    function persistHist() {
+      clearTimeout(histSaveT);
+      histSaveT = setTimeout(() => {
+        try {
+          const u = undoStack.slice(-400), r = redoStack.slice(-100), keys = new Set();
+          [...u, ...r].forEach(x => (x.match(/@@P:[0-9:-]+/g) || []).forEach(k => keys.add(k.slice(4))));
+          const pool = {}; keys.forEach(k => { if (histPool.has(k)) pool[k] = histPool.get(k); });
+          AssetDB.put('__hist__' + map.id, { u, r, pool }).catch(() => {});
+        } catch (e) {}
+      }, 1200);
+    }
+    async function restoreHist(mapId) {
+      try {
+        const h = await AssetDB.get('__hist__' + mapId);
+        if (!h || !map || map.id !== mapId || undoStack.length || redoStack.length) return;
+        Object.entries(h.pool || {}).forEach(([k, v]) => histPool.set(k, v));
+        undoStack = h.u || []; redoStack = h.r || []; trimHist(); syncUndoBtns();
+      } catch (e) {}
+    }
+    function switchHistory(newMap) {
+      if (map) histByMap[map.id] = { u: undoStack, r: redoStack };
+      const h = newMap && histByMap[newMap.id];
+      undoStack = h ? h.u : []; redoStack = h ? h.r : [];
+      syncUndoBtns();
+      if (newMap && !h) setTimeout(() => restoreHist(newMap.id), 0);
+    }
     function pushHist() {
-      undoStack.push(JSON.stringify(map));
-      if (undoStack.length > 40) undoStack.shift();
-      redoStack = []; syncUndoBtns();
+      undoStack.push(snap(map));
+      redoStack = []; trimHist(); syncUndoBtns(); persistHist();
+    }
+    function applySnapshot(str) {
+      map = unsnap(str); store.maps[map.id] = map;
+      if (selectedId && !map.nodes[selectedId]) { selectedId = null; hideFloatPanel(); }
+      saveStore(); render(); syncUndoBtns(); persistHist();
     }
     function doUndo() {
-      if (!undoStack.length) return;
-      redoStack.push(JSON.stringify(map));
-      map = JSON.parse(undoStack.pop()); store.maps[map.id] = map;
-      if (selectedId && !map.nodes[selectedId]) selectedId = null;
-      saveStore(); render(); syncUndoBtns(); toast('실행 취소됨');
+      if (!undoStack.length) { toast('더 되돌릴 기록이 없습니다.'); return; }
+      redoStack.push(snap(map)); applySnapshot(undoStack.pop());
+      toast(`되돌렸습니다 · 남은 기록 ${undoStack.length}개`);
     }
     function doRedo() {
-      if (!redoStack.length) return;
-      undoStack.push(JSON.stringify(map));
-      map = JSON.parse(redoStack.pop()); store.maps[map.id] = map;
-      if (selectedId && !map.nodes[selectedId]) selectedId = null;
-      saveStore(); render(); syncUndoBtns(); toast('다시 실행됨');
+      if (!redoStack.length) { toast('다시 실행할 기록이 없습니다.'); return; }
+      undoStack.push(snap(map)); applySnapshot(redoStack.pop());
+      toast('다시 실행했습니다');
     }
     function syncUndoBtns() {
-      document.getElementById('btn-undo').disabled = !undoStack.length;
-      document.getElementById('btn-redo').disabled = !redoStack.length;
+      ['btn-undo', 'fab-undo'].forEach(i => { const b = document.getElementById(i); if (b) b.disabled = !undoStack.length; });
+      ['btn-redo', 'fab-redo'].forEach(i => { const b = document.getElementById(i); if (b) b.disabled = !redoStack.length; });
+      const c = document.getElementById('fab-undo-n'); if (c) { c.textContent = undoStack.length > 999 ? '999+' : undoStack.length; c.classList.toggle('hidden', !undoStack.length); }
+    }
+    // 되돌리기 버튼이 달린 알림
+    function toastUndo(msg) {
+      const box = document.getElementById('toast-box'), el = document.createElement('div');
+      el.className = 'pl-4 pr-1.5 py-1.5 rounded-full text-xs font-bold shadow-lg text-white bg-slate-900/95 flex items-center gap-3 pointer-events-auto';
+      el.innerHTML = `<span></span><button type="button" class="px-3 py-1.5 rounded-full bg-white text-slate-900 font-extrabold">되돌리기</button>`;
+      el.firstChild.textContent = msg;
+      el.querySelector('button').onclick = () => { el.remove(); doUndo(); };
+      box.appendChild(el);
+      setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity 0.25s'; setTimeout(() => el.remove(), 260); }, 5000);
     }
 
     /* =========================================================================
@@ -1132,7 +1214,9 @@
       });
       const badgeW = node.badge ? 26 : 0;
       const sketchH = (node.sketch && node.sketch.length) ? 86 : 0;
-      const att = node.att || [], nImg = att.filter(a => a.type === 'image').length, attH = (nImg ? 92 : 0) + (att.length - nImg) * 28;
+      const att = node.att || [];
+      const imgs = att.filter(a => a.type === 'image').map(a => { const ar = (a.w && a.h) ? a.w / a.h : 4 / 3; return a.dw ? { w: a.dw, h: a.dw / ar } : { w: Math.min(84 * ar, 400), h: 84 }; });
+      const chipsH = (att.length - imgs.length) * 28;
       let w = Math.max(lvl === 0 ? 156 : 112, Math.ceil(widest + badgeW + (lvl === 0 ? 50 : 34)));
       if (node.cw) {
         // 사용자가 직접 정한 카드 너비: 그 너비에 맞춰 줄바꿈을 다시 계산
@@ -1140,6 +1224,15 @@
         const inner = Math.max(30, w - badgeW - (lvl === 0 ? 50 : 34));
         lines = 0;
         txt.split('\n').forEach(ln => { lines += Math.max(1, Math.ceil(mCtx.measureText(ln || ' ').width / inner)); });
+      }
+      // 사진이 크면 카드도 넓어짐(직접 정한 너비가 없을 때), 사진은 줄 단위로 배치해 높이 계산
+      const padX = lvl === 0 ? 50 : 34;
+      if (!node.cw && imgs.length) w = Math.max(w, Math.min(640, Math.max(...imgs.map(i => i.w)) + padX));
+      let attH = chipsH;
+      if (imgs.length) {
+        const inner = Math.max(40, w - padX); let rowW = 0, rowH = 0, tot = 0;
+        imgs.forEach(i => { const iw = Math.min(i.w, inner), ih = i.h * (iw / i.w); if (rowW && rowW + 4 + iw > inner) { tot += rowH + 4; rowW = 0; rowH = 0; } rowW += (rowW ? 4 : 0) + iw; rowH = Math.max(rowH, ih); });
+        attH += tot + rowH + 8;
       }
       let h = Math.max(lvl === 0 ? 56 : 44, Math.ceil(lines * fs * 1.5 + (lvl === 0 ? 26 : 20) + sketchH + attH));
       if (node.ch) h = Math.max(h, node.ch);
@@ -1828,7 +1921,7 @@
           const box = document.createElement('div'); box.className = 'mm-att';
           n.att.forEach(a => {
             let chip;
-            if (a.type === 'image') { chip = document.createElement('img'); chip.src = a.thumb || a.data; chip.alt = a.name; chip.className = 'mm-att-img'; }
+            if (a.type === 'image') { chip = document.createElement('img'); chip.src = a.thumb || a.data; chip.alt = a.name; chip.className = 'mm-att-img'; if (a.dw) { chip.style.width = `${a.dw}px`; chip.style.maxHeight = 'none'; chip.style.height = 'auto'; } }
             else { chip = document.createElement('button'); chip.type = 'button'; chip.className = 'mm-att-chip'; chip.textContent = (a.type === 'pdf' ? 'PDF · ' : '링크 · ') + a.name; }
             ['mousedown', 'touchstart'].forEach(ev => chip.addEventListener(ev, (e) => e.stopPropagation(), { passive: true }));
             chip.onclick = (e) => { e.stopPropagation(); openAtt(a); };
@@ -1966,7 +2059,7 @@
       const a = n.att.find(x => x.id === aid); if (!a) return;
       const ok = await askPrompt('첨부 삭제', `'${a.name}' 첨부를 카드에서 삭제할까요?`, '', true);
       if (!ok) return;
-      pushHist(); n.att = n.att.filter(x => x.id !== aid); saveStore(); render(); toast('첨부를 삭제했습니다.');
+      pushHist(); n.att = n.att.filter(x => x.id !== aid); saveStore(); render(); toastUndo('첨부를 삭제했습니다.');
     }
 
     function updateHeader() {
@@ -2210,11 +2303,11 @@
     const lbImg = document.getElementById('lightbox-img'), lbBox = document.getElementById('modal-lightbox');
     function lbFit(fit) {
       lbBox.dataset.full = fit ? '' : '1';
-      lbImg.style.maxWidth = fit ? '100%' : 'none'; lbImg.style.maxHeight = fit ? 'calc(100vh - 32px)' : 'none';
+      lbImg.style.maxWidth = fit ? '100%' : 'none'; lbImg.style.maxHeight = fit ? 'calc(100vh - 150px)' : 'none';
       lbImg.style.width = fit ? '' : `${lbImg.naturalWidth}px`;
       document.getElementById('lb-hint').textContent = fit ? '사진을 누르면 원본 크기' : '사진을 누르면 화면에 맞춤';
     }
-    lbImg.onclick = (e) => { e.stopPropagation(); lbFit(!!lbBox.dataset.full); };
+    lbImg.onclick = (e) => { e.stopPropagation(); if (cropSt) return; lbFit(!!lbBox.dataset.full); };
     document.getElementById('lb-close').onclick = (e) => { e.stopPropagation(); closeModal('modal-lightbox'); };
     lbBox.addEventListener('click', (e) => { if (e.target === lbBox || e.target.id === 'lb-wrap') closeModal('modal-lightbox'); });
 
@@ -2224,9 +2317,110 @@
       const nid = Object.keys(map.nodes).find(k => (map.nodes[k].att || []).some(x => x.id === lbCurrent.id));
       if (nid) { closeModal('modal-lightbox'); deleteAtt(nid, lbCurrent.id); }
     };
+    // ===== 이미지: 카드 속 크기 조절 + 자르기 =====
+    let cropSt = null, sizeHistPushed = false;
+    const attOwner = (a) => Object.keys(map.nodes).find(k => (map.nodes[k].att || []).some(x => x.id === a.id));
+    const imgDefaultW = (a) => Math.round(84 * ((a.w && a.h) ? a.w / a.h : 4 / 3));
+    function syncSizeUI(a) {
+      const v = a.dw || imgDefaultW(a);
+      document.getElementById('lb-size').value = v; document.getElementById('lb-size-v').textContent = v;
+      document.getElementById('lb-orig').classList.toggle('hidden', !a.origRef && !a.cropped);
+    }
+    document.getElementById('lb-size').addEventListener('input', (e) => {
+      const a = lbCurrent; if (!a) return;
+      if (!sizeHistPushed) { pushHist(); sizeHistPushed = true; }
+      a.dw = parseInt(e.target.value, 10); document.getElementById('lb-size-v').textContent = a.dw;
+      clearTimeout(syncSizeUI._t); syncSizeUI._t = setTimeout(() => { saveStore(); render(); }, 60);
+    });
+    document.getElementById('lb-size').addEventListener('change', () => { sizeHistPushed = false; saveStore(); render(); });
+    const loadImg = (src) => new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = src; });
+    function cutImage(im, sx, sy, sw, sh, maxSide, mime, q) {
+      const k = Math.min(1, maxSide / Math.max(sw, sh)), c = document.createElement('canvas');
+      c.width = Math.max(1, Math.round(sw * k)); c.height = Math.max(1, Math.round(sh * k));
+      const cx = c.getContext('2d'); cx.imageSmoothingQuality = 'high';
+      if (mime !== 'image/png') { cx.fillStyle = '#fff'; cx.fillRect(0, 0, c.width, c.height); }
+      cx.drawImage(im, sx, sy, sw, sh, 0, 0, c.width, c.height);
+      return c.toDataURL(mime, q);
+    }
+    const cropBox = document.getElementById('lb-cropbox');
+    function placeCropBox() {
+      const r = cropSt.r;
+      cropBox.style.left = `${r.x}px`; cropBox.style.top = `${r.y}px`; cropBox.style.width = `${r.w}px`; cropBox.style.height = `${r.h}px`;
+    }
+    document.getElementById('lb-crop').onclick = (e) => {
+      e.stopPropagation(); if (!lbCurrent) return;
+      lbFit(true); lbBox.scrollTo(0, 0);
+      const ir = lbImg.getBoundingClientRect();
+      cropSt = { img: { x: ir.left, y: ir.top, w: ir.width, h: ir.height }, r: { x: ir.left + ir.width * 0.1, y: ir.top + ir.height * 0.1, w: ir.width * 0.8, h: ir.height * 0.8 } };
+      placeCropBox(); cropBox.classList.remove('hidden');
+      document.getElementById('lb-tools').classList.add('hidden'); document.getElementById('lb-cropbar').classList.remove('hidden');
+    };
+    function endCrop() {
+      cropSt = null; cropBox.classList.add('hidden');
+      document.getElementById('lb-tools').classList.remove('hidden'); document.getElementById('lb-cropbar').classList.add('hidden');
+    }
+    document.getElementById('lb-crop-cancel').onclick = (e) => { e.stopPropagation(); endCrop(); };
+    (function initCropDrag() {
+      let d = null;
+      cropBox.addEventListener('pointerdown', (e) => {
+        if (!cropSt) return; e.preventDefault(); e.stopPropagation();
+        d = { c: e.target.dataset.c || 'move', sx: e.clientX, sy: e.clientY, r0: { ...cropSt.r }, pid: e.pointerId };
+        try { cropBox.setPointerCapture(e.pointerId); } catch (err) {}
+      });
+      cropBox.addEventListener('pointermove', (e) => {
+        if (!d || !cropSt || e.pointerId !== d.pid) return; e.preventDefault();
+        const dx = e.clientX - d.sx, dy = e.clientY - d.sy, I = cropSt.img, r0 = d.r0, MIN = 24;
+        let { x, y, w, h } = r0;
+        if (d.c === 'move') { x = Math.min(Math.max(I.x, x + dx), I.x + I.w - w); y = Math.min(Math.max(I.y, y + dy), I.y + I.h - h); }
+        else {
+          let x1 = r0.x, y1 = r0.y, x2 = r0.x + r0.w, y2 = r0.y + r0.h;
+          if (d.c.includes('w')) x1 = Math.min(Math.max(I.x, r0.x + dx), x2 - MIN);
+          if (d.c.includes('e')) x2 = Math.max(Math.min(I.x + I.w, r0.x + r0.w + dx), x1 + MIN);
+          if (d.c.includes('n')) y1 = Math.min(Math.max(I.y, r0.y + dy), y2 - MIN);
+          if (d.c.includes('s')) y2 = Math.max(Math.min(I.y + I.h, r0.y + r0.h + dy), y1 + MIN);
+          x = x1; y = y1; w = x2 - x1; h = y2 - y1;
+        }
+        cropSt.r = { x, y, w, h }; placeCropBox();
+      });
+      const up = () => { d = null; };
+      cropBox.addEventListener('pointerup', up); cropBox.addEventListener('pointercancel', up);
+    })();
+    document.getElementById('lb-crop-apply').onclick = async (e) => {
+      e.stopPropagation(); const a = lbCurrent; if (!a || !cropSt) return;
+      const I = cropSt.img, r = cropSt.r;
+      const fx = (r.x - I.x) / I.w, fy = (r.y - I.y) / I.h, fw = r.w / I.w, fh = r.h / I.h;
+      try {
+        const srcData = a.origRef ? (await AssetDB.get(a.origRef).catch(() => null)) || (await attData(a)) : await attData(a);
+        const im = await loadImg(srcData);
+        const sx = fx * im.naturalWidth, sy = fy * im.naturalHeight, sw = fw * im.naturalWidth, sh = fh * im.naturalHeight;
+        const mime = /^data:image\/png/.test(srcData) ? 'image/png' : 'image/jpeg';
+        const full = cutImage(im, sx, sy, sw, sh, 3000, mime, 0.93), thumb = cutImage(im, sx, sy, sw, sh, 900, 'image/jpeg', 0.9);
+        pushHist();
+        const nid = uid('img');
+        try { await AssetDB.put(nid, full); if (!a.origRef && a.ref) a.origRef = a.ref; a.ref = nid; }
+        catch (err) { if (!a.origThumb) a.origThumb = a.thumb; }
+        a.thumb = thumb; a.cropped = true; a.w = Math.round(sw); a.h = Math.round(sh);
+        if (a.dw) a.dw = Math.round(a.dw);
+        lbImg.src = a.ref ? full : thumb; endCrop(); syncSizeUI(a); saveStore(); render(); toast('사진을 잘랐습니다.');
+      } catch (err) { toast('사진을 자르지 못했습니다.', 'err'); endCrop(); }
+    };
+    document.getElementById('lb-orig').onclick = async (e) => {
+      e.stopPropagation(); const a = lbCurrent; if (!a) return;
+      try {
+        const src = a.origRef ? await AssetDB.get(a.origRef) : (a.origThumb || null);
+        if (!src) return;
+        const im = await loadImg(src);
+        pushHist();
+        if (a.origRef) { a.ref = a.origRef; delete a.origRef; }
+        a.thumb = a.origThumb || cutImage(im, 0, 0, im.naturalWidth, im.naturalHeight, 900, 'image/jpeg', 0.9);
+        delete a.origThumb; delete a.cropped; a.w = im.naturalWidth; a.h = im.naturalHeight;
+        lbImg.src = src; syncSizeUI(a); saveStore(); render(); toast('원본 사진으로 되돌렸습니다.');
+      } catch (err) { toast('원본을 찾지 못했습니다.', 'err'); }
+    };
+
     async function openAtt(a) {
       if (a.type === 'image') {
-        lbCurrent = a;
+        lbCurrent = a; endCrop(); syncSizeUI(a); sizeHistPushed = false;
         lbImg.src = a.thumb || a.data || ''; lbFit(true); lbBox.scrollTo(0, 0); openModal('modal-lightbox');
         const full = await attData(a);
         if (/^data:image\//.test(full)) { lbImg.src = full; lbImg.onload = () => lbFit(!lbBox.dataset.full); }
@@ -2346,7 +2540,7 @@
       const rec = (k) => { rm.add(k); (map.nodes[k]?.children || []).forEach(rec); delete map.nodes[k]; };
       rec(id);
       map.relationships = (map.relationships || []).filter(r => !rm.has(r.from) && !rm.has(r.to));
-      selectedId = null; hideFloatPanel(); saveStore(); render(); toast('카드가 삭제되었습니다.');
+      selectedId = null; hideFloatPanel(); saveStore(); render(); toastUndo('카드를 삭제했습니다.');
     }
 
     function isDesc(childId, ancId) {
@@ -3069,9 +3263,21 @@
             <button data-ren-map="${m.id}" class="px-2 py-1.5 rounded-lg bg-slate-100 text-xs font-bold">이름</button>
             <button data-del-map="${m.id}" class="px-2 py-1.5 rounded-lg bg-rose-50 text-rose-600 text-xs font-bold">삭제</button>
           </div>
-        </div>`).join('');
+        </div>`).join('') + ((store.trash || []).length ? `
+        <div class="pt-3 text-[11px] font-extrabold text-slate-500">최근 삭제한 맵 (최대 10개 보관)</div>
+        ${(store.trash || []).map((t, i) => `
+        <div class="flex items-center justify-between gap-2 p-3 rounded-2xl border border-dashed border-slate-300 bg-slate-50">
+          <div class="min-w-0"><div class="text-sm font-bold truncate text-slate-500">${esc(t.map.title)}</div>
+          <div class="text-[11px] text-slate-400">${new Date(t.at).toLocaleString('ko-KR')} 삭제</div></div>
+          <button data-restore-map="${i}" class="px-3 py-1.5 rounded-lg bg-blue-600 text-white text-xs font-bold flex-shrink-0">복구</button>
+        </div>`).join('')}` : '');
+      document.querySelectorAll('[data-restore-map]').forEach(b => b.onclick = () => {
+        const st = getUsageStats(); if (st.count >= st.maxMaps) { toast(`맵이 ${st.maxMaps}개로 가득 찼습니다. 하나를 지운 뒤 복구해 주세요.`, 'warn'); return; }
+        const t = store.trash.splice(+b.dataset.restoreMap, 1)[0]; if (!t) return;
+        store.maps[t.map.id] = t.map; saveStore(); renderMapManager(); toast(`'${t.map.title}' 맵을 복구했습니다.`);
+      });
       document.querySelectorAll('[data-open-map]').forEach(b => b.onclick = () => {
-        map = store.maps[b.dataset.openMap]; store.activeId = map.id; undoStack = []; redoStack = []; selectedId = null;
+        switchHistory(store.maps[b.dataset.openMap]); map = store.maps[b.dataset.openMap]; store.activeId = map.id; selectedId = null;
         saveStore(); render(); fitView(); closeModal('modal-maps');
       });
       document.querySelectorAll('[data-dup-map]').forEach(b => b.onclick = () => {
@@ -3090,9 +3296,11 @@
         if (Object.keys(store.maps).length <= 1) { toast('최소 1개의 맵은 유지해야 합니다.', 'warn'); return; }
         const ok = await askPrompt('맵 삭제', `'${store.maps[b.dataset.delMap].title}' 맵을 삭제할까요?`, '', true);
         if (!ok) return;
+        const gone = store.maps[b.dataset.delMap];
+        store.trash = [{ map: gone, at: Date.now() }, ...(store.trash || [])].slice(0, 10);
         delete store.maps[b.dataset.delMap];
-        if (map.id === b.dataset.delMap) { map = store.maps[Object.keys(store.maps)[0]]; selectedId = null; }
-        saveStore(); render(); renderMapManager();
+        if (map.id === b.dataset.delMap) { const nx = store.maps[Object.keys(store.maps)[0]]; switchHistory(nx); map = nx; selectedId = null; }
+        saveStore(); render(); renderMapManager(); toast('맵을 휴지통으로 옮겼습니다. 아래 "최근 삭제한 맵"에서 복구할 수 있어요.');
       });
     }
 
@@ -3103,6 +3311,10 @@
     document.getElementById('btn-themes').onclick = () => { renderThemeGallery(); openModal('modal-themes'); };
     document.getElementById('btn-undo').onclick = doUndo;
     document.getElementById('btn-redo').onclick = doRedo;
+    document.getElementById('fab-undo').onclick = doUndo;
+    document.getElementById('fab-redo').onclick = doRedo;
+    ['fab-undo', 'fab-redo'].forEach(i => ['mousedown', 'touchstart'].forEach(ev => document.getElementById(i).addEventListener(ev, (e) => e.stopPropagation(), { passive: true })));
+    syncUndoBtns();
     document.getElementById('btn-help').onclick = () => openModal('modal-help');
     document.getElementById('btn-stickers').onclick = () => { renderStickers(); openModal('modal-stickers'); };
     document.getElementById('btn-outline').onclick = () => { renderOutline(); openModal('modal-outline'); };
@@ -3568,7 +3780,7 @@
       const title = await askPrompt('새 마인드맵 만들기', '중심 주제를 입력하세요.', '새 마인드맵');
       if (!title || !title.trim()) return;
       const nm = createBlankMap(title.trim());
-      store.maps[nm.id] = nm; store.activeId = nm.id; map = nm; undoStack = []; redoStack = []; selectedId = null;
+      switchHistory(nm); store.maps[nm.id] = nm; store.activeId = nm.id; map = nm; selectedId = null;
       saveStore(); render(); fitView(); closeModal('modal-maps');
     };
     async function saveWorkFile() {
@@ -3619,6 +3831,7 @@
     window.addEventListener('resize', () => renderBg(getTheme(map.themeId)));
 
     loadStore();
+    syncUndoBtns(); if (map) setTimeout(() => restoreHist(map.id), 0);
     syncUndoBtns();
     render();
     setTimeout(fitView, 60);
