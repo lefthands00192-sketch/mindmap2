@@ -275,6 +275,13 @@
     /* 카드에 붙는 큰 버튼 묶음: 하위 / 형제 / 접기 */
     /* 모든 카드 아래에 붙는 작은 동그란 버튼 (신호등처럼): 하위 / 형제 / 접기 */
     #world-acts { position: absolute; top: 0; left: 0; z-index: 17; }
+    .mm-resize { position: absolute; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 999px; background: #fff; border: 2.5px solid var(--ui-accent);
+      display: none; align-items: center; justify-content: center; color: var(--ui-accent); cursor: nwse-resize; touch-action: none;
+      box-shadow: 0 2px 6px rgba(15,23,42,.3); transform: scale(var(--actS, 1)); }
+    .mm-resize.on { display: flex; }
+    .mm-resize::after { content: ''; position: absolute; inset: -9px; border-radius: 999px; }
+    .mm-resize svg { width: 11px; height: 11px; }
+    body.is-multi .mm-resize, body.is-exporting .mm-resize { display: none !important; }
     .mm-acts { position: absolute; display: flex; gap: 7px; transform-origin: center top; transform: translate(-50%, 5px) scale(var(--actS, 1)); }
     body.is-multi .mm-acts, body.is-exporting .mm-acts { display: none !important; }
     .mm-act { position: relative; width: 23px; height: 23px; min-width: 23px; padding: 0; border-radius: 999px; border: 2px solid #fff; color: #fff;
@@ -1126,8 +1133,16 @@
       const badgeW = node.badge ? 26 : 0;
       const sketchH = (node.sketch && node.sketch.length) ? 86 : 0;
       const att = node.att || [], nImg = att.filter(a => a.type === 'image').length, attH = (nImg ? 92 : 0) + (att.length - nImg) * 28;
-      const w = Math.max(lvl === 0 ? 156 : 112, Math.ceil(widest + badgeW + (lvl === 0 ? 50 : 34)));
-      const h = Math.max(lvl === 0 ? 56 : 44, Math.ceil(lines * fs * 1.5 + (lvl === 0 ? 26 : 20) + sketchH + attH));
+      let w = Math.max(lvl === 0 ? 156 : 112, Math.ceil(widest + badgeW + (lvl === 0 ? 50 : 34)));
+      if (node.cw) {
+        // 사용자가 직접 정한 카드 너비: 그 너비에 맞춰 줄바꿈을 다시 계산
+        w = node.cw;
+        const inner = Math.max(30, w - badgeW - (lvl === 0 ? 50 : 34));
+        lines = 0;
+        txt.split('\n').forEach(ln => { lines += Math.max(1, Math.ceil(mCtx.measureText(ln || ' ').width / inner)); });
+      }
+      let h = Math.max(lvl === 0 ? 56 : 44, Math.ceil(lines * fs * 1.5 + (lvl === 0 ? 26 : 20) + sketchH + attH));
+      if (node.ch) h = Math.max(h, node.ch);
       let calloutW = 0, calloutH = 0;
       if (node.callout && node.callout.text) {
         const m = measureCallout(node.callout.text, getTheme(map.themeId));
@@ -1853,6 +1868,13 @@
         }
         actsLayer.appendChild(acts);
 
+        // 오른쪽 아래 크기 조절 손잡이 (선택한 카드에만 보임, 두 번 누르면 원래 크기)
+        const rz = document.createElement('div');
+        rz.className = 'mm-resize' + (selectedId === id && !multi ? ' on' : ''); rz.dataset.for = id; rz.title = '끌어서 크기 조절 · 두 번 누르면 원래 크기';
+        rz.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>';
+        bindResize(rz, id);
+        actsLayer.appendChild(rz);
+
         bindNodeEvents(el, id);
         wrap.appendChild(el);
 
@@ -1885,6 +1907,47 @@
       else hideFloatPanel();
     }
 
+    let resizeHintShown = false;
+    function bindResize(rz, id) {
+      let st = null, lastTap = 0;
+      const stop = (e) => { e.stopPropagation(); };
+      ['mousedown', 'touchstart'].forEach(ev => rz.addEventListener(ev, (e) => { e.stopPropagation(); if (ev === 'touchstart') lastTouchAt = Date.now(); }, { passive: true }));
+      rz.addEventListener('pointerdown', (e) => {
+        e.stopPropagation(); e.preventDefault();
+        const now = Date.now();
+        if (now - lastTap < 350) { // 두 번 누르면 자동 크기로 되돌림
+          const n = map.nodes[id]; if (n && (n.cw || n.ch)) { pushHist(); delete n.cw; delete n.ch; saveStore(); render(); toast('카드 크기를 원래대로 되돌렸습니다.'); }
+          lastTap = 0; return;
+        }
+        lastTap = now;
+        const el = document.querySelector(`.mm-node[data-id="${id}"]`); if (!el) return;
+        st = { x: e.clientX, y: e.clientY, w: el.offsetWidth, h: el.offsetHeight, el, moved: false, pid: e.pointerId };
+        try { rz.setPointerCapture(e.pointerId); } catch (err) {}
+      });
+      rz.addEventListener('pointermove', (e) => {
+        if (!st || e.pointerId !== st.pid) return;
+        e.preventDefault();
+        const dx = (e.clientX - st.x) / view.scale, dy = (e.clientY - st.y) / view.scale;
+        if (!st.moved) { if (Math.hypot(dx, dy) < 3) return; st.moved = true; pushHist(); hideFloatPanel(); }
+        const w = Math.max(70, st.w + dx), h = Math.max(34, st.h + dy);
+        st.el.style.width = `${w}px`; st.el.style.minHeight = `${h}px`; st.nw = w; st.nh = h;
+        const p = posMap[id];
+        if (p) { const cx = p.x - p.w / 2, cy = p.y - p.h / 2; p.w = w; p.h = h; p.x = cx + w / 2; p.y = cy + h / 2; st.el.style.left = `${cx}px`; st.el.style.top = `${cy}px`; }
+        placeActs([id]);
+        if (!st.raf) st.raf = requestAnimationFrame(() => { if (st) st.raf = 0; try { renderLines(getTheme(map.themeId)); } catch (err) {} });
+      });
+      const end = (e) => {
+        if (!st) return; const s2 = st; st = null; if (s2.raf) cancelAnimationFrame(s2.raf);
+        if (!s2.moved) return;
+        const n = map.nodes[id]; if (!n) return;
+        n.cw = Math.round(s2.nw); n.ch = Math.round(s2.nh);
+        // 왼쪽 위 모서리를 고정한 채 커지도록 위치도 기억
+        const p = posMap[id]; if (p && map.placement !== 'autolock') { n.x = p.x; n.y = p.y; n.customPos = true; }
+        saveStore(); render();
+        if (!resizeHintShown) { resizeHintShown = true; toast('손잡이를 두 번 누르면 원래 크기로 돌아갑니다.'); }
+      };
+      rz.addEventListener('pointerup', end); rz.addEventListener('pointercancel', end);
+    }
     // 카드 실제 크기를 읽어 버튼(아래 가운데)과 편집 버튼(오른쪽 위)을 배치
     function placeActs(only) {
       const layer = document.getElementById('world-acts'); if (!layer) return;
@@ -1894,6 +1957,7 @@
         if (!geo[id]) { const el = document.querySelector(`.mm-node[data-id="${id}"]`); if (!el) return; geo[id] = { l: el.offsetLeft, t: el.offsetTop, w: el.offsetWidth, h: el.offsetHeight }; }
         const g = geo[id];
         if (b.classList.contains('mm-acts')) { b.style.left = `${g.l + g.w / 2}px`; b.style.top = `${g.t + g.h}px`; }
+        else if (b.classList.contains('mm-resize')) { b.style.left = `${g.l + g.w}px`; b.style.top = `${g.t + g.h}px`; }
         else { b.style.left = `${g.l + g.w}px`; b.style.top = `${g.t}px`; }
       });
     }
@@ -2090,6 +2154,7 @@
        ========================================================================= */
     function syncSel() {
       document.body.classList.toggle('is-multi', multi);
+      document.querySelectorAll('.mm-resize').forEach(r => r.classList.toggle('on', !multi && r.dataset.for === selectedId));
       document.querySelectorAll('.mm-node-text').forEach(t => { t.contentEditable = multi ? 'false' : 'true'; });
       if (multi && document.activeElement && document.activeElement.classList.contains('mm-node-text')) document.activeElement.blur();
       document.querySelectorAll('.mm-node').forEach(el => el.classList.toggle('is-selected', multi ? selIds.has(el.dataset.id) : el.dataset.id === selectedId));
