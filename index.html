@@ -268,6 +268,7 @@
     .mm-att-item { position: relative; display: inline-flex; max-width: 100%; }
     .mm-att-x { position: absolute; top: -7px; right: -7px; width: 22px; height: 22px; border-radius: 999px; background: #e11d48; color: #fff; border: 2px solid #fff; font: 800 13px/1 sans-serif; display: none; align-items: center; justify-content: center; box-shadow: 0 2px 6px rgba(0,0,0,.3); cursor: pointer; z-index: 3; }
     .mm-node.is-selected .mm-att-x { display: flex; }
+    .mm-att-item.img-on .mm-att-x { display: none !important; }
     body.is-multi .mm-att-x, body.is-exporting .mm-att-x { display: none !important; }
     .mm-att-img { max-width: 100%; max-height: 84px; image-rendering: auto; border-radius: 6px; object-fit: cover; cursor: zoom-in; }
     .mm-att-chip { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; background: rgba(127,127,127,0.14); border: 1px solid rgba(127,127,127,0.5); color: inherit; cursor: pointer; }
@@ -275,6 +276,15 @@
     /* 카드에 붙는 큰 버튼 묶음: 하위 / 형제 / 접기 */
     /* 모든 카드 아래에 붙는 작은 동그란 버튼 (신호등처럼): 하위 / 형제 / 접기 */
     #world-acts { position: absolute; top: 0; left: 0; z-index: 17; }
+    .mm-img-sel { position: absolute; border: 2px solid var(--ui-accent); border-radius: 6px; pointer-events: none; box-shadow: 0 0 0 3px rgba(255,255,255,.7); }
+    .mm-img-sel .h { position: absolute; width: 20px; height: 20px; margin: -10px 0 0 -10px; border-radius: 999px; background: #fff; border: 3px solid var(--ui-accent);
+      pointer-events: auto; touch-action: none; box-shadow: 0 2px 6px rgba(15,23,42,.35); transform: scale(var(--actS, 1)); }
+    .mm-img-sel .h::after { content: ''; position: absolute; inset: -10px; border-radius: 999px; }
+    .mm-img-sel .h[data-c="nw"], .mm-img-sel .h[data-c="se"] { cursor: nwse-resize; }
+    .mm-img-sel .h[data-c="ne"], .mm-img-sel .h[data-c="sw"] { cursor: nesw-resize; }
+    .mm-img-sel .v { position: absolute; left: 50%; top: 10px; transform: translateX(-50%) scale(var(--actS, 1)); transform-origin: center top; opacity: .92; pointer-events: auto; white-space: nowrap;
+      padding: 5px 11px; border-radius: 999px; background: #0f172a; color: #fff; font: 700 11.5px 'Pretendard Variable', Pretendard, 'Noto Sans KR', sans-serif; box-shadow: 0 4px 12px rgba(0,0,0,.3); cursor: pointer; }
+    body.is-multi .mm-img-sel, body.is-exporting .mm-img-sel { display: none !important; }
     .mm-resize { position: absolute; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 999px; background: #fff; border: 2.5px solid var(--ui-accent);
       display: none; align-items: center; justify-content: center; color: var(--ui-accent); cursor: nwse-resize; touch-action: none;
       box-shadow: 0 2px 6px rgba(15,23,42,.3); transform: scale(var(--actS, 1)); }
@@ -1924,7 +1934,11 @@
             if (a.type === 'image') { chip = document.createElement('img'); chip.src = a.thumb || a.data; chip.alt = a.name; chip.className = 'mm-att-img'; if (a.dw) { chip.style.width = `${a.dw}px`; chip.style.maxHeight = 'none'; chip.style.height = 'auto'; } }
             else { chip = document.createElement('button'); chip.type = 'button'; chip.className = 'mm-att-chip'; chip.textContent = (a.type === 'pdf' ? 'PDF · ' : '링크 · ') + a.name; }
             ['mousedown', 'touchstart'].forEach(ev => chip.addEventListener(ev, (e) => e.stopPropagation(), { passive: true }));
-            chip.onclick = (e) => { e.stopPropagation(); openAtt(a); };
+            if (a.type === 'image') {
+              chip.dataset.aid = a.id;
+              // 사진을 한 번 누르면 선택(모서리 손잡이), 선택된 사진을 다시 누르면 크게 보기
+              chip.onclick = (e) => { e.stopPropagation(); if (imgSel && imgSel.aid === a.id) openAtt(a); else { imgSel = { nid: id, aid: a.id }; placeImgSel(); } };
+            } else chip.onclick = (e) => { e.stopPropagation(); openAtt(a); };
             const item = document.createElement('span'); item.className = 'mm-att-item'; item.appendChild(chip);
             const x = document.createElement('button'); x.type = 'button'; x.className = 'mm-att-x'; x.textContent = '×'; x.title = '첨부 삭제';
             ['mousedown', 'touchstart', 'pointerdown'].forEach(ev => x.addEventListener(ev, (e) => e.stopPropagation(), { passive: true }));
@@ -1994,12 +2008,73 @@
       });
 
       placeActs();
+      placeImgSel();
       renderDrawings();
       updateHeader();
       if (selectedId && map.nodes[selectedId]) positionFloatPanel(selectedId);
       else hideFloatPanel();
     }
 
+    // ===== 카드 속 사진: 누르면 모서리 손잡이로 크기 조절 =====
+    let imgSel = null;
+    function imgSelEl() {
+      if (!imgSel) return null;
+      return document.querySelector(`.mm-node[data-id="${imgSel.nid}"] img.mm-att-img[data-aid="${imgSel.aid}"]`);
+    }
+    function placeImgSel() {
+      const layer = document.getElementById('world-acts'); if (!layer) return;
+      let box = layer.querySelector('.mm-img-sel');
+      const img = imgSelEl();
+      document.querySelectorAll('.mm-att-item.img-on').forEach(x => x.classList.remove('img-on'));
+      if (!img) { if (box) box.remove(); if (imgSel && !img) imgSel = null; return; }
+      if (img.parentElement) img.parentElement.classList.add('img-on');
+      if (!box) {
+        box = document.createElement('div'); box.className = 'mm-img-sel';
+        box.innerHTML = '<span class="h" data-c="nw"></span><span class="h" data-c="ne"></span><span class="h" data-c="sw"></span><span class="h" data-c="se"></span><button type="button" class="v">크게 보기 · 자르기</button>';
+        layer.appendChild(box); bindImgSel(box);
+      }
+      const r = img.getBoundingClientRect(), tl = screenToWorld(r.left, r.top), w = r.width / view.scale, h = r.height / view.scale;
+      box.style.left = `${tl.x}px`; box.style.top = `${tl.y}px`; box.style.width = `${w}px`; box.style.height = `${h}px`;
+      box.querySelector('[data-c="nw"]').style.cssText = 'left:0;top:0'; box.querySelector('[data-c="ne"]').style.cssText = `left:${w}px;top:0`;
+      box.querySelector('[data-c="sw"]').style.cssText = `left:0;top:${h}px`; box.querySelector('[data-c="se"]').style.cssText = `left:${w}px;top:${h}px`;
+    }
+    function bindImgSel(box) {
+      const stop = (e) => e.stopPropagation();
+      box.querySelectorAll('.h, .v').forEach(h => ['mousedown', 'touchstart'].forEach(ev => h.addEventListener(ev, (e) => { stop(e); if (ev === 'touchstart') lastTouchAt = Date.now(); }, { passive: true })));
+      box.querySelector('.v').onclick = (e) => { stop(e); const n = map.nodes[imgSel?.nid]; const a = n && (n.att || []).find(x => x.id === imgSel.aid); if (a) openAtt(a); };
+      let st = null;
+      box.querySelectorAll('.h').forEach(h => {
+        h.addEventListener('pointerdown', (e) => {
+          stop(e); e.preventDefault();
+          const img = imgSelEl(); if (!img) return;
+          const n = map.nodes[imgSel.nid], a = (n.att || []).find(x => x.id === imgSel.aid); if (!a) return;
+          const c = h.dataset.c, card = img.closest('.mm-node');
+          st = { c, a, img, card, sx: e.clientX, sy: e.clientY, w0: img.offsetWidth, ar: img.offsetWidth / Math.max(1, img.offsetHeight), cardW0: card.offsetWidth, moved: false, pid: e.pointerId };
+          try { h.setPointerCapture(e.pointerId); } catch (err) {}
+        });
+        h.addEventListener('pointermove', (e) => {
+          if (!st || e.pointerId !== st.pid) return; e.preventDefault();
+          const dx = (e.clientX - st.sx) / view.scale, dy = (e.clientY - st.sy) / view.scale;
+          const sx = st.c.includes('e') ? 1 : -1, sy = st.c.includes('s') ? 1 : -1;
+          const delta = Math.abs(dx) >= Math.abs(dy * st.ar) ? sx * dx : sy * dy * st.ar;
+          if (!st.moved) { if (Math.abs(delta) < 2) return; st.moved = true; pushHist(); }
+          const w = Math.round(Math.max(30, Math.min(640, st.w0 + delta)));
+          st.nw = w;
+          st.img.style.width = `${w}px`; st.img.style.maxHeight = 'none'; st.img.style.height = 'auto';
+          // 카드도 사진에 맞춰 바로 넓어지게
+          const cs = getComputedStyle(st.card), pad = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) + parseFloat(cs.borderLeftWidth) + parseFloat(cs.borderRightWidth);
+          const need = Math.ceil(w + pad + 2);
+          if (!map.nodes[imgSel.nid].cw && need > st.cardW0) st.card.style.width = `${need}px`; else if (!map.nodes[imgSel.nid].cw) st.card.style.width = `${st.cardW0}px`;
+          placeImgSel(); placeActs([imgSel.nid]);
+        });
+        const end = () => {
+          if (!st) return; const s2 = st; st = null;
+          if (!s2.moved) return;
+          s2.a.dw = s2.nw; saveStore(); render();
+        };
+        h.addEventListener('pointerup', end); h.addEventListener('pointercancel', end);
+      });
+    }
     let resizeHintShown = false;
     function bindResize(rz, id) {
       let st = null, lastTap = 0;
@@ -2264,6 +2339,7 @@
       if (id && panelOpen) positionFloatPanel(id); else hideFloatPanel();
     }
     function tapNode(id) {
+      if (imgSel) { imgSel = null; placeImgSel(); }
       if (multi) {
         if (selIds.has(id)) selIds.delete(id); else selIds.add(id);
         selectedId = id;
@@ -2852,7 +2928,7 @@
       if (panning) {
         panning = false; vpEl.classList.remove('is-panning');
         if (bgTap) {
-          bgTap = null; selectedId = null; selectedGroupId = null; closePanel();
+          bgTap = null; selectedId = null; selectedGroupId = null; closePanel(); imgSel = null; placeImgSel();
           document.querySelectorAll('.mm-node.is-selected,.mm-group-obj.is-selected').forEach(el => el.classList.remove('is-selected'));
           document.querySelectorAll('.mm-edit-btn').forEach(b => b.remove());
         }
