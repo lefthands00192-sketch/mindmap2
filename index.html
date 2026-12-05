@@ -4,11 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>궁극의 마인드맵</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" media="print" onload="this.media='all'" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Dongle:wght@400;700&family=Gaegu:wght@400;700&family=Gowun+Batang:wght@400;700&family=Hi+Melody&family=Jua&family=Nanum+Myeongjo:wght@400;700;800&family=Nanum+Pen+Script&family=Noto+Sans+KR:wght@400;500;600;700;800;900&family=Poor+Story&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Dongle:wght@400;700&family=Gaegu:wght@400;700&family=Gowun+Batang:wght@400;700&family=Hi+Melody&family=Jua&family=Nanum+Myeongjo:wght@400;700;800&family=Nanum+Pen+Script&family=Noto+Sans+KR:wght@400;500;600;700;800;900&family=Poor+Story&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <style>
     :root {
       --ui-bg: rgba(255, 255, 255, 0.96);
@@ -29,7 +28,7 @@
     }
     html, body {
       margin: 0; padding: 0; width: 100%; height: 100%;
-      overflow: hidden; font-family: 'Pretendard Variable', Pretendard, 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow: hidden; font-family: 'Pretendard Variable', Pretendard, 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', -apple-system, BlinkMacSystemFont, sans-serif;
       -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
       user-select: none; overscroll-behavior: none;
     }
@@ -118,26 +117,6 @@
     }
     .mm-node-sketch svg { display: block; width: 100%; height: 74px; }
 
-    /* 절대 겹치지 않는 (+) 및 (−/+N) 핸들 */
-    .mm-qadd {
-      position: absolute; width: 24px; height: 24px; border-radius: 999px;
-      background: var(--ui-accent); color: #fff; border: 2px solid #fff;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 15px; font-weight: 800; cursor: pointer; z-index: 25;
-      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.24);
-      opacity: 0; pointer-events: none;
-      transition: opacity 0.14s ease, transform 0.14s ease;
-    }
-    .mm-node.is-selected .mm-qadd, .mm-node:hover .mm-qadd { opacity: 1; pointer-events: auto; }
-    .mm-qadd:hover { transform: translateY(-50%) scale(1.14); }
-
-    .mm-collapse {
-      position: absolute; bottom: -14px; left: 50%; transform: translateX(-50%);
-      min-width: 32px; height: 26px; padding: 0 9px;
-      border-radius: 999px; display: flex; align-items: center; justify-content: center;
-      font-size: 12.5px; font-weight: 800; cursor: pointer; z-index: 24;
-      border: 2px solid #fff; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
-    }
 
     /* 설명 말풍선 (주제 카드와 완전히 구분) */
     .mm-callout > div { white-space: pre-wrap; }
@@ -328,6 +307,348 @@
     .thin-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
     .thin-scroll::-webkit-scrollbar-thumb { background: rgba(148,163,184,0.5); border-radius: 999px; }
   </style>
+<style id="ui-utils">
+/* 인터넷 없이도 동작하도록 앱이 쓰는 화면 디자인 규칙을 파일 안에 내장 (Tailwind 호환) */
+*,::before,::after{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}
+html{line-height:1.5;-webkit-text-size-adjust:100%;tab-size:4}
+body{margin:0;line-height:inherit}
+hr{height:0;color:inherit;border-top-width:1px}
+h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}
+a{color:inherit;text-decoration:inherit}
+b,strong{font-weight:bolder}
+small{font-size:80%}
+table{text-indent:0;border-color:inherit;border-collapse:collapse}
+button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}
+button,select{text-transform:none}
+button,input[type=button],input[type=reset],input[type=submit]{-webkit-appearance:button;background-color:transparent;background-image:none}
+:-moz-focusring{outline:auto}
+progress{vertical-align:baseline}
+[type=search]{-webkit-appearance:textfield;outline-offset:-2px}
+summary{display:list-item}
+blockquote,dl,dd,h1,h2,h3,h4,h5,h6,hr,figure,p,pre{margin:0}
+fieldset{margin:0;padding:0}
+legend{padding:0}
+ol,ul,menu{list-style:none;margin:0;padding:0}
+textarea{resize:vertical}
+input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}
+button,[role=button]{cursor:pointer}
+:disabled{cursor:default}
+img,svg,video,canvas,audio,iframe,embed,object{display:block;vertical-align:middle}
+img,video{max-width:100%;height:auto}
+[hidden]{display:none}
+.-right-1{right:-0.25rem}
+.-top-1{top:-0.25rem}
+.-translate-x-1\/2{translate:-50% 0}
+.absolute{position:absolute}
+.accent-blue-600{accent-color:#2563eb}
+.backdrop-blur-sm{-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.bg-amber-600{background-color:#d97706}
+.bg-black\/85{background-color:rgb(0 0 0 / 0.85)}
+.bg-blue-50\/40{background-color:rgb(239 246 255 / 0.4)}
+.bg-blue-500{background-color:#3b82f6}
+.bg-blue-600{background-color:#2563eb}
+.bg-current{background-color:currentColor}
+.bg-emerald-500{background-color:#10b981}
+.bg-emerald-600{background-color:#059669}
+.bg-indigo-50{background-color:#eef2ff}
+.bg-rose-50{background-color:#fff1f2}
+.bg-rose-600{background-color:#e11d48}
+.bg-slate-100{background-color:#f1f5f9}
+.bg-slate-50{background-color:#f8fafc}
+.bg-slate-50\/70{background-color:rgb(248 250 252 / 0.7)}
+.bg-slate-900{background-color:#0f172a}
+.bg-slate-900\/55{background-color:rgb(15 23 42 / 0.55)}
+.bg-slate-900\/60{background-color:rgb(15 23 42 / 0.6)}
+.bg-slate-900\/90{background-color:rgb(15 23 42 / 0.9)}
+.bg-slate-900\/95{background-color:rgb(15 23 42 / 0.95)}
+.bg-transparent{background-color:transparent}
+.bg-white{background-color:#ffffff}
+.bg-white\/15{background-color:rgb(255 255 255 / 0.15)}
+.bg-white\/20{background-color:rgb(255 255 255 / 0.2)}
+.block{display:block}
+.border{border-width:1px}
+.border-2{border-width:2px}
+.border-b{border-bottom-width:1px}
+.border-black\/10{border-color:rgb(0 0 0 / 0.1)}
+.border-black\/20{border-color:rgb(0 0 0 / 0.2)}
+.border-blue-500{border-color:#3b82f6}
+.border-current\/10{border-color:color-mix(in srgb, currentColor 10%, transparent)}
+.border-current\/15{border-color:color-mix(in srgb, currentColor 15%, transparent)}
+.border-current\/20{border-color:color-mix(in srgb, currentColor 20%, transparent)}
+.border-dashed{border-style:dashed}
+.border-slate-100{border-color:#f1f5f9}
+.border-slate-200{border-color:#e2e8f0}
+.border-slate-300{border-color:#cbd5e1}
+.border-slate-900{border-color:#0f172a}
+.border-t{border-top-width:1px}
+.border-white\/60{border-color:rgb(255 255 255 / 0.6)}
+.bottom-0{bottom:0px}
+.bottom-\[96px\]{bottom:96px}
+.col-span-full{grid-column:1 / -1}
+.cursor-crosshair{cursor:crosshair}
+.cursor-pointer{cursor:pointer}
+.fixed{position:fixed}
+.flex{display:flex}
+.flex-1{flex:1 1 0%}
+.flex-col{flex-direction:column}
+.flex-shrink-0{flex-shrink:0}
+.flex-wrap{flex-wrap:wrap}
+.font-black{font-weight:900}
+.font-bold{font-weight:700}
+.font-extrabold{font-weight:800}
+.font-medium{font-weight:500}
+.font-semibold{font-weight:600}
+.gap-1{gap:0.25rem}
+.gap-1\.5{gap:0.375rem}
+.gap-2{gap:0.5rem}
+.gap-2\.5{gap:0.625rem}
+.gap-3{gap:0.75rem}
+.gap-3\.5{gap:0.875rem}
+.gap-x-4{column-gap:1rem}
+.gap-y-1{row-gap:0.25rem}
+.gap-y-1\.5{row-gap:0.375rem}
+.grid{display:grid}
+.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}
+.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.grid-cols-8{grid-template-columns:repeat(8,minmax(0,1fr))}
+.h-1\.5{height:0.375rem}
+.h-12{height:3rem}
+.h-2{height:0.5rem}
+.h-24{height:6rem}
+.h-3\.5{height:0.875rem}
+.h-4{height:1rem}
+.h-5{height:1.25rem}
+.h-6{height:1.5rem}
+.h-7{height:1.75rem}
+.h-8{height:2rem}
+.h-\[200px\]{height:200px}
+.h-\[38px\]{height:38px}
+.h-\[42px\]{height:42px}
+.h-\[44px\]{height:44px}
+.h-\[60px\]{height:60px}
+.h-\[62px\]{height:62px}
+.h-full{height:100%}
+.hidden{display:none}
+.inline-block{display:inline-block}
+.inline-flex{display:inline-flex}
+.inset-0{inset:0px}
+.items-center{align-items:center}
+.items-end{align-items:flex-end}
+.justify-between{justify-content:space-between}
+.justify-center{justify-content:center}
+.justify-end{justify-content:flex-end}
+.leading-none{line-height:1}
+.leading-relaxed{line-height:1.625}
+.leading-tight{line-height:1.25}
+.left-0{left:0px}
+.left-1\/2{left:50%}
+.left-3{left:0.75rem}
+.max-h-\[50vh\]{max-height:50vh}
+.max-h-\[70vh\]{max-height:70vh}
+.max-h-\[82vh\]{max-height:82vh}
+.max-h-\[86vh\]{max-height:86vh}
+.max-h-\[88vh\]{max-height:88vh}
+.max-h-full{max-height:100%}
+.max-w-2xl{max-width:42rem}
+.max-w-3xl{max-width:48rem}
+.max-w-4xl{max-width:56rem}
+.max-w-\[125px\]{max-width:125px}
+.max-w-\[90vw\]{max-width:90vw}
+.max-w-\[94vw\]{max-width:94vw}
+.max-w-\[96vw\]{max-width:96vw}
+.max-w-full{max-width:100%}
+.max-w-md{max-width:28rem}
+.max-w-sm{max-width:24rem}
+.max-w-xl{max-width:36rem}
+.mb-1{margin-bottom:0.25rem}
+.mb-2{margin-bottom:0.5rem}
+.mb-2\.5{margin-bottom:0.625rem}
+.min-h-0{min-height:0px}
+.min-h-full{min-height:100%}
+.min-w-0{min-width:0px}
+.min-w-\[20px\]{min-width:20px}
+.min-w-\[48px\]{min-width:48px}
+.min-w-full{min-width:100%}
+.ml-1{margin-left:0.25rem}
+.ml-3{margin-left:0.75rem}
+.mt-0\.5{margin-top:0.125rem}
+.mt-2{margin-top:0.5rem}
+.mx-0\.5{margin-left:0.125rem;margin-right:0.125rem}
+.mx-10{margin-left:2.5rem;margin-right:2.5rem}
+.mx-auto{margin-left:auto;margin-right:auto}
+.my-8{margin-top:2rem;margin-bottom:2rem}
+.opacity-15{opacity:0.15}
+.opacity-20{opacity:0.2}
+.opacity-40{opacity:0.4}
+.opacity-60{opacity:0.6}
+.opacity-65{opacity:0.65}
+.opacity-70{opacity:0.7}
+.opacity-75{opacity:0.75}
+.opacity-80{opacity:0.8}
+.order-last{order:9999}
+.outline-none{outline:2px solid transparent;outline-offset:2px}
+.overflow-auto{overflow:auto}
+.overflow-hidden{overflow:hidden}
+.overflow-visible{overflow:visible}
+.overflow-x-auto{overflow-x:auto}
+.overflow-y-auto{overflow-y:auto}
+.p-0{padding:0px}
+.p-2{padding:0.5rem}
+.p-2\.5{padding:0.625rem}
+.p-3{padding:0.75rem}
+.p-3\.5{padding:0.875rem}
+.p-4{padding:1rem}
+.p-5{padding:1.25rem}
+.pb-2{padding-bottom:0.5rem}
+.pl-4{padding-left:1rem}
+.pointer-events-auto{pointer-events:auto}
+.pointer-events-none{pointer-events:none}
+.pr-1\.5{padding-right:0.375rem}
+.pt-0\.5{padding-top:0.125rem}
+.pt-1{padding-top:0.25rem}
+.pt-2{padding-top:0.5rem}
+.pt-2\.5{padding-top:0.625rem}
+.pt-3{padding-top:0.75rem}
+.px-1{padding-left:0.25rem;padding-right:0.25rem}
+.px-1\.5{padding-left:0.375rem;padding-right:0.375rem}
+.px-2{padding-left:0.5rem;padding-right:0.5rem}
+.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}
+.px-3{padding-left:0.75rem;padding-right:0.75rem}
+.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}
+.px-4{padding-left:1rem;padding-right:1rem}
+.px-5{padding-left:1.25rem;padding-right:1.25rem}
+.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}
+.py-1{padding-top:0.25rem;padding-bottom:0.25rem}
+.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}
+.py-10{padding-top:2.5rem;padding-bottom:2.5rem}
+.py-2{padding-top:0.5rem;padding-bottom:0.5rem}
+.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}
+.py-3{padding-top:0.75rem;padding-bottom:0.75rem}
+.py-3\.5{padding-top:0.875rem;padding-bottom:0.875rem}
+.py-4{padding-top:1rem;padding-bottom:1rem}
+.relative{position:relative}
+.right-0{right:0px}
+.right-3{right:0.75rem}
+.rounded-2xl{border-radius:1rem}
+.rounded-3xl{border-radius:1.5rem}
+.rounded-full{border-radius:9999px}
+.rounded-lg{border-radius:0.5rem}
+.rounded-md{border-radius:0.375rem}
+.rounded-t-3xl{border-top-left-radius:1.5rem;border-top-right-radius:1.5rem}
+.rounded-xl{border-radius:0.75rem}
+.scale-110{scale:1.1}
+.select-none{-webkit-user-select:none;user-select:none}
+.shadow{box-shadow:0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1)}
+.shadow-2xl{box-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25)}
+.shadow-lg{box-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)}
+.shadow-md{box-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)}
+.shadow-sm{box-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05)}
+.shadow-xl{box-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1)}
+.space-y-1 > :not([hidden]) ~ :not([hidden]){margin-top:0.25rem}
+.space-y-1\.5 > :not([hidden]) ~ :not([hidden]){margin-top:0.375rem}
+.space-y-2 > :not([hidden]) ~ :not([hidden]){margin-top:0.5rem}
+.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){margin-top:0.625rem}
+.space-y-3 > :not([hidden]) ~ :not([hidden]){margin-top:0.75rem}
+.space-y-3\.5 > :not([hidden]) ~ :not([hidden]){margin-top:0.875rem}
+.sticky{position:sticky}
+.text-\[10\.5px\]{font-size:10.5px}
+.text-\[10px\]{font-size:10px}
+.text-\[11\.5px\]{font-size:11.5px}
+.text-\[11px\]{font-size:11px}
+.text-\[13px\]{font-size:13px}
+.text-\[9\.5px\]{font-size:9.5px}
+.text-base{font-size:1rem;line-height:1.5rem}
+.text-blue-600{color:#2563eb}
+.text-center{text-align:center}
+.text-emerald-600{color:#059669}
+.text-indigo-700{color:#4338ca}
+.text-left{text-align:left}
+.text-lg{font-size:1.125rem;line-height:1.75rem}
+.text-rose-600{color:#e11d48}
+.text-slate-400{color:#94a3b8}
+.text-slate-500{color:#64748b}
+.text-slate-600{color:#475569}
+.text-slate-700{color:#334155}
+.text-slate-900{color:#0f172a}
+.text-sm{font-size:0.875rem;line-height:1.25rem}
+.text-white{color:#ffffff}
+.text-xs{font-size:0.75rem;line-height:1rem}
+.top-0{top:0px}
+.top-3{top:0.75rem}
+.top-\[72px\]{top:72px}
+.touch-none{touch-action:none}
+.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter,backdrop-filter;transition-timing-function:cubic-bezier(0.4,0,0.2,1);transition-duration:150ms}
+.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.underline{text-decoration-line:underline}
+.w-1\.5{width:0.375rem}
+.w-10{width:2.5rem}
+.w-12{width:3rem}
+.w-14{width:3.5rem}
+.w-16{width:4rem}
+.w-24{width:6rem}
+.w-28{width:7rem}
+.w-3\.5{width:0.875rem}
+.w-4{width:1rem}
+.w-5{width:1.25rem}
+.w-52{width:13rem}
+.w-6{width:1.5rem}
+.w-64{width:16rem}
+.w-7{width:1.75rem}
+.w-72{width:18rem}
+.w-8{width:2rem}
+.w-80{width:20rem}
+.w-9{width:2.25rem}
+.w-\[262px\]{width:262px}
+.w-\[74px\]{width:74px}
+.w-full{width:100%}
+.w-px{width:1px}
+.whitespace-nowrap{white-space:nowrap}
+.z-10{z-index:10}
+.z-30{z-index:30}
+.z-40{z-index:40}
+.z-50{z-index:50}
+.z-\[60\]{z-index:60}
+.z-\[70\]{z-index:70}
+.active\:scale-95:active{scale:0.95}
+.disabled\:opacity-35:disabled{opacity:0.35}
+.disabled\:opacity-40:disabled{opacity:0.4}
+.focus\:border-blue-500:focus{border-color:#3b82f6}
+.hover\:bg-blue-700:hover{background-color:#1d4ed8}
+.hover\:bg-emerald-700:hover{background-color:#047857}
+.hover\:bg-rose-100:hover{background-color:#ffe4e6}
+.hover\:bg-rose-50:hover{background-color:#fff1f2}
+.hover\:bg-rose-700:hover{background-color:#be123c}
+.hover\:bg-slate-100:hover{background-color:#f1f5f9}
+.hover\:bg-slate-200:hover{background-color:#e2e8f0}
+.hover\:bg-slate-50:hover{background-color:#f8fafc}
+.hover\:bg-slate-800:hover{background-color:#1e293b}
+.hover\:bg-white\/30:hover{background-color:rgb(255 255 255 / 0.3)}
+.hover\:opacity-100:hover{opacity:1}
+.hover\:shadow-md:hover{box-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)}
+@media (min-width:640px){
+.sm\:flex{display:flex}
+.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.sm\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.sm\:items-center{align-items:center}
+.sm\:justify-end{justify-content:flex-end}
+.sm\:left-48{left:12rem}
+.sm\:left-72{left:18rem}
+.sm\:max-w-4xl{max-width:56rem}
+.sm\:max-w-\[165px\]{max-width:165px}
+.sm\:max-w-lg{max-width:32rem}
+.sm\:max-w-xl{max-width:36rem}
+.sm\:p-4{padding:1rem}
+.sm\:px-3{padding-left:0.75rem;padding-right:0.75rem}
+.sm\:rounded-3xl{border-radius:1.5rem}
+.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}
+.sm\:w-36{width:9rem}
+}
+@media (min-width:1024px){
+.lg\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+</style>
 </head>
 <body class="overflow-hidden">
 
@@ -730,103 +1051,71 @@
       <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100">
         <div>
           <h2 class="text-lg font-extrabold">그림으로 보는 사용법</h2>
-          <p class="text-xs text-slate-500 mt-0.5">핵심 기능 5가지를 그림으로 한눈에 확인하세요.</p>
+          <p class="text-xs text-slate-500 mt-0.5">자주 쓰는 기능 10가지를 한눈에 확인하세요.</p>
         </div>
-        <button data-close="modal-help" class="px-3.5 py-1.5 rounded-xl bg-slate-100 text-xs font-bold">닫기</button>
+        <button data-close="modal-help" class="flex-shrink-0 ml-3 px-3.5 py-1.5 rounded-xl bg-slate-100 text-xs font-bold">닫기</button>
       </div>
       <div class="flex-1 overflow-y-auto thin-scroll p-4 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
         <div class="rounded-2xl border border-slate-200 p-3.5 bg-slate-50/70 space-y-2">
-          <svg viewBox="0 0 260 96" class="w-full h-24 rounded-xl bg-white border border-slate-100">
-            <rect x="44" y="24" width="122" height="44" rx="10" fill="#fff" stroke="#2563eb" stroke-width="2.5"/>
-            <text x="105" y="50" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">주제 카드</text>
-            <circle cx="186" cy="46" r="11" fill="#2563eb"/>
-            <text x="186" y="51" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">+</text>
-            <rect x="93" y="60" width="24" height="18" rx="9" fill="#059669"/>
-            <text x="105" y="73" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">−</text>
-          </svg>
-          <div class="text-xs font-extrabold">1. 카드 추가·이동 및 자석 겹침 방지</div>
-          <p class="text-[11.5px] text-slate-600">바깥쪽(+)으로 하위 추가, 하단 중앙(−)으로 접기! 드래그 시 이웃 카드와 자석처럼 밀어내 겹치지 않습니다.</p>
+          <svg viewBox="0 0 260 96" class="w-full h-24 rounded-xl bg-white border border-slate-100" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif"><rect x="78" y="14" width="104" height="26" rx="8" fill="#fff" stroke="#2563eb" stroke-width="2"/><text x="130.0" y="31" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">주제 카드</text><circle cx="104" cy="54" r="9" fill="#2563eb" stroke="#fff" stroke-width="2"/><text x="104" y="58" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">→</text><circle cx="130" cy="54" r="9" fill="#10b981" stroke="#fff" stroke-width="2"/><text x="130" y="58" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">↓</text><circle cx="156" cy="54" r="9" fill="#64748b" stroke="#fff" stroke-width="2"/><text x="156" y="58" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">−</text><text x="130" y="86" text-anchor="middle" font-size="9.5" fill="#64748b">파랑: 하위 · 초록: 형제 · 회색: 접기</text></svg>
+          <div class="text-xs font-extrabold">1. 카드 만들기 · 고치기</div>
+          <p class="text-[11.5px] text-slate-600 leading-relaxed">카드 아래 동그란 버튼으로 <b>파랑 → 하위(자녀)</b>, <b>초록 ↓ 형제</b> 카드를 만들고, <b>회색 −</b>로 접습니다(접히면 +3처럼 개수 표시). 카드 글자를 <b>짧게 누르면</b> 바로 고칠 수 있고 편집창도 열립니다. 편집창은 카드를 가리지 않게 자동으로 비켜납니다.</p>
         </div>
         <div class="rounded-2xl border border-slate-200 p-3.5 bg-slate-50/70 space-y-2">
-          <svg viewBox="0 0 260 96" class="w-full h-24 rounded-xl bg-white border border-slate-100">
-            <rect x="14" y="14" width="114" height="72" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="2" stroke-dasharray="5 3"/>
-            <rect x="22" y="6" width="54" height="16" rx="8" fill="#059669"/>
-            <text x="49" y="17" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">영역 묶기</text>
-            <rect x="30" y="46" width="82" height="28" rx="8" fill="#fff" stroke="#059669" stroke-width="2"/>
-            <text x="71" y="64" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">주제 카드</text>
-            <rect x="144" y="16" width="102" height="32" rx="10" fill="#fef08a" stroke="#ca8a04" stroke-width="2"/>
-            <polygon points="164,48 174,48 158,58" fill="#fef08a" stroke="#ca8a04" stroke-width="1.5"/>
-            <text x="195" y="36" text-anchor="middle" font-size="11" font-weight="700" fill="#422006">설명 말풍선</text>
-          </svg>
-          <div class="text-xs font-extrabold">2. 말풍선(설명)과 영역 묶기 차이</div>
-          <p class="text-[11.5px] text-slate-600">말풍선은 카드의 보충 설명을 꼬리로 연결하고, 영역 묶기는 하위 항목 전체를 넉넉한 섹션으로 감쌉니다.</p>
+          <svg viewBox="0 0 260 96" class="w-full h-24 rounded-xl bg-white border border-slate-100" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif"><rect x="16" y="35" width="80" height="26" rx="8" fill="#fff" stroke="#e11d48" stroke-width="2"/><text x="56.0" y="52" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">부모</text><rect x="170" y="10" width="74" height="26" rx="8" fill="#fff" stroke="#2563eb" stroke-width="2"/><text x="207.0" y="27" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">자녀 1</text><rect x="170" y="58" width="74" height="26" rx="8" fill="#fff" stroke="#2563eb" stroke-width="2"/><text x="207.0" y="75" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">자녀 2</text><path d="M96 48 C130 48 136 23 166 23" fill="none" stroke="#2563eb" stroke-width="2.5"/><path d="M96 48 C130 48 136 71 166 71" fill="none" stroke="#2563eb" stroke-width="2.5"/><circle cx="96" cy="48" r="4" fill="#2563eb" stroke="#fff" stroke-width="1.5"/><path d="M170 23 l-9 -4.5 v9z M170 71 l-9 -4.5 v9z" fill="#2563eb"/></svg>
+          <div class="text-xs font-extrabold">2. 위계 읽는 법</div>
+          <p class="text-[11.5px] text-slate-600 leading-relaxed">선은 <b>점이 붙은 쪽이 부모</b>, <b>화살표가 가리키는 쪽이 자녀</b>입니다. 형제끼리는 선으로 잇지 않고, 같은 부모에서 나온 화살표를 각각 받습니다.</p>
         </div>
         <div class="rounded-2xl border border-slate-200 p-3.5 bg-slate-50/70 space-y-2">
-          <svg viewBox="0 0 260 96" class="w-full h-24 rounded-xl bg-white border border-slate-100">
-            <rect x="18" y="34" width="76" height="32" rx="8" fill="#fff" stroke="#2563eb" stroke-width="2"/>
-            <text x="56" y="54" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">출발 카드</text>
-            <rect x="166" y="34" width="76" height="32" rx="8" fill="#fff" stroke="#e11d48" stroke-width="2"/>
-            <text x="204" y="54" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">대상 카드</text>
-            <path d="M96 50 Q130 16 164 50" fill="none" stroke="#e11d48" stroke-width="2.2" stroke-dasharray="5 3"/>
-            <polygon points="164,50 155,45 158,54" fill="#e11d48"/>
-          </svg>
-          <div class="text-xs font-extrabold">3. 관계선 연결하기</div>
-          <p class="text-[11.5px] text-slate-600">카드 옆 편집 창에서 [관계선]을 누른 뒤 대상 카드를 클릭하세요. 화살표 라벨을 누르면 이름 변경·방향 전환이 가능합니다.</p>
+          <svg viewBox="0 0 260 96" class="w-full h-24 rounded-xl bg-white border border-slate-100" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif"><rect x="20" y="12" width="80" height="26" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/><text x="60.0" y="29" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">카드 A</text><rect x="20" y="58" width="80" height="26" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/><text x="60.0" y="75" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">카드 B</text><rect x="160" y="35" width="80" height="26" rx="8" fill="#fff" stroke="#2563eb" stroke-width="2"/><text x="200.0" y="52" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">카드 C</text><rect x="14" y="6" width="92" height="84" rx="12" fill="none" stroke="#2563eb" stroke-dasharray="5 4" stroke-width="1.6"/><text x="200" y="20" text-anchor="middle" font-size="9.5" fill="#64748b">길게 눌러 선택 시작</text></svg>
+          <div class="text-xs font-extrabold">3. 여러 장 한꺼번에</div>
+          <p class="text-[11.5px] text-slate-600 leading-relaxed">카드를 <b>길게 누르면</b> 여러 장 선택이 시작되고, 다른 카드를 누를 때마다 추가·해제됩니다. 편집창의 <b>전체</b>로 모두 선택할 수 있고, 글꼴·색·아이콘 적용, 삭제, <b>영역 묶기</b>를 한 번에 합니다.</p>
         </div>
         <div class="rounded-2xl border border-slate-200 p-3.5 bg-slate-50/70 space-y-2">
-          <svg viewBox="0 0 260 96" class="w-full h-24 rounded-xl bg-white border border-slate-100">
-            <rect x="20" y="16" width="108" height="64" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2" stroke-dasharray="5 3"/>
-            <path d="M36 56 Q56 22 76 50 T110 42" fill="none" stroke="#db2777" stroke-width="4" stroke-linecap="round"/>
-            <path d="M138 48 L162 48" stroke="#2563eb" stroke-width="2"/>
-            <polygon points="164,48 156,43 156,53" fill="#2563eb"/>
-            <rect x="172" y="22" width="70" height="52" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
-            <text x="207" y="52" text-anchor="middle" font-size="11" font-weight="800" fill="#065f46">스티커 저장</text>
-          </svg>
-          <div class="text-xs font-extrabold">4. 벡터 손글씨·올가미 묶기·스티커 저장</div>
-          <p class="text-[11.5px] text-slate-600">6종 펜으로 픽셀 깨짐 없이 그린 뒤 [올가미 묶기]로 감싸 하나의 개체로 묶거나 스티커함에 보관하세요.</p>
+          <svg viewBox="0 0 260 96" class="w-full h-24 rounded-xl bg-white border border-slate-100" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif"><rect x="40" y="26" width="120" height="26" rx="8" fill="#fff" stroke="#2563eb" stroke-width="2"/><text x="100.0" y="43" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">크기 조절</text><circle cx="160" cy="52" r="8" fill="#fff" stroke="#2563eb" stroke-width="2.5"/><path d="M168 60 l26 20" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 3"/><text x="200" y="22" text-anchor="middle" font-size="9.5" fill="#64748b">두 번 누르면 원래 크기</text></svg>
+          <div class="text-xs font-extrabold">4. 카드 크기 조절</div>
+          <p class="text-[11.5px] text-slate-600 leading-relaxed">카드를 누르면 <b>오른쪽 아래 동그란 손잡이</b>가 생깁니다. 끌어서 넓이·높이를 바꾸고, 손잡이를 <b>두 번 누르면</b> 원래 크기로 돌아갑니다. 글씨 크기는 편집창에서 9~96pt로 고릅니다.</p>
         </div>
-        <div class="rounded-2xl border border-slate-200 p-3.5 bg-slate-50/70 space-y-2 sm:col-span-2">
-          <svg viewBox="0 0 420 72" class="w-full h-18 rounded-xl bg-white border border-slate-100">
-            <rect x="40" y="12" width="340" height="48" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
-            <text x="90" y="42" font-size="15" font-weight="600" fill="#334155">핵심</text>
-            <rect x="132" y="22" width="84" height="28" rx="6" fill="#dbeafe"/>
-            <text x="174" y="42" text-anchor="middle" font-size="17" font-weight="800" fill="#e11d48">키워드</text>
-            <text x="228" y="42" font-size="15" font-weight="600" fill="#334155">만 손글씨로 강조!</text>
-          </svg>
-          <div class="text-xs font-extrabold">5. 부분 글꼴·손글씨 꾸미기</div>
-          <p class="text-[11.5px] text-slate-600">카드 안의 원하는 글자만 드래그해 선택한 뒤, 옆 편집 창에서 10종 한글 글꼴이나 색상을 누르면 해당 글자만 바뀝니다.</p>
+        <div class="rounded-2xl border border-slate-200 p-3.5 bg-slate-50/70 space-y-2">
+          <svg viewBox="0 0 260 96" class="w-full h-24 rounded-xl bg-white border border-slate-100" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif"><rect x="70" y="14" width="96" height="68" rx="6" fill="#e0e7ff" stroke="#2563eb" stroke-width="2"/><circle cx="70" cy="14" r="6" fill="#fff" stroke="#2563eb" stroke-width="2.5"/><circle cx="70" cy="82" r="6" fill="#fff" stroke="#2563eb" stroke-width="2.5"/><circle cx="166" cy="82" r="6" fill="#fff" stroke="#2563eb" stroke-width="2.5"/><circle cx="166" cy="14" r="9" fill="#e11d48" stroke="#fff" stroke-width="2"/><text x="166" y="18" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">×</text><text x="214" y="44" text-anchor="middle" font-size="9.5" fill="#64748b">짧게: 크기·삭제</text><text x="214" y="60" text-anchor="middle" font-size="9.5" fill="#64748b">길게: 자르기</text></svg>
+          <div class="text-xs font-extrabold">5. 사진 다루기</div>
+          <p class="text-[11.5px] text-slate-600 leading-relaxed">편집창의 <b>첨부</b>에서 이미지·PDF·링크를 넣습니다. 사진을 <b>짧게 누르면</b> 모서리로 크기를 바꾸고 <b>빨간 ×</b>로 지웁니다. <b>길게 누르면</b> 카드 위에서 바로 자르고, 선택된 사진을 한 번 더 누르면 크게 봅니다. 자르기는 언제든 <b>원본으로</b> 되돌릴 수 있습니다.</p>
+        </div>
+        <div class="rounded-2xl border border-slate-200 p-3.5 bg-slate-50/70 space-y-2">
+          <svg viewBox="0 0 260 96" class="w-full h-24 rounded-xl bg-white border border-slate-100" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif"><path d="M40 30 C40 6 210 4 220 40 C228 72 120 92 60 78" fill="rgba(37,99,235,.08)" stroke="#2563eb" stroke-width="2.5"/><path d="M60 78 L40 30" stroke="#2563eb" stroke-width="2" stroke-dasharray="5 4"/><rect x="80" y="30" width="70" height="26" rx="8" fill="#fff" stroke="#2563eb" stroke-width="2"/><text x="115.0" y="47" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">카드</text><path d="M170 44 q10 -14 22 0 t22 0" fill="none" stroke="#0f172a" stroke-width="2.5"/></svg>
+          <div class="text-xs font-extrabold">6. 올가미로 묶기</div>
+          <p class="text-[11.5px] text-slate-600 leading-relaxed"><b>올가미 묶기</b>를 고르고 묶을 것들 둘레를 대충 그리세요. 끝을 다 닫지 않아도 점선으로 이어서 판단하고, 선이 <b>조금만 스쳐도</b> 선택됩니다. 카드·손글씨·그림을 한 번에 <b>영역으로 묶기</b> 할 수 있습니다.</p>
+        </div>
+        <div class="rounded-2xl border border-slate-200 p-3.5 bg-slate-50/70 space-y-2">
+          <svg viewBox="0 0 260 96" class="w-full h-24 rounded-xl bg-white border border-slate-100" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif"><rect x="14" y="16" width="112" height="70" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="2" stroke-dasharray="5 3"/><rect x="22" y="8" width="56" height="16" rx="8" fill="#059669"/><text x="50" y="19" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">영역</text><rect x="30" y="46" width="80" height="26" rx="8" fill="#fff" stroke="#059669" stroke-width="2"/><text x="70.0" y="63" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">카드</text><rect x="144" y="16" width="102" height="32" rx="10" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/><polygon points="164,48 174,48 158,58" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.5"/><text x="195" y="36" text-anchor="middle" font-size="10.5" font-weight="700" fill="#422006">설명 말풍선</text></svg>
+          <div class="text-xs font-extrabold">7. 말풍선과 영역</div>
+          <p class="text-[11.5px] text-slate-600 leading-relaxed"><b>말풍선</b>은 카드 하나의 보충 설명이고, <b>영역</b>은 여러 카드를 하나의 묶음으로 감쌉니다. 영역 이름표를 누르면 이름을 바꾸고 ×로 풉니다. 영역 밖 카드는 자동으로 밀려나 겹치지 않습니다.</p>
+        </div>
+        <div class="rounded-2xl border border-slate-200 p-3.5 bg-slate-50/70 space-y-2">
+          <svg viewBox="0 0 260 96" class="w-full h-24 rounded-xl bg-white border border-slate-100" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif"><circle cx="40" cy="34" r="9" fill="#334155" stroke="#fff" stroke-width="2"/><text x="40" y="38" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">↶</text><circle cx="40" cy="64" r="9" fill="#334155" stroke="#fff" stroke-width="2"/><text x="40" y="68" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">↷</text><rect x="76" y="34" width="168" height="30" rx="15" fill="#0f172a"/><text x="130" y="53" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">카드를 삭제했습니다</text><rect x="186" y="38" width="52" height="22" rx="11" fill="#fff"/><text x="212" y="53" text-anchor="middle" font-size="10" font-weight="800" fill="#0f172a">되돌리기</text></svg>
+          <div class="text-xs font-extrabold">8. 되돌리기 (무제한)</div>
+          <p class="text-[11.5px] text-slate-600 leading-relaxed">화면 <b>왼쪽 아래 ↶ ↷</b>로 얼마든지 되돌리고 다시 할 수 있습니다(PC는 Ctrl+Z / Ctrl+Y). 지운 직후 알림의 <b>되돌리기</b>로 바로 복구하고, 지운 맵은 보관함의 <b>최근 삭제한 맵</b>에서 살립니다.</p>
+        </div>
+        <div class="rounded-2xl border border-slate-200 p-3.5 bg-slate-50/70 space-y-2">
+          <svg viewBox="0 0 260 96" class="w-full h-24 rounded-xl bg-white border border-slate-100" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif"><rect x="16" y="20" width="104" height="56" rx="12" fill="#0f172a"/><text x="68" y="52" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">작업 파일</text><rect x="140" y="20" width="104" height="56" rx="12" fill="#fff" stroke="#2563eb" stroke-width="2"/><text x="192" y="44" text-anchor="middle" font-size="10.5" font-weight="800" fill="#2563eb">PNG · PDF · SVG</text><text x="192" y="62" text-anchor="middle" font-size="9.5" fill="#64748b">PPT 16:9 가능</text></svg>
+          <div class="text-xs font-extrabold">9. 저장 · 불러오기</div>
+          <p class="text-[11.5px] text-slate-600 leading-relaxed">위쪽 <b>저장·불러오기</b>에서 <b>작업 파일</b>로 저장하면 사진 원본까지 담겨 다른 기기에서 이어서 고칠 수 있습니다. 발표·인쇄용은 PNG·PDF·SVG로 내보내고, <b>PPT 16:9</b>를 켜면 와이드 슬라이드 크기로 맞춥니다. 미리보기 창 안에서 저장이 막히면 그림을 길게 눌러 저장하세요.</p>
+        </div>
+        <div class="rounded-2xl border border-slate-200 p-3.5 bg-slate-50/70 space-y-2">
+          <svg viewBox="0 0 260 96" class="w-full h-24 rounded-xl bg-white border border-slate-100" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif"><rect x="70" y="20" width="120" height="56" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/><circle cx="104" cy="48" r="10" fill="#bfdbfe"/><circle cx="156" cy="48" r="10" fill="#bfdbfe"/><path d="M92 48 h-22 M168 48 h22" stroke="#2563eb" stroke-width="2.2"/><path d="M70 48 l7 -5 v10z M190 48 l-7 -5 v10z" fill="#2563eb"/></svg>
+          <div class="text-xs font-extrabold">10. 화면 확대 · 이동</div>
+          <p class="text-[11.5px] text-slate-600 leading-relaxed">두 손가락으로 벌리고 오므려 확대·축소(1~3000%)하고, 빈 곳을 끌어 이동합니다. PC는 휠·트랙패드로 합니다. 아래 <b>화면 맞춤</b>을 누르면 전체가 한눈에 들어옵니다.</p>
         </div>
       </div>
     </div>
   </div>
-
-  <!-- 공용 입력/확인 다이얼로그 (alert/confirm 미사용) -->
   <div id="modal-lightbox" class="hidden fixed inset-0 z-[60] bg-black/85 overflow-auto" style="touch-action:auto">
     <div class="fixed top-3 right-3 z-10 flex gap-2">
       <span id="lb-hint" class="px-3 py-1.5 rounded-xl bg-white/15 text-white text-xs font-bold">사진을 누르면 원본 크기</span>
       <button id="lb-del" class="px-3 py-1.5 rounded-xl bg-rose-600 text-white text-xs font-bold">삭제</button>
       <button id="lb-close" class="px-3 py-1.5 rounded-xl bg-white text-slate-900 text-xs font-bold">닫기</button>
     </div>
-    <div id="lb-wrap" class="min-w-full min-h-full flex items-center justify-center p-4 pb-28"><img id="lightbox-img" class="rounded-xl" style="max-width:100%;max-height:calc(100vh - 150px)" alt="" /></div>
-    <div id="lb-tools" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-10 flex flex-wrap items-center justify-center gap-2 px-3 py-2.5 rounded-2xl bg-white text-slate-900 text-xs font-bold shadow-2xl w-[min(94vw,460px)]">
-      <span class="flex-shrink-0">카드 속 크기</span>
-      <input id="lb-size" type="range" min="40" max="480" step="2" class="flex-1 min-w-[120px] accent-blue-600" />
-      <span id="lb-size-v" class="w-10 text-right tabular-nums">84</span>
-      <button id="lb-crop" class="px-3 py-1.5 rounded-xl bg-slate-900 text-white">자르기</button>
-      <button id="lb-orig" class="px-3 py-1.5 rounded-xl bg-slate-100">원본으로</button>
-    </div>
-    <div id="lb-cropbar" class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2 px-3 py-2.5 rounded-2xl bg-white text-slate-900 text-xs font-bold shadow-2xl">
-      <span>네모 안을 끌어 옮기고, 모서리를 끌어 크기 조절</span>
-      <button id="lb-crop-apply" class="px-3 py-1.5 rounded-xl bg-blue-600 text-white">자르기 적용</button>
-      <button id="lb-crop-cancel" class="px-3 py-1.5 rounded-xl bg-slate-100">취소</button>
-    </div>
-    <div id="lb-cropbox" class="hidden" style="position:fixed;z-index:15;border:2px solid #fff;box-shadow:0 0 0 9999px rgba(0,0,0,.55);touch-action:none;cursor:move">
-      <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.35) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.35) 1px,transparent 1px);background-size:33.33% 33.33%;pointer-events:none"></div>
-      <span data-c="nw" style="position:absolute;left:-12px;top:-12px;width:24px;height:24px;border-radius:999px;background:#fff;border:3px solid #2563eb;cursor:nwse-resize"></span>
-      <span data-c="ne" style="position:absolute;right:-12px;top:-12px;width:24px;height:24px;border-radius:999px;background:#fff;border:3px solid #2563eb;cursor:nesw-resize"></span>
-      <span data-c="sw" style="position:absolute;left:-12px;bottom:-12px;width:24px;height:24px;border-radius:999px;background:#fff;border:3px solid #2563eb;cursor:nesw-resize"></span>
-      <span data-c="se" style="position:absolute;right:-12px;bottom:-12px;width:24px;height:24px;border-radius:999px;background:#fff;border:3px solid #2563eb;cursor:nwse-resize"></span>
-    </div>
+    <div id="lb-wrap" class="min-w-full min-h-full flex items-center justify-center p-4"><img id="lightbox-img" class="rounded-xl" style="max-width:100%;max-height:calc(100vh - 32px)" alt="" /></div>
   </div>
   <div id="modal-dialog" class="hidden fixed inset-0 z-[60] bg-slate-900/55 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white text-slate-900 w-full max-w-sm rounded-3xl shadow-2xl p-5 space-y-3.5">
@@ -916,7 +1205,7 @@
       const ch = (sh) => Math.round(((A >> sh) & 255) * (1 - t) + ((B >> sh) & 255) * t);
       return '#' + ((1 << 24) + (ch(16) << 16) + (ch(8) << 8) + ch(0)).toString(16).slice(1);
     };
-    const mkTheme = (o) => Object.assign({ desc: '', decor: 'none', cs: 'speech', bs: 'dashed', ar: 'classic', br: 'bezier', ns: 'pill', font: "'Pretendard Variable',Pretendard,'Noto Sans KR',-apple-system,sans-serif", pat: 'none', patC: 'transparent', dark: false }, o, {
+    const mkTheme = (o) => Object.assign({ desc: '', decor: 'none', cs: 'speech', bs: 'dashed', ar: 'classic', br: 'bezier', ns: 'pill', font: "'Pretendard Variable',Pretendard,'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',-apple-system,sans-serif", pat: 'none', patC: 'transparent', dark: false }, o, {
       uiBg: hexA(o.bg, 0.95), uiTxt: o.txt, uiBdr: o.dark ? 'rgba(255,255,255,0.16)' : 'rgba(15,23,42,0.12)',
       nBg: o.card, rBg: o.root, rTxt: lum(o.root) > 150 ? '#0f172a' : '#ffffff', rBdr: o.rb || o.root });
     const THEMES = [
@@ -1000,7 +1289,66 @@
     const uid = (p = 'n') => p + '_' + Math.random().toString(36).slice(2, 9);
     const getTheme = (id) => THEMES.find(t => t.id === (LEGACY_THEME[id] || id)) || THEMES[0];
     const esc = (s) => String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-    const plainText = (html) => { const d = document.createElement('div'); d.innerHTML = html || ''; return d.textContent || ''; };
+    // HTML을 '실행되지 않는' 문서로 해석 (이미지 로딩·스크립트 실행 없음)
+    const inertDoc = (html) => new DOMParser().parseFromString(`<body>${html || ''}</body>`, 'text/html').body;
+    const plainText = (html) => (inertDoc(html).textContent || '');
+    // 카드 글자 서식은 허용한 태그·서식만 남기고 나머지(스크립트, 이벤트, 링크, 외부 이미지 등)는 모두 제거
+    const SAFE_TAGS = new Set(['SPAN', 'B', 'STRONG', 'I', 'EM', 'U', 'S', 'BR', 'DIV', 'P', 'FONT', 'SUB', 'SUP', 'MARK']);
+    const SAFE_CSS = new Set(['color', 'background-color', 'font-family', 'font-weight', 'font-size', 'font-style', 'text-decoration', 'text-decoration-line']);
+    const sanCache = new Map();
+    function sanitizeHtml(html) {
+      if (typeof html !== 'string') return '';
+      if (sanCache.has(html)) return sanCache.get(html);
+      const body = inertDoc(html);
+      const walk = (el) => {
+        [...el.childNodes].forEach(ch => {
+          if (ch.nodeType === 3) return;
+          if (ch.nodeType !== 1) { ch.remove(); return; }
+          if (!SAFE_TAGS.has(ch.tagName)) {
+            if (/^(SCRIPT|STYLE|IFRAME|OBJECT|EMBED|SVG|MATH|TEMPLATE|NOSCRIPT|LINK|META|IMG|VIDEO|AUDIO|INPUT|TEXTAREA|SELECT|BUTTON|FORM)$/.test(ch.tagName)) { ch.remove(); return; }
+            walk(ch); ch.replaceWith(...ch.childNodes); return;
+          }
+          const keep = [];
+          if (ch.hasAttribute('style')) {
+            ch.getAttribute('style').split(';').forEach(decl => {
+              const i = decl.indexOf(':'); if (i < 0) return;
+              const k = decl.slice(0, i).trim().toLowerCase(), v = decl.slice(i + 1).trim();
+              if (SAFE_CSS.has(k) && !/url\s*\(|expression|javascript:|[<>]/i.test(v)) keep.push(`${k}:${v}`);
+            });
+          }
+          const color = ch.tagName === 'FONT' ? ch.getAttribute('color') : null;
+          [...ch.attributes].forEach(at => ch.removeAttribute(at.name));
+          if (keep.length) ch.setAttribute('style', keep.join(';'));
+          if (color && /^#?[0-9a-z]+$/i.test(color)) ch.setAttribute('color', color);
+          walk(ch);
+        });
+      };
+      walk(body);
+      const out = body.innerHTML;
+      if (sanCache.size > 2000) sanCache.clear();
+      sanCache.set(html, out);
+      return out;
+    }
+    function sanitizeMap(m) {
+      if (!m || !m.nodes) return m;
+      Object.values(m.nodes).forEach(n => {
+        n.html = sanitizeHtml(n.html);
+        (n.att || []).forEach(a => {
+          if (a.type === 'link' && !/^https?:\/\//i.test(a.url || '')) a.url = '';
+          ['thumb', 'data', 'origThumb'].forEach(k => { if (a[k] && !/^data:(image\/(png|jpe?g|webp|gif)|application\/pdf);base64,/i.test(a[k])) delete a[k]; });
+        });
+      });
+      // 그림·선·관계선·영역에 들어가는 값도 숫자/색/이름표 형식만 허용 (속성 탈출 차단)
+      const safeColor = (c, d) => (typeof c === 'string' && /^(#[0-9a-f]{3,8}|rgba?\([\d.,\s%]+\)|[a-z]+)$/i.test(c.trim())) ? c.trim() : d;
+      const safeId = (v) => (typeof v === 'string' && /^[\w-]+$/.test(v)) ? v : uid('x');
+      const num = (v, d = 0) => (typeof v === 'number' && isFinite(v)) ? v : (isFinite(+v) ? +v : d);
+      const fixStroke = (st) => { st.color = safeColor(st.color, '#0f172a'); st.width = num(st.width, 3); st.pts = (st.pts || []).map(q => ({ x: num(q.x), y: num(q.y) })); if (st.id) st.id = safeId(st.id); };
+      (m.strokes || []).forEach(fixStroke);
+      (m.groups || []).forEach(g => { g.id = safeId(g.id); ['x', 'y', 'w', 'h', 'vbW', 'vbH'].forEach(k => g[k] = num(g[k], 1)); (g.strokes || []).forEach(fixStroke); });
+      (m.relationships || []).forEach(r => { r.id = safeId(r.id); if (r.color) r.color = safeColor(r.color, undefined); });
+      (m.areas || []).forEach(a => { a.id = safeId(a.id); if (a.color) a.color = safeColor(a.color, undefined); });
+      return m;
+    }
 
     function createSampleMap(title = '궁극의 마인드맵') {
       const r = 'n_root', a = 'n_a', a1 = 'n_a1', a2 = 'n_a2', b = 'n_b', b1 = 'n_b1', c = 'n_c', c1 = 'n_c1', d = 'n_d', d1 = 'n_d1';
@@ -1038,8 +1386,47 @@
       };
     }
 
+    // ===== 사진 미리보기는 큰 저장소(IndexedDB)로: 기본 저장소(5MB)에는 글자·구조만 =====
+    let thumbsInIDB = false;
+    const storedThumbs = new Map(); // 키 → 저장된 내용 지문
+    const thumbSig = (v) => v.length + ':' + v.slice(-48);
+    const thumbKey = (field, id) => (field === 'thumb' ? 'th_' : 'tho_') + id;
+    function storeReplacer(k, v) {
+      if (thumbsInIDB && (k === 'thumb' || k === 'origThumb') && typeof v === 'string' && this && this.id) {
+        const key = thumbKey(k, this.id), sig = thumbSig(v);
+        if (storedThumbs.get(key) === sig) return undefined; // 이미 안전하게 따로 보관됨
+        if (storedThumbs.get(key) !== 'pending:' + sig) {
+          storedThumbs.set(key, 'pending:' + sig);
+          AssetDB.put(key, v).then(() => { storedThumbs.set(key, sig); clearTimeout(storeReplacer._t); storeReplacer._t = setTimeout(saveStore, 300); }).catch(() => storedThumbs.delete(key));
+        }
+      }
+      return v;
+    }
+    async function initThumbStore() {
+      try {
+        await AssetDB.put('__probe__', 1);
+        if ((await AssetDB.get('__probe__')) !== 1) return;
+        thumbsInIDB = true;
+        // 저장소에서 빠져 있는 미리보기를 채워 넣음 (없으면 원본에서 다시 만듦)
+        let changed = false;
+        for (const m of Object.values(store.maps)) for (const n of Object.values(m.nodes || {})) for (const a of (n.att || [])) {
+          if (a.type !== 'image') continue;
+          for (const field of ['thumb', 'origThumb']) {
+            if (a[field]) { continue; }
+            const v = await AssetDB.get(thumbKey(field, a.id)).catch(() => null);
+            if (v) { a[field] = v; storedThumbs.set(thumbKey(field, a.id), thumbSig(v)); changed = true; }
+            else if (field === 'thumb' && a.ref) {
+              const full = await AssetDB.get(a.ref).catch(() => null);
+              if (full) { try { const im = await loadImg(full); a.thumb = cutImage(im, 0, 0, im.naturalWidth, im.naturalHeight, 900, 'image/jpeg', 0.9); changed = true; } catch (e) {} }
+            }
+          }
+        }
+        if (changed) render();
+        saveStore();
+      } catch (e) { thumbsInIDB = false; }
+    }
     function getUsageStats() {
-      const bytes = new Blob([JSON.stringify(store.maps)]).size;
+      const bytes = new Blob([JSON.stringify(store.maps, storeReplacer)]).size;
       const count = Object.keys(store.maps).length;
       const maxMaps = store.quota.maxMaps || 5, maxBytes = store.quota.maxBytes || 4194304;
       return { count, maxMaps, bytes, kb: +(bytes/1024).toFixed(1), maxKB: Math.round(maxBytes/1024), pctMaps: Math.min(100, Math.round(count/maxMaps*100)), pctBytes: Math.min(100, Math.round(bytes/maxBytes*100)) };
@@ -1057,7 +1444,7 @@
       if (map) { map.updatedAt = Date.now(); store.maps[map.id] = map; store.activeId = map.id; }
       if (LS_OK) {
         try {
-          localStorage.setItem(STORE_KEY, JSON.stringify(store));
+          localStorage.setItem(STORE_KEY, JSON.stringify(store, storeReplacer));
           localStorage.setItem(STICKER_KEY, JSON.stringify(stickers));
         } catch (e) {
           const quota = e && (e.name === 'QuotaExceededError' || e.name === 'NS_ERROR_DOM_QUOTA_REACHED' || e.code === 22 || e.code === 1014);
@@ -1100,6 +1487,7 @@
             store = Object.assign({ quota: { maxMaps: 5, maxBytes: 4194304 } }, p);
             map = store.maps[store.activeId] || store.maps[Object.keys(store.maps)[0]];
             map.strokes = map.strokes || []; map.groups = map.groups || []; map.placement = map.placement || 'hybrid';
+            Object.values(store.maps).forEach(sanitizeMap);
             return;
           }
         }
@@ -1113,8 +1501,9 @@
       importAll: (json) => {
         try {
           const p = typeof json === 'string' ? JSON.parse(json) : json;
-          if (p && p.maps) { store = p; map = store.maps[store.activeId] || store.maps[Object.keys(store.maps)[0]]; saveStore(); render(); fitView(); return true; }
+          if (p && p.maps) { Object.values(p.maps).forEach(sanitizeMap); store = p; map = store.maps[store.activeId] || store.maps[Object.keys(store.maps)[0]]; saveStore(); render(); fitView(); return true; }
           if (p && p.rootId && p.nodes) {
+            sanitizeMap(p);
             const id = p.id || uid('map'); p.id = id; p.strokes = p.strokes || []; p.groups = p.groups || [];
             switchHistory(p); store.maps[id] = p; store.activeId = id; map = p; selectedId = null;
             saveStore(); render(); fitView(); return true;
@@ -1289,9 +1678,21 @@
         x0: p.x - p.w / 2, x1: p.x - p.w / 2 + Math.max(p.w, p.calloutW),
         y0: p.y - p.h / 2 - (p.calloutH ? p.calloutH + CALLOUT_GAP : 0), y1: p.y + p.h / 2 + 16
       });
+      // 카드가 많아도 빠르게: 화면을 칸으로 나눠 가까운 칸의 카드끼리만 비교
+      const nearPairs = () => {
+        const boxes = ids.map(id => box(posMap[id]));
+        let maxW = 0, maxH = 0; boxes.forEach(b => { maxW = Math.max(maxW, b.x1 - b.x0); maxH = Math.max(maxH, b.y1 - b.y0); });
+        const cw = Math.max(80, maxW + GAP), ch = Math.max(60, maxH + GAP), grid = new Map(), pairs = [];
+        boxes.forEach((b, i) => {
+          const gx = Math.floor(b.x0 / cw), gy = Math.floor(b.y0 / ch);
+          for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) (grid.get((gx + dx) + ',' + (gy + dy)) || []).forEach(j => pairs.push([j, i]));
+          const k = gx + ',' + gy; if (!grid.has(k)) grid.set(k, []); grid.get(k).push(i);
+        });
+        return pairs;
+      };
       for (let iter = 0; iter < 30; iter++) {
         let moved = false;
-        for (let i = 0; i < ids.length; i++) for (let j = i + 1; j < ids.length; j++) {
+        for (const [i, j] of (ids.length > 40 ? nearPairs() : ids.flatMap((_, i) => ids.slice(i + 1).map((__, k) => [i, i + 1 + k])))) {
           const a = posMap[ids[i]], b = posMap[ids[j]], A = box(a), B = box(b);
           const ox = Math.min(A.x1, B.x1) - Math.max(A.x0, B.x0) + GAP;
           const oy = Math.min(A.y1, B.y1) - Math.max(A.y0, B.y0) + GAP;
@@ -1941,11 +2342,16 @@
 
         const td = document.createElement('div');
         td.className = 'mm-node-text'; td.contentEditable = multi ? 'false' : 'true'; td.spellcheck = false;
-        td.innerHTML = n.html || '';
+        td.innerHTML = sanitizeHtml(n.html || '');
         td.addEventListener('mousedown', (e) => { if (document.activeElement === td && !multi) e.stopPropagation(); });
         td.addEventListener('touchstart', (e) => { if (document.activeElement === td && !multi) { e.stopPropagation(); lastTouchAt = Date.now(); } }, { passive: true });
+        td.addEventListener('paste', (e) => {
+          e.preventDefault();
+          const t = (e.clipboardData || window.clipboardData).getData('text/plain') || '';
+          document.execCommand('insertText', false, t);
+        });
         td.addEventListener('blur', () => {
-          const cleaned = td.innerHTML.trim() || '제목 없음';
+          const cleaned = sanitizeHtml(td.innerHTML.trim()) || '제목 없음';
           if (cleaned !== n.html) {
             pushHist(); n.html = cleaned;
             if (id === map.rootId && map.title === '새 마인드맵') map.title = plainText(cleaned);
@@ -2327,9 +2733,9 @@
     function clampPanel() {
       const r = floatPanel.getBoundingClientRect(), vw = window.innerWidth, vh = window.innerHeight;
       floatPanel.style.left = `${Math.max(4, Math.min(vw - Math.min(r.width, vw) - 4, r.left))}px`;
-      const top = Math.max(4, Math.min(vh - 170, r.top));
+      const top = Math.max(4, Math.min(vh - 244, r.top));
       floatPanel.style.top = `${top}px`;
-      if (floatPanel.dataset.manual) floatPanel.style.maxHeight = `${Math.max(160, vh - top - 8)}px`;
+      if (floatPanel.dataset.manual) floatPanel.style.maxHeight = `${Math.max(160, vh - top - 84)}px`; // 아래 도구 막대는 가리지 않음
     }
     (function initPanelDrag() {
       let pd = null;
@@ -2402,12 +2808,24 @@
       savedRange = null;
     }
 
+    // 카드 전체에 서식을 줄 때: 안쪽에 남아 있는 같은 서식은 지우고 한 겹으로만 감쌈
+    function cleanProp(root, cssProp) {
+      root.querySelectorAll('[style]').forEach(el => { el.style.removeProperty(cssProp); if (!el.getAttribute('style').trim()) el.removeAttribute('style'); });
+      root.querySelectorAll('span:not([style])').forEach(sp => sp.replaceWith(...sp.childNodes));
+    }
+    function setWholeStyle(html, cssProp, value) {
+      const body = inertDoc(sanitizeHtml(html)); cleanProp(body, cssProp);
+      const only = body.childNodes.length === 1 && body.firstChild.nodeType === 1 && body.firstChild.tagName === 'SPAN' ? body.firstChild : null;
+      if (only) only.style.setProperty(cssProp, value);
+      else { const sp = body.ownerDocument.createElement('span'); sp.style.setProperty(cssProp, value); while (body.firstChild) sp.appendChild(body.firstChild); body.appendChild(sp); }
+      return sanitizeHtml(body.innerHTML);
+    }
     function applyInlineStyle(styleProp, value) {
       if (!selectedId || !map.nodes[selectedId]) return;
       if (multi) {
         pushHist();
         const cp = styleProp === 'fontFamily' ? 'font-family' : styleProp === 'fontWeight' ? 'font-weight' : 'color';
-        selIds.forEach(i => { const m = map.nodes[i]; if (m) m.html = `<span style="${cp}:${value}">${m.html}</span>`; });
+        selIds.forEach(i => { const m = map.nodes[i]; if (m) m.html = setWholeStyle(m.html, cp, value); });
         saveStore(); render(); return;
       }
       const n = map.nodes[selectedId];
@@ -2417,11 +2835,17 @@
       if (savedRange && textEl && textEl.contains(savedRange.commonAncestorContainer) && !savedRange.collapsed) {
         const span = document.createElement('span');
         span.style[styleProp] = value;
-        try { span.appendChild(savedRange.extractContents()); savedRange.insertNode(span); n.html = textEl.innerHTML; }
-        catch (e) { n.html = `<span style="${cssProp}:${value}">${n.html}</span>`; }
+        try {
+          span.appendChild(savedRange.extractContents()); cleanProp(span, cssProp); span.style.setProperty(cssProp, value);
+          savedRange.insertNode(span);
+          textEl.querySelectorAll('span:not([style])').forEach(sp => sp.replaceWith(...sp.childNodes));
+          textEl.querySelectorAll('span[style=""]').forEach(sp => sp.replaceWith(...sp.childNodes));
+          n.html = sanitizeHtml(textEl.innerHTML);
+        }
+        catch (e) { n.html = setWholeStyle(n.html, cssProp, value); }
         savedRange = null;
       } else {
-        n.html = `<span style="${cssProp}:${value}">${n.html}</span>`;
+        n.html = setWholeStyle(n.html, cssProp, value);
       }
       saveStore(); render();
     }
@@ -2543,11 +2967,11 @@
     const lbImg = document.getElementById('lightbox-img'), lbBox = document.getElementById('modal-lightbox');
     function lbFit(fit) {
       lbBox.dataset.full = fit ? '' : '1';
-      lbImg.style.maxWidth = fit ? '100%' : 'none'; lbImg.style.maxHeight = fit ? 'calc(100vh - 150px)' : 'none';
+      lbImg.style.maxWidth = fit ? '100%' : 'none'; lbImg.style.maxHeight = fit ? 'calc(100vh - 32px)' : 'none';
       lbImg.style.width = fit ? '' : `${lbImg.naturalWidth}px`;
       document.getElementById('lb-hint').textContent = fit ? '사진을 누르면 원본 크기' : '사진을 누르면 화면에 맞춤';
     }
-    lbImg.onclick = (e) => { e.stopPropagation(); if (cropSt) return; lbFit(!!lbBox.dataset.full); };
+    lbImg.onclick = (e) => { e.stopPropagation(); lbFit(!!lbBox.dataset.full); };
     document.getElementById('lb-close').onclick = (e) => { e.stopPropagation(); closeModal('modal-lightbox'); };
     lbBox.addEventListener('click', (e) => { if (e.target === lbBox || e.target.id === 'lb-wrap') closeModal('modal-lightbox'); });
 
@@ -2558,21 +2982,8 @@
       if (nid) { closeModal('modal-lightbox'); deleteAtt(nid, lbCurrent.id); }
     };
     // ===== 이미지: 카드 속 크기 조절 + 자르기 =====
-    let cropSt = null, sizeHistPushed = false;
     const attOwner = (a) => Object.keys(map.nodes).find(k => (map.nodes[k].att || []).some(x => x.id === a.id));
     const imgDefaultW = (a) => Math.round(Math.min(400, 84 * ((a.w && a.h) ? a.w / a.h : 4 / 3)));
-    function syncSizeUI(a) {
-      const v = a.dw || imgDefaultW(a);
-      document.getElementById('lb-size').value = v; document.getElementById('lb-size-v').textContent = v;
-      document.getElementById('lb-orig').classList.toggle('hidden', !a.origRef && !a.cropped);
-    }
-    document.getElementById('lb-size').addEventListener('input', (e) => {
-      const a = lbCurrent; if (!a) return;
-      if (!sizeHistPushed) { pushHist(); sizeHistPushed = true; }
-      a.dw = parseInt(e.target.value, 10); document.getElementById('lb-size-v').textContent = a.dw;
-      clearTimeout(syncSizeUI._t); syncSizeUI._t = setTimeout(() => { saveStore(); render(); }, 60);
-    });
-    document.getElementById('lb-size').addEventListener('change', () => { sizeHistPushed = false; saveStore(); render(); });
     const loadImg = (src) => new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = src; });
     function cutImage(im, sx, sy, sw, sh, maxSide, mime, q) {
       const k = Math.min(1, maxSide / Math.max(sw, sh)), c = document.createElement('canvas');
@@ -2582,49 +2993,6 @@
       cx.drawImage(im, sx, sy, sw, sh, 0, 0, c.width, c.height);
       return c.toDataURL(mime, q);
     }
-    const cropBox = document.getElementById('lb-cropbox');
-    function placeCropBox() {
-      const r = cropSt.r;
-      cropBox.style.left = `${r.x}px`; cropBox.style.top = `${r.y}px`; cropBox.style.width = `${r.w}px`; cropBox.style.height = `${r.h}px`;
-    }
-    document.getElementById('lb-crop').onclick = (e) => {
-      e.stopPropagation(); if (!lbCurrent) return;
-      lbFit(true); lbBox.scrollTo(0, 0);
-      const ir = lbImg.getBoundingClientRect();
-      cropSt = { img: { x: ir.left, y: ir.top, w: ir.width, h: ir.height }, r: { x: ir.left + ir.width * 0.1, y: ir.top + ir.height * 0.1, w: ir.width * 0.8, h: ir.height * 0.8 } };
-      placeCropBox(); cropBox.classList.remove('hidden');
-      document.getElementById('lb-tools').classList.add('hidden'); document.getElementById('lb-cropbar').classList.remove('hidden');
-    };
-    function endCrop() {
-      cropSt = null; cropBox.classList.add('hidden');
-      document.getElementById('lb-tools').classList.remove('hidden'); document.getElementById('lb-cropbar').classList.add('hidden');
-    }
-    document.getElementById('lb-crop-cancel').onclick = (e) => { e.stopPropagation(); endCrop(); };
-    (function initCropDrag() {
-      let d = null;
-      cropBox.addEventListener('pointerdown', (e) => {
-        if (!cropSt) return; e.preventDefault(); e.stopPropagation();
-        d = { c: e.target.dataset.c || 'move', sx: e.clientX, sy: e.clientY, r0: { ...cropSt.r }, pid: e.pointerId };
-        try { cropBox.setPointerCapture(e.pointerId); } catch (err) {}
-      });
-      cropBox.addEventListener('pointermove', (e) => {
-        if (!d || !cropSt || e.pointerId !== d.pid) return; e.preventDefault();
-        const dx = e.clientX - d.sx, dy = e.clientY - d.sy, I = cropSt.img, r0 = d.r0, MIN = 24;
-        let { x, y, w, h } = r0;
-        if (d.c === 'move') { x = Math.min(Math.max(I.x, x + dx), I.x + I.w - w); y = Math.min(Math.max(I.y, y + dy), I.y + I.h - h); }
-        else {
-          let x1 = r0.x, y1 = r0.y, x2 = r0.x + r0.w, y2 = r0.y + r0.h;
-          if (d.c.includes('w')) x1 = Math.min(Math.max(I.x, r0.x + dx), x2 - MIN);
-          if (d.c.includes('e')) x2 = Math.max(Math.min(I.x + I.w, r0.x + r0.w + dx), x1 + MIN);
-          if (d.c.includes('n')) y1 = Math.min(Math.max(I.y, r0.y + dy), y2 - MIN);
-          if (d.c.includes('s')) y2 = Math.max(Math.min(I.y + I.h, r0.y + r0.h + dy), y1 + MIN);
-          x = x1; y = y1; w = x2 - x1; h = y2 - y1;
-        }
-        cropSt.r = { x, y, w, h }; placeCropBox();
-      });
-      const up = () => { d = null; };
-      cropBox.addEventListener('pointerup', up); cropBox.addEventListener('pointercancel', up);
-    })();
     // 자르기 핵심: 늘 원본에서 잘라 화질 유지 (이미 자른 사진을 다시 자르면 원본 기준으로 합성)
     async function cropAttachment(a, fx, fy, fw, fh) {
       const c = a.crop || { x: 0, y: 0, w: 1, h: 1 };
@@ -2658,20 +3026,10 @@
       saveStore(); render(); toast('원본 사진으로 되돌렸습니다.');
       return src;
     }
-    document.getElementById('lb-crop-apply').onclick = async (e) => {
-      e.stopPropagation(); const a = lbCurrent; if (!a || !cropSt) return;
-      const I = cropSt.img, r = cropSt.r;
-      try { const out = await cropAttachment(a, (r.x - I.x) / I.w, (r.y - I.y) / I.h, r.w / I.w, r.h / I.h); lbImg.src = out; endCrop(); syncSizeUI(a); toast('사진을 잘랐습니다.'); }
-      catch (err) { toast('사진을 자르지 못했습니다.', 'err'); endCrop(); }
-    };
-    document.getElementById('lb-orig').onclick = async (e) => {
-      e.stopPropagation(); const a = lbCurrent; if (!a) return;
-      try { const src = await restoreOriginal(a); if (src) { lbImg.src = src; syncSizeUI(a); } } catch (err) { toast('원본을 찾지 못했습니다.', 'err'); }
-    };
 
     async function openAtt(a) {
       if (a.type === 'image') {
-        lbCurrent = a; endCrop(); syncSizeUI(a); sizeHistPushed = false;
+        lbCurrent = a;
         lbImg.src = a.thumb || a.data || ''; lbFit(true); lbBox.scrollTo(0, 0); openModal('modal-lightbox');
         const full = await attData(a);
         if (/^data:image\//.test(full)) { lbImg.src = full; lbImg.onload = () => lbFit(!lbBox.dataset.full); }
@@ -2791,7 +3149,7 @@
       const rec = (k) => { rm.add(k); (map.nodes[k]?.children || []).forEach(rec); delete map.nodes[k]; };
       rec(id);
       map.relationships = (map.relationships || []).filter(r => !rm.has(r.from) && !rm.has(r.to));
-      selectedId = null; hideFloatPanel(); saveStore(); render(); toastUndo('카드를 삭제했습니다.');
+      selectedId = null; hideFloatPanel(); saveStore(); render(); toastUndo(rm.size > 1 ? `카드 ${rm.size}장(하위 포함)을 삭제했습니다.` : '카드를 삭제했습니다.');
     }
 
     function isDesc(childId, ancId) {
@@ -3372,53 +3730,6 @@
       ctx.stroke(); ctx.restore();
     }
 
-    function buildExportPNG() {
-      const theme = getTheme(map.themeId), ps = Object.values(posMap);
-      let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
-      ps.forEach(p => { x0 = Math.min(x0, p.x - p.w/2 - 80); x1 = Math.max(x1, p.x + p.w/2 + 80); y0 = Math.min(y0, p.y - p.h/2 - p.calloutH - 80); y1 = Math.max(y1, p.y + p.h/2 + 80); });
-      (map.strokes || []).forEach(st => st.pts.forEach(p => { x0 = Math.min(x0, p.x - 40); x1 = Math.max(x1, p.x + 40); y0 = Math.min(y0, p.y - 40); y1 = Math.max(y1, p.y + 40); }));
-
-      const w = Math.ceil(x1 - x0), h = Math.ceil(y1 - y0), sc = 2;
-      const cv = document.createElement('canvas'); cv.width = w * sc; cv.height = h * sc;
-      const ctx = cv.getContext('2d'); ctx.scale(sc, sc);
-      ctx.fillStyle = theme.bg; ctx.fillRect(0, 0, w, h);
-      ctx.translate(-x0, -y0);
-
-      Object.keys(posMap).forEach(id => {
-        const n = map.nodes[id]; if (!n?.boundary) return;
-        const b = subBounds(id); if (!b) return;
-        ctx.fillStyle = (posMap[id].color || '#2563eb') + '16'; ctx.strokeStyle = posMap[id].color || '#2563eb'; ctx.lineWidth = 2;
-        ctx.beginPath(); ctx.roundRect(b.x0 - 28, b.y0 - 48, (b.x1 - b.x0) + 56, (b.y1 - b.y0) + 94, 16); ctx.fill(); ctx.stroke();
-      });
-      Object.keys(posMap).forEach(id => {
-        const pId = map.nodes[id]?.parentId; if (!pId || !posMap[pId]) return;
-        const { x1: ax, y1: ay, x2: bx, y2: by } = branchPts(posMap[pId], posMap[id]);
-        ctx.strokeStyle = posMap[id].color || '#2563eb'; ctx.lineWidth = posMap[id].level === 1 ? 3.2 : 2;
-        ctx.beginPath(); ctx.moveTo(ax, ay); ctx.bezierCurveTo((ax+bx)/2, ay, (ax+bx)/2, by, bx, by); ctx.stroke();
-      });
-      Object.keys(posMap).forEach(id => {
-        const n = map.nodes[id], p = posMap[id];
-        ctx.fillStyle = p.level === 0 ? (n.color || theme.rBg) : theme.nBg;
-        ctx.strokeStyle = p.level === 0 ? (n.color || theme.rBdr) : p.color;
-        ctx.lineWidth = p.level <= 1 ? 2.5 : 1.7;
-        ctx.beginPath(); ctx.roundRect(p.x - p.w/2, p.y - p.h/2, p.w, p.h, p.level === 0 ? 22 : 12); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = p.level === 0 ? theme.rTxt : theme.txt;
-        ctx.font = `${p.level <= 1 || n.bold ? 700 : 500} ${p.fs}px 'Noto Sans KR', sans-serif`;
-        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-        ctx.fillText(plainText(n.html), p.x, p.y - (n.sketch?.length ? 30 : 0));
-        if (n.sketch?.length) n.sketch.forEach(st => drawStrokeCanvas(ctx, st, p.x - p.w/2 + 12, p.y - 6, (p.w - 24)/360, 68/200));
-        const cp = calloutPosMap[id];
-        if (cp && n.callout?.text) {
-          ctx.fillStyle = theme.dark ? '#1e293b' : '#fffbeb'; ctx.strokeStyle = p.color; ctx.lineWidth = 2;
-          ctx.beginPath(); ctx.roundRect(cp.x, cp.y, cp.w, cp.h, 10); ctx.fill(); ctx.stroke();
-          ctx.fillStyle = theme.dark ? '#fef08a' : '#451a03'; ctx.font = '700 11.5px "Noto Sans KR",sans-serif';
-          ctx.textAlign = 'left'; ctx.fillText('설명: ' + n.callout.text, cp.x + 10, cp.y + cp.h / 2);
-        }
-      });
-      (map.strokes || []).forEach(st => drawStrokeCanvas(ctx, st));
-      (map.groups || []).forEach(g => g.strokes.forEach(st => drawStrokeCanvas(ctx, st, g.x, g.y, g.w / g.vbW, g.h / g.vbH)));
-      return cv.toDataURL('image/png');
-    }
 
     /* =========================================================================
        15. 모달 / 다이얼로그 / 테마 갤러리 / 개요 / 맵 보관함
@@ -3591,19 +3902,21 @@
     document.getElementById('btn-stickers').onclick = () => { renderStickers(); openModal('modal-stickers'); };
     document.getElementById('btn-outline').onclick = () => { renderOutline(); openModal('modal-outline'); };
     document.getElementById('btn-cancel-link').onclick = cancelLink;
-    document.getElementById('search-input').oninput = (e) => { searchTerm = e.target.value; render(); };
-
-    /* ---- 화면 그대로 캡처(html2canvas) + PPT 16:9 맞춤 + PDF ---- */
-    const H2C_URL = 'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';
-    let h2cPromise = null, lastExport = null;
-    function loadH2C() {
-      if (window.html2canvas) return Promise.resolve();
-      if (!h2cPromise) h2cPromise = new Promise((res, rej) => {
-        const s = document.createElement('script'); s.src = H2C_URL; s.onload = res; s.onerror = () => { h2cPromise = null; rej(new Error('load')); };
-        document.head.appendChild(s); setTimeout(() => rej(new Error('timeout')), 15000);
+    // 검색: 화면을 다시 만들지 않고 해당 카드만 표시 (편집 중인 글자도 안전)
+    let searchT = 0;
+    function applySearch() {
+      const q = searchTerm.trim().toLowerCase();
+      document.querySelectorAll('.mm-node').forEach(el => {
+        const n = map.nodes[el.dataset.id];
+        el.classList.toggle('is-search-hit', !!(q && n && plainText(n.html).toLowerCase().includes(q)));
       });
-      return h2cPromise;
     }
+    document.getElementById('search-input').oninput = (e) => {
+      searchTerm = e.target.value; clearTimeout(searchT); searchT = setTimeout(applySearch, 120);
+    };
+
+    /* ---- 화면 그대로 저장(자체 렌더러) + PPT 16:9 맞춤 + PDF ---- */
+    let lastExport = null;
     function exportBounds() {
       let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
       const add = (a, b, c, d) => { x0 = Math.min(x0, a); y0 = Math.min(y0, b); x1 = Math.max(x1, c); y1 = Math.max(y1, d); };
@@ -3617,6 +3930,129 @@
       return { x0, y0, x1, y1 };
     }
     // 아이폰 미리보기 창은 SVG를 이미지로 바꾸는 것을 막아 가지선이 빠졌음 → 캔버스에 직접 그림
+    // ===== 같은 그리기 코드로 '진짜 벡터 SVG'를 만드는 기록기 (캔버스 명령 → SVG 요소) =====
+    const mkPath = (c, d) => (c && c.__svg) ? new SvgPath(d) : (d ? new Path2D(d) : new Path2D());
+    const f2 = (v) => +(+v).toFixed(2);
+    class SvgPath {
+      constructor(d) { this.d = d || ''; this.cx = 0; this.cy = 0; this.sx = 0; this.sy = 0; }
+      moveTo(x, y) { this.d += `M${f2(x)} ${f2(y)}`; this.cx = this.sx = x; this.cy = this.sy = y; }
+      lineTo(x, y) { if (!this.d) return this.moveTo(x, y); this.d += `L${f2(x)} ${f2(y)}`; this.cx = x; this.cy = y; }
+      closePath() { this.d += 'Z'; this.cx = this.sx; this.cy = this.sy; }
+      bezierCurveTo(a, b, c, d, x, y) { this.d += `C${f2(a)} ${f2(b)} ${f2(c)} ${f2(d)} ${f2(x)} ${f2(y)}`; this.cx = x; this.cy = y; }
+      quadraticCurveTo(a, b, x, y) { this.d += `Q${f2(a)} ${f2(b)} ${f2(x)} ${f2(y)}`; this.cx = x; this.cy = y; }
+      rect(x, y, w, h) { this.moveTo(x, y); this.lineTo(x + w, y); this.lineTo(x + w, y + h); this.lineTo(x, y + h); this.closePath(); }
+      arcTo(x1, y1, x2, y2, r) {
+        if (!this.d) this.moveTo(x1, y1);
+        const x0 = this.cx, y0 = this.cy;
+        const v1x = x0 - x1, v1y = y0 - y1, v2x = x2 - x1, v2y = y2 - y1, l1 = Math.hypot(v1x, v1y), l2 = Math.hypot(v2x, v2y);
+        if (r <= 0 || l1 < 1e-6 || l2 < 1e-6) return this.lineTo(x1, y1);
+        const cos = (v1x * v2x + v1y * v2y) / (l1 * l2), th = Math.acos(Math.max(-1, Math.min(1, cos)));
+        if (th < 1e-4 || Math.abs(th - Math.PI) < 1e-4) return this.lineTo(x1, y1);
+        const t = r / Math.tan(th / 2);
+        const t1x = x1 + v1x / l1 * t, t1y = y1 + v1y / l1 * t, t2x = x1 + v2x / l2 * t, t2y = y1 + v2y / l2 * t;
+        const sweep = ((x1 - x0) * (y2 - y1) - (y1 - y0) * (x2 - x1)) > 0 ? 1 : 0;
+        this.lineTo(t1x, t1y); this.d += `A${f2(r)} ${f2(r)} 0 0 ${sweep} ${f2(t2x)} ${f2(t2y)}`; this.cx = t2x; this.cy = t2y;
+      }
+      ellipse(cx, cy, rx, ry, rot, a0, a1, ccw) {
+        if (Math.abs(a1 - a0) >= Math.PI * 2 - 1e-6) {
+          this.moveTo(cx + rx, cy); this.d += `A${f2(rx)} ${f2(ry)} 0 1 1 ${f2(cx - rx)} ${f2(cy)}A${f2(rx)} ${f2(ry)} 0 1 1 ${f2(cx + rx)} ${f2(cy)}Z`; return;
+        }
+        const sx = cx + rx * Math.cos(a0), sy = cy + ry * Math.sin(a0), ex = cx + rx * Math.cos(a1), ey = cy + ry * Math.sin(a1);
+        this.d ? this.lineTo(sx, sy) : this.moveTo(sx, sy);
+        let span = ccw ? a0 - a1 : a1 - a0; while (span < 0) span += Math.PI * 2;
+        this.d += `A${f2(rx)} ${f2(ry)} 0 ${span > Math.PI ? 1 : 0} ${ccw ? 0 : 1} ${f2(ex)} ${f2(ey)}`; this.cx = ex; this.cy = ey;
+      }
+      arc(cx, cy, r, a0, a1, ccw) { this.ellipse(cx, cy, r, r, 0, a0, a1, ccw); }
+    }
+    class SvgRecorder {
+      constructor(w, h) { this.__svg = true; this.w = w; this.h = h; this.out = []; this.defs = []; this.n = 0; this.cur = null;
+        this.st = { m: [1, 0, 0, 1, 0, 0], globalAlpha: 1, fillStyle: '#000', strokeStyle: '#000', lineWidth: 1, lineCap: 'butt', lineJoin: 'miter', dash: [],
+          shadowColor: 'transparent', shadowBlur: 0, shadowOffsetX: 0, shadowOffsetY: 0, font: '10px sans-serif', textAlign: 'start', textBaseline: 'alphabetic', letterSpacing: '0px', clip: null };
+        this.stack = [];
+        ['globalAlpha', 'fillStyle', 'strokeStyle', 'lineWidth', 'lineCap', 'lineJoin', 'shadowColor', 'shadowBlur', 'shadowOffsetX', 'shadowOffsetY', 'font', 'textAlign', 'textBaseline', 'letterSpacing', 'imageSmoothingQuality']
+          .forEach(k => Object.defineProperty(this, k, { get: () => this.st[k], set: (v) => { this.st[k] = v; } }));
+      }
+      id(p) { return `${p}${++this.n}`; }
+      save() { this.stack.push({ ...this.st, m: this.st.m.slice(), dash: this.st.dash.slice() }); }
+      restore() { if (this.stack.length) this.st = this.stack.pop(); }
+      setTransform(a, b, c, d, e, f) { if (typeof a === 'object') ({ a, b, c, d, e, f } = a); this.st.m = [a, b, c, d, e, f]; }
+      transform(a, b, c, d, e, f) { const [A, B, C, D, E, F] = this.st.m; this.st.m = [A * a + C * b, B * a + D * b, A * c + C * d, B * c + D * d, A * e + C * f + E, B * e + D * f + F]; }
+      translate(x, y) { this.transform(1, 0, 0, 1, x, y); }
+      scale(x, y) { this.transform(x, 0, 0, y, 0, 0); }
+      rotate(t) { const c = Math.cos(t), s = Math.sin(t); this.transform(c, s, -s, c, 0, 0); }
+      setLineDash(a) { this.st.dash = (a || []).slice(); }
+      getLineDash() { return this.st.dash.slice(); }
+      beginPath() { this.cur = new SvgPath(); }
+      moveTo(x, y) { (this.cur || (this.cur = new SvgPath())).moveTo(x, y); }
+      lineTo(x, y) { (this.cur || (this.cur = new SvgPath())).lineTo(x, y); }
+      closePath() { if (this.cur) this.cur.closePath(); }
+      rect(x, y, w, h) { (this.cur || (this.cur = new SvgPath())).rect(x, y, w, h); }
+      arc(...a) { (this.cur || (this.cur = new SvgPath())).arc(...a); }
+      mat() { return `matrix(${this.st.m.map(f2).join(' ')})`; }
+      paint(v) {
+        if (!v || typeof v === 'string') return v || 'none';
+        if (v.kind === 'lin') {
+          const id = this.id('g');
+          this.defs.push(`<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${f2(v.x0)}" y1="${f2(v.y0)}" x2="${f2(v.x1)}" y2="${f2(v.y1)}">${v.stops.map(s2 => `<stop offset="${f2(s2[0])}" stop-color="${s2[1]}"/>`).join('')}</linearGradient>`);
+          return `url(#${id})`;
+        }
+        if (v.kind === 'pat') {
+          const id = this.id('p'), k = v.k || 1;
+          this.defs.push(`<pattern id="${id}" patternUnits="userSpaceOnUse" width="${f2(v.w / k)}" height="${f2(v.h / k)}"><image href="${v.url}" width="${f2(v.w / k)}" height="${f2(v.h / k)}"/></pattern>`);
+          return `url(#${id})`;
+        }
+        return 'none';
+      }
+      createLinearGradient(x0, y0, x1, y1) { const g = { kind: 'lin', x0, y0, x1, y1, stops: [] }; g.addColorStop = (o, c) => g.stops.push([o, c]); return g; }
+      createPattern(img) {
+        const url = img.toDataURL ? img.toDataURL('image/png') : img.src;
+        const p = { kind: 'pat', url, w: img.width, h: img.height, k: 1 };
+        p.setTransform = (m) => { if (m && m.a) p.k = 1 / m.a; };
+        return p;
+      }
+      common(extra = '') {
+        let a = ` transform="${this.mat()}"`;
+        if (this.st.globalAlpha < 1) a += ` opacity="${f2(this.st.globalAlpha)}"`;
+        return a + extra;
+      }
+      shadowAttr() {
+        const st = this.st;
+        if (!st.shadowColor || st.shadowColor === 'transparent' || (!st.shadowBlur && !st.shadowOffsetX && !st.shadowOffsetY)) return '';
+        const id = this.id('s');
+        this.defs.push(`<filter id="${id}" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="${f2(st.shadowOffsetX)}" dy="${f2(st.shadowOffsetY)}" stdDeviation="${f2(st.shadowBlur / 2)}" flood-color="${st.shadowColor}"/></filter>`);
+        return ` filter="url(#${id})"`;
+      }
+      emit(el) { this.out.push(this.st.clip ? `<g clip-path="url(#${this.st.clip})">${el}</g>` : el); }
+      fill(p) { const path = p || this.cur; if (!path || !path.d) return; this.emit(`<path d="${path.d}" fill="${this.paint(this.st.fillStyle)}"${this.common(this.shadowAttr())}/>`); }
+      stroke(p) {
+        const path = p || this.cur; if (!path || !path.d) return; const st = this.st;
+        const dash = st.dash.length ? ` stroke-dasharray="${st.dash.map(f2).join(' ')}"` : '';
+        this.emit(`<path d="${path.d}" fill="none" stroke="${this.paint(st.strokeStyle)}" stroke-width="${f2(st.lineWidth)}" stroke-linecap="${st.lineCap}" stroke-linejoin="${st.lineJoin}"${dash}${this.common()}/>`);
+      }
+      fillRect(x, y, w, h) { const p = new SvgPath(); p.rect(x, y, w, h); this.fill(p); }
+      clip(p) {
+        const path = p || this.cur; if (!path) return; const id = this.id('c');
+        this.defs.push(`<clipPath id="${id}" clipPathUnits="userSpaceOnUse"><path d="${path.d}" transform="${this.mat()}"/></clipPath>`);
+        this.st.clip = id;
+      }
+      fillText(t, x, y) {
+        const st = this.st, anchor = st.textAlign === 'center' ? 'middle' : (st.textAlign === 'right' || st.textAlign === 'end') ? 'end' : 'start';
+        const base = st.textBaseline === 'middle' ? 'central' : st.textBaseline === 'top' ? 'hanging' : 'alphabetic';
+        const ls = st.letterSpacing && st.letterSpacing !== '0px' ? ` letter-spacing="${st.letterSpacing}"` : '';
+        const font = String(st.font).replace(/"/g, "'");
+        this.emit(`<text x="${f2(x)}" y="${f2(y)}" fill="${this.paint(st.fillStyle)}" text-anchor="${anchor}" dominant-baseline="${base}" xml:space="preserve" style="font:${esc(font)}"${ls}${this.common()}>${esc(t)}</text>`);
+      }
+      measureText(t) { return { width: String(t).length * 8 }; }
+      drawImage(img, ...a) {
+        let src = ''; try { src = img.toDataURL ? img.toDataURL('image/png') : img.src; } catch (e) { return; }
+        if (!src) return;
+        const iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
+        let sx = 0, sy = 0, sw = iw, sh = ih, dx, dy, dw, dh;
+        if (a.length === 2) { [dx, dy] = a; dw = iw; dh = ih; } else if (a.length === 4) { [dx, dy, dw, dh] = a; } else { [sx, sy, sw, sh, dx, dy, dw, dh] = a; }
+        this.emit(`<svg x="0" y="0" overflow="visible"${this.common()}><svg x="${f2(dx)}" y="${f2(dy)}" width="${f2(dw)}" height="${f2(dh)}" viewBox="${f2(sx)} ${f2(sy)} ${f2(sw)} ${f2(sh)}" preserveAspectRatio="none"><image href="${src}" width="${iw}" height="${ih}"/></svg></svg>`);
+      }
+      toString(meta = '') { return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${Math.round(this.w)}" height="${Math.round(this.h)}" viewBox="0 0 ${f2(this.w)} ${f2(this.h)}">${meta}<defs>${this.defs.join('')}</defs>${this.out.join('')}</svg>`; }
+    }
     function drawSvgToCanvas(ctx, svg, layerW, layerH) {
       const num = (v, d) => { const n = parseFloat(v); return isNaN(n) ? d : n; };
       const markers = {};
@@ -3663,26 +4099,26 @@
           let path = null, end = null;
           const pct = (v, full) => (typeof v === 'string' && v.trim().endsWith('%')) ? full * parseFloat(v) / 100 : num(v, 0);
           if (tag === 'path') {
-            const d = a('d') || ''; path = new Path2D(d);
+            const d = a('d') || ''; path = mkPath(c, d);
             const ns = (d.match(/-?\d*\.?\d+(?:e-?\d+)?/gi) || []).map(Number);
             if (ns.length >= 4) end = { x: ns[ns.length - 2], y: ns[ns.length - 1], px: ns[ns.length - 4], py: ns[ns.length - 3] };
           } else if (tag === 'line') {
-            path = new Path2D(); const x1 = num(a('x1'), 0), y1 = num(a('y1'), 0), x2 = num(a('x2'), 0), y2 = num(a('y2'), 0);
+            path = mkPath(c); const x1 = num(a('x1'), 0), y1 = num(a('y1'), 0), x2 = num(a('x2'), 0), y2 = num(a('y2'), 0);
             path.moveTo(x1, y1); path.lineTo(x2, y2); end = { x: x2, y: y2, px: x1, py: y1 };
             if (st.fill === undefined) st.fill = 'none';
           } else if (tag === 'circle') {
-            path = new Path2D(); path.arc(num(a('cx'), 0), num(a('cy'), 0), Math.max(0, num(a('r'), 0)), 0, Math.PI * 2);
+            path = mkPath(c); path.arc(num(a('cx'), 0), num(a('cy'), 0), Math.max(0, num(a('r'), 0)), 0, Math.PI * 2);
           } else if (tag === 'ellipse') {
-            path = new Path2D(); path.ellipse(num(a('cx'), 0), num(a('cy'), 0), Math.max(0, num(a('rx'), 0)), Math.max(0, num(a('ry'), 0)), 0, 0, Math.PI * 2);
+            path = mkPath(c); path.ellipse(num(a('cx'), 0), num(a('cy'), 0), Math.max(0, num(a('rx'), 0)), Math.max(0, num(a('ry'), 0)), 0, 0, Math.PI * 2);
           } else if (tag === 'rect') {
             const x = pct(a('x'), layerW), y = pct(a('y'), layerH), w = pct(a('width'), layerW), h = pct(a('height'), layerH);
             const r = Math.min(num(a('rx'), num(a('ry'), 0)), w / 2, h / 2);
-            path = new Path2D();
+            path = mkPath(c);
             if (r > 0) { path.moveTo(x + r, y); path.arcTo(x + w, y, x + w, y + h, r); path.arcTo(x + w, y + h, x, y + h, r); path.arcTo(x, y + h, x, y, r); path.arcTo(x, y, x + w, y, r); path.closePath(); }
             else path.rect(x, y, w, h);
           } else if (tag === 'polygon' || tag === 'polyline') {
             const pts = (a('points') || '').trim().split(/[\s,]+/).map(Number);
-            path = new Path2D(); for (let i = 0; i + 1 < pts.length; i += 2) i ? path.lineTo(pts[i], pts[i + 1]) : path.moveTo(pts[i], pts[i + 1]);
+            path = mkPath(c); for (let i = 0; i + 1 < pts.length; i += 2) i ? path.lineTo(pts[i], pts[i + 1]) : path.moveTo(pts[i], pts[i + 1]);
             if (tag === 'polygon') path.closePath(); else if (st.fill === undefined) st.fill = 'none';
           }
           if (path) {
@@ -3724,7 +4160,7 @@
         return [cs.borderTopLeftRadius, cs.borderTopRightRadius, cs.borderBottomRightRadius, cs.borderBottomLeftRadius].map(v => Math.min(lim, one(v)));
       };
       const rrPath = (x, y, w, h, r) => {
-        const p = new Path2D();
+        const p = mkPath(ctx);
         p.moveTo(x + r[0], y); p.lineTo(x + w - r[1], y); p.arcTo(x + w, y, x + w, y + r[1], r[1]);
         p.lineTo(x + w, y + h - r[2]); p.arcTo(x + w, y + h, x + w - r[2], y + h, r[2]);
         p.lineTo(x + r[3], y + h); p.arcTo(x, y + h, x, y + h - r[3], r[3]);
@@ -3740,7 +4176,7 @@
           }, 0);
         };
         const pts = m[1].split(/,(?![^(]*\))/).map(pr => { const q = pr.trim().match(/calc\([^)]*\)|\S+/g) || ['0', '0']; return [x + ev(q[0], w), y + ev(q[1] || '0', h)]; });
-        const p = new Path2D(); pts.forEach((q, i) => i ? p.lineTo(q[0], q[1]) : p.moveTo(q[0], q[1])); p.closePath(); return p;
+        const p = mkPath(ctx); pts.forEach((q, i) => i ? p.lineTo(q[0], q[1]) : p.moveTo(q[0], q[1])); p.closePath(); return p;
       };
       const gradient = (img, x, y, w, h) => {
         const m = /linear-gradient\((.*)\)/.exec(img || ''); if (!m) return null;
@@ -3851,14 +4287,8 @@
       };
       for (const ch of root.children) walk(ch);
     }
-    function fitCanvas169(src, bg) {
-      const W = 3840, H = 2160, out = document.createElement('canvas'); out.width = W; out.height = H;
-      const c = out.getContext('2d'); c.fillStyle = bg; c.fillRect(0, 0, W, H);
-      const s = Math.min(W * 0.94 / src.width, H * 0.92 / src.height);
-      c.drawImage(src, (W - src.width * s) / 2, (H - src.height * s) / 2, src.width * s, src.height * s);
-      return out;
-    }
-    async function makeExportCanvas(ppt) {
+    // 저장용 화면 준비(배율 1, 선택 표시 숨김) → 그리기 → 원래대로
+    async function withExportView(ppt, maxScale, fn) {
       const theme = getTheme(map.themeId), b = exportBounds(), pad = 50;
       let x0 = b.x0 - pad, y0 = b.y0 - pad, x1 = b.x1 + pad, y1 = b.y1 + pad;
       if (ppt) {
@@ -3868,44 +4298,63 @@
       const W = Math.ceil(x1 - x0), H = Math.ceil(y1 - y0);
       let scale = ppt ? 3840 / W : 2;
       scale = Math.max(0.3, Math.min(scale, 3, Math.sqrt(15e6 / (W * H))));
+      if (maxScale) scale = maxScale;
       const savedView = { ...view }, savedStyle = vpEl.getAttribute('style') || '';
-      const selEls = [...document.querySelectorAll('.is-selected,.is-search-hit')].map(el => [el, el.className]);
-      selEls.forEach(([el]) => el.classList.remove('is-selected', 'is-search-hit'));
+      const selEls = [...document.querySelectorAll('.is-selected,.is-search-hit,.is-lasso-pick')].map(el => [el, el.className]);
+      selEls.forEach(([el]) => el.classList.remove('is-selected', 'is-search-hit', 'is-lasso-pick'));
       document.body.classList.add('is-exporting');
       vpEl.setAttribute('style', savedStyle + `;position:fixed;left:0;top:0;width:${W}px;height:${H}px;`);
       view.scale = 1; view.tx = -x0; view.ty = -y0; applyTransform(); renderBg(theme);
-      const SVG_LAYERS = ['bg-svg', 'world-bounds-svg', 'world-lines-svg', 'world-draw-svg'];
-      const drawLayer = (ctx, id, world) => {
-        const el = document.getElementById(id); if (!el) return;
-        ctx.save();
-        if (world) ctx.setTransform(scale, 0, 0, scale, -x0 * scale, -y0 * scale); else ctx.setTransform(scale, 0, 0, scale, 0, 0);
-        try { drawSvgToCanvas(ctx, el, W, H); } catch (e) {}
-        ctx.restore();
-      };
       if (document.fonts && document.fonts.ready) { try { await document.fonts.ready; } catch (e) {} }
       await new Promise(r => requestAnimationFrame(() => r()));
-      const SKIP = (el) => !!(el.classList && (el.classList.contains('mm-acts') || el.classList.contains('mm-edit-btn') || el.classList.contains('mm-att-x') || el.classList.contains('mm-callout-del') || el.classList.contains('mm-group-actions') || el.classList.contains('mm-group-handle')));
-      const tweaks = [];
-      try {
-        const out = document.createElement('canvas'); out.width = Math.round(W * scale); out.height = Math.round(H * scale);
-        const ctx = out.getContext('2d'); ctx.fillStyle = theme.bg; ctx.fillRect(0, 0, out.width, out.height);
-        drawLayer(ctx, 'bg-svg', false);
-        drawLayer(ctx, 'world-bounds-svg', true);
-        drawLayer(ctx, 'world-lines-svg', true);
-        const vr = vpEl.getBoundingClientRect();
-        const domLayer = (id) => { const el = document.getElementById(id); if (!el) return; ctx.save(); ctx.setTransform(scale, 0, 0, scale, -vr.left * scale, -vr.top * scale); try { paintDom(ctx, el, SKIP); } catch (e) { console.warn(e); } ctx.restore(); };
-        domLayer('world-callouts');
-        domLayer('world-nodes');
-        drawLayer(ctx, 'world-draw-svg', true);
-        domLayer('world-groups');
-        return { canvas: out, cssW: W, cssH: H };
-      } finally {
-        tweaks.forEach(([el, ff, bg]) => { el.style.fontFamily = ff; el.style.background = bg; });
+      try { return await fn({ theme, W, H, x0, y0, scale, vr: vpEl.getBoundingClientRect() }); }
+      finally {
         vpEl.setAttribute('style', savedStyle);
         document.body.classList.remove('is-exporting');
         selEls.forEach(([el, cls]) => { el.className = cls; });
         Object.assign(view, savedView); applyTransform(); renderBg(theme);
       }
+    }
+    const EXPORT_SKIP = (el) => !!(el.classList && ['mm-acts', 'mm-edit-btn', 'mm-att-x', 'mm-callout-del', 'mm-group-actions', 'mm-group-handle', 'mm-resize', 'mm-img-sel', 'mm-crop'].some(c => el.classList.contains(c)));
+    function drawExport(ctx, o) {
+      const { theme, W, H, x0, y0, scale, vr } = o;
+      ctx.save(); ctx.setTransform(scale, 0, 0, scale, 0, 0); ctx.fillStyle = theme.bg; ctx.fillRect(0, 0, W, H); ctx.restore();
+      const svgLayer = (id, world) => {
+        const el = document.getElementById(id); if (!el) return;
+        ctx.save();
+        if (world) ctx.setTransform(scale, 0, 0, scale, -x0 * scale, -y0 * scale); else ctx.setTransform(scale, 0, 0, scale, 0, 0);
+        try { drawSvgToCanvas(ctx, el, W, H); } catch (e) { console.warn(e); }
+        ctx.restore();
+      };
+      const domLayer = (id) => {
+        const el = document.getElementById(id); if (!el) return;
+        ctx.save(); ctx.setTransform(scale, 0, 0, scale, -vr.left * scale, -vr.top * scale);
+        try { paintDom(ctx, el, EXPORT_SKIP); } catch (e) { console.warn(e); }
+        ctx.restore();
+      };
+      svgLayer('bg-svg', false);
+      svgLayer('world-bounds-svg', true);
+      svgLayer('world-lines-svg', true);
+      domLayer('world-callouts');
+      domLayer('world-nodes');
+      svgLayer('world-draw-svg', true);
+      domLayer('world-groups');
+    }
+    async function makeExportCanvas(ppt) {
+      return withExportView(ppt, 0, (o) => {
+        const out = document.createElement('canvas'); out.width = Math.round(o.W * o.scale); out.height = Math.round(o.H * o.scale);
+        drawExport(out.getContext('2d'), o);
+        return { canvas: out, cssW: o.W, cssH: o.H };
+      });
+    }
+    // 화면과 똑같은 모양의 벡터 SVG (확대해도 선명, 다시 불러오기용 데이터 포함)
+    async function makeExportSVG() {
+      return withExportView(false, 1, (o) => {
+        const rec = new SvgRecorder(o.W, o.H);
+        drawExport(rec, o);
+        const mmData = btoa(unescape(encodeURIComponent(JSON.stringify(map))));
+        return rec.toString(`<metadata id="ultimate-mindmap-data">${mmData}</metadata>`);
+      });
     }
     async function refreshExport() {
       const st = document.getElementById('export-status'), img = document.getElementById('export-preview-img');
@@ -4023,20 +4472,9 @@
       if (!lastPngUrl) return;
       saveBlob(new Blob([dataUrlToBytes(lastPngUrl)], { type: 'image/png' }), exportName('png'));
     };
-    document.getElementById('btn-dl-svg').onclick = () => {
-      const theme = getTheme(map.themeId), ps = Object.values(posMap);
-      let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
-      ps.forEach(p => { x0 = Math.min(x0, p.x - p.w/2 - 70); x1 = Math.max(x1, p.x + p.w/2 + 70); y0 = Math.min(y0, p.y - p.h/2 - p.calloutH - 70); y1 = Math.max(y1, p.y + p.h/2 + 70); });
-      let nodesSVG = '';
-      Object.keys(posMap).forEach(id => {
-        const n = map.nodes[id], p = posMap[id];
-        nodesSVG += `<rect x="${p.x-p.w/2}" y="${p.y-p.h/2}" width="${p.w}" height="${p.h}" rx="${p.level===0?22:12}" fill="${p.level===0?(n.color||theme.rBg):theme.nBg}" stroke="${p.level===0?(n.color||theme.rBdr):p.color}" stroke-width="2"/>
-          <text x="${p.x}" y="${p.y+4}" text-anchor="middle" fill="${p.level===0?theme.rTxt:theme.txt}" font-size="${p.fs}" font-weight="700" font-family="Noto Sans KR,sans-serif">${esc(plainText(n.html))}</text>`;
-      });
-      // 다시 불러올 수 있도록 맵 데이터를 SVG 안에 함께 넣어 둠
-      const mmData = btoa(unescape(encodeURIComponent(JSON.stringify(map))));
-      const out = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x0} ${y0} ${x1-x0} ${y1-y0}"><metadata id="ultimate-mindmap-data">${mmData}</metadata><rect x="${x0}" y="${y0}" width="${x1-x0}" height="${y1-y0}" fill="${theme.bg}"/>${document.getElementById('world-bounds-svg').innerHTML}${document.getElementById('world-lines-svg').innerHTML}${nodesSVG}${document.getElementById('world-draw-svg').innerHTML}</svg>`;
-      saveBlob(new Blob([out], { type: 'image/svg+xml' }), exportName('svg'));
+    document.getElementById('btn-dl-svg').onclick = async () => {
+      try { const out = await makeExportSVG(); saveBlob(new Blob([out], { type: 'image/svg+xml' }), exportName('svg')); }
+      catch (e) { console.error(e); toast('SVG를 만들지 못했습니다.', 'err'); }
     };
     document.getElementById('btn-copy-md').onclick = () => {
       const lines = [];
@@ -4096,7 +4534,7 @@
       else if (selectedId && map.nodes[selectedId]) {
         if (e.key === 'Tab') { e.preventDefault(); addChild(selectedId); }
         else if (e.key === 'Enter') { e.preventDefault(); addSibling(selectedId); }
-        else if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); deleteNode(selectedId); }
+        else if ((e.key === 'Delete' || e.key === 'Backspace') && selectedId && !(document.activeElement && (document.activeElement.isContentEditable || /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)))) { e.preventDefault(); deleteNode(selectedId); }
       }
     });
 
@@ -4104,6 +4542,7 @@
 
     loadStore();
     syncUndoBtns(); if (map) setTimeout(() => restoreHist(map.id), 0);
+    if (LS_OK) setTimeout(initThumbStore, 0);
     syncUndoBtns();
     render();
     setTimeout(fitView, 60);
