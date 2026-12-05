@@ -266,12 +266,12 @@
     #node-float-panel.is-multi .single-only { display: none !important; }
     #node-float-panel.is-multi .multi-only { display: inline-flex; }
     .mm-att { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
-    .mm-att-item { position: relative; display: inline-flex; max-width: 100%; }
+    .mm-att-item { position: relative; display: inline-flex; flex: 0 0 auto; max-width: 100%; }
     .mm-att-x { position: absolute; top: -7px; right: -7px; width: 22px; height: 22px; border-radius: 999px; background: #e11d48; color: #fff; border: 2px solid #fff; font: 800 13px/1 sans-serif; display: none; align-items: center; justify-content: center; box-shadow: 0 2px 6px rgba(0,0,0,.3); cursor: pointer; z-index: 3; }
     .mm-node.is-selected .mm-att-x { display: flex; }
     .mm-att-item.img-on .mm-att-x { display: none !important; }
     body.is-multi .mm-att-x, body.is-exporting .mm-att-x { display: none !important; }
-    .mm-att-img { max-width: 100%; max-height: 84px; image-rendering: auto; border-radius: 6px; object-fit: cover; cursor: zoom-in; }
+    .mm-att-img { display: block; flex: 0 0 auto; max-width: 100%; height: auto; border-radius: 6px; object-fit: contain; cursor: zoom-in; }
     .mm-att-chip { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; background: rgba(127,127,127,0.14); border: 1px solid rgba(127,127,127,0.5); color: inherit; cursor: pointer; }
     .mm-edit-btn { position: absolute; transform: translate(-85%, -55%); z-index: 6; font-size: 10px; font-weight: 800; padding: 2px 9px; border-radius: 999px; background: #2563eb; color: #fff; border: 2px solid #fff; cursor: pointer; box-shadow: 0 1px 4px rgba(0,0,0,.3); }
     /* 카드에 붙는 큰 버튼 묶음: 하위 / 형제 / 접기 */
@@ -307,6 +307,7 @@
     .mm-resize svg { width: 11px; height: 11px; }
     body.is-multi .mm-resize, body.is-exporting .mm-resize { display: none !important; }
     .mm-acts { position: absolute; display: flex; gap: 7px; transform-origin: center top; transform: translate(-50%, 5px) scale(var(--actS, 1)); }
+    .mm-acts.at-top { transform-origin: center bottom; transform: translate(-50%, calc(-100% - 5px)) scale(var(--actS, 1)); }
     body.is-multi .mm-acts, body.is-exporting .mm-acts { display: none !important; }
     body.is-exporting #fab-hist { display: none !important; }
     .mm-act { position: relative; width: 23px; height: 23px; min-width: 23px; padding: 0; border-radius: 999px; border: 2px solid #fff; color: #fff;
@@ -1239,7 +1240,7 @@
       const badgeW = node.badge ? 26 : 0;
       const sketchH = (node.sketch && node.sketch.length) ? 86 : 0;
       const att = node.att || [];
-      const imgs = att.filter(a => a.type === 'image').map(a => { const ar = (a.w && a.h) ? a.w / a.h : 4 / 3; return a.dw ? { w: a.dw, h: a.dw / ar } : { w: Math.min(84 * ar, 400), h: 84 }; });
+      const imgs = att.filter(a => a.type === 'image').map(a => { const ar = (a.w && a.h) ? a.w / a.h : 4 / 3; const dw = a.dw || Math.round(Math.min(400, 84 * ar)); return { w: dw, h: dw / ar }; });
       const chipsH = (att.length - imgs.length) * 28;
       let w = Math.max(lvl === 0 ? 156 : 112, Math.ceil(widest + badgeW + (lvl === 0 ? 50 : 34)));
       if (node.cw) {
@@ -1567,6 +1568,21 @@
     }
 
     function buildBranch(pp, cp, theme) {
+      const body = buildBranchBody(pp, cp, theme);
+      const { x1, y1, x2, y2, ori } = branchPts(pp, cp);
+      if (ori === 'tl') return body;
+      const col = cp.color || theme.pal[0], sw = cp.level === 1 ? 3.4 : cp.level === 2 ? 2.3 : 1.7;
+      // 방향: 가로 연결이면 좌우, 세로 연결이면 위아래, 직선·물결은 실제 방향
+      let ux, uy;
+      if (theme.br === 'straight' || theme.br === 'wavy') { const L = Math.hypot(x2 - x1, y2 - y1) || 1; ux = (x2 - x1) / L; uy = (y2 - y1) / L; }
+      else if (ori === 'v') { ux = 0; uy = y2 >= y1 ? 1 : -1; } else { ux = x2 >= x1 ? 1 : -1; uy = 0; }
+      const len = 6 + sw * 1.5, hw = 3.2 + sw * 0.9;
+      const bx = x2 - ux * len, by = y2 - uy * len;
+      const arrow = `<path d="M${x2} ${y2} L${bx - uy * hw} ${by + ux * hw} L${bx + uy * hw} ${by - ux * hw} Z" fill="${col}" stroke="${col}" stroke-width="1" stroke-linejoin="round"/>`;
+      const dot = `<circle cx="${x1}" cy="${y1}" r="${2.4 + sw * 0.55}" fill="${col}" stroke="${theme.dark ? theme.nBg : '#ffffff'}" stroke-width="1.6"/>`;
+      return body + dot + arrow;
+    }
+    function buildBranchBody(pp, cp, theme) {
       const { x1, y1, x2, y2, ori } = branchPts(pp, cp);
       const col = cp.color || theme.pal[0], sw = cp.level === 1 ? 3.4 : cp.level === 2 ? 2.3 : 1.7;
       const mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
@@ -1577,7 +1593,7 @@
         const d = ori === 'v'
           ? `M${x1 - h0} ${y1} C${x1 - h0} ${my},${x2 - h1} ${my},${x2 - h1} ${y2} L${x2 + h1} ${y2} C${x2 + h1} ${my},${x1 + h0} ${my},${x1 + h0} ${y1} Z`
           : `M${x1} ${y1 - h0} C${mx} ${y1 - h0},${mx} ${y2 - h1},${x2} ${y2 - h1} L${x2} ${y2 + h1} C${mx} ${y2 + h1},${mx} ${y1 + h0},${x1} ${y1 + h0} Z`;
-        return `<path d="${d}" fill="${col}" fill-opacity="${theme.dark ? 0.9 : 0.82}" stroke="${col}" stroke-opacity="${theme.dark ? 0.9 : 0.82}" stroke-width="0.6" stroke-linejoin="round"/><circle cx="${x2}" cy="${y2}" r="${Math.max(2.2, w1 * 1.1)}" fill="${theme.dark ? theme.nBg : '#ffffff'}" stroke="${col}" stroke-width="${Math.max(1.4, w1 * 0.8)}"/>`;
+        return `<path d="${d}" fill="${col}" fill-opacity="${theme.dark ? 0.9 : 0.82}" stroke="${col}" stroke-opacity="${theme.dark ? 0.9 : 0.82}" stroke-width="0.6" stroke-linejoin="round"/>`;
       }
       if (theme.br === 'tapered' && ori === 'h' && cp.level === 1) return `<path d="M${x1} ${y1-5} C${mx} ${y1-5},${mx} ${y2-1.4},${x2} ${y2-1.4} L${x2} ${y2+1.4} C${mx} ${y2+1.4},${mx} ${y1+5},${x1} ${y1+5} Z" fill="${col}" opacity="0.88"/>`;
       if (theme.br === 'orthogonal') {
@@ -1808,7 +1824,9 @@
     /* =========================================================================
        8. 메인 렌더러 (엄격한 Z-Order 분리)
        ========================================================================= */
+    let edgeSides = { top: new Set(), bottom: new Set() };
     function renderLines(theme) {
+      edgeSides = { top: new Set(), bottom: new Set() };
       // Layer 2: 영역 묶기
       const bndSvg = document.getElementById('world-bounds-svg');
       let bndH = '';
@@ -1832,7 +1850,15 @@
       let brH = '', relH = '', liveH = '';
       Object.keys(posMap).forEach(id => {
         const pId = map.nodes[id]?.parentId;
-        if (pId && posMap[pId]) brH += buildBranch(posMap[pId], posMap[id], theme);
+        if (pId && posMap[pId]) {
+          brH += buildBranch(posMap[pId], posMap[id], theme);
+          // 어느 카드의 윗면/아랫면에 선이 붙는지 기록 → 아래 버튼이 선을 가리지 않게
+          const bp = branchPts(posMap[pId], posMap[id]);
+          if (bp.ori === 'v') {
+            (bp.y1 > posMap[pId].y ? edgeSides.bottom : edgeSides.top).add(pId);
+            (bp.y2 > posMap[id].y ? edgeSides.bottom : edgeSides.top).add(id);
+          }
+        }
       });
       (map.relationships || []).forEach(r => relH += buildRel(r, theme));
       if (linkingFrom && posMap[linkingFrom] && linkCursor) {
@@ -1945,7 +1971,8 @@
           const box = document.createElement('div'); box.className = 'mm-att';
           n.att.forEach(a => {
             let chip;
-            if (a.type === 'image') { chip = document.createElement('img'); chip.src = a.thumb || a.data; chip.alt = a.name; chip.className = 'mm-att-img'; if (a.dw) { chip.style.width = `${a.dw}px`; chip.style.maxHeight = 'none'; chip.style.height = 'auto'; } }
+            if (a.type === 'image') { chip = document.createElement('img'); chip.src = a.thumb || a.data; chip.alt = a.name; chip.className = 'mm-att-img'; chip.style.width = `${a.dw || imgDefaultW(a)}px`; chip.style.height = 'auto';
+              if (!a.w) chip.onload = () => { if (!a.w && chip.naturalWidth) { a.w = chip.naturalWidth; a.h = chip.naturalHeight; chip.style.width = `${a.dw || imgDefaultW(a)}px`; } }; }
             else { chip = document.createElement('button'); chip.type = 'button'; chip.className = 'mm-att-chip'; chip.textContent = (a.type === 'pdf' ? 'PDF · ' : '링크 · ') + a.name; }
             ['mousedown', 'touchstart'].forEach(ev => chip.addEventListener(ev, (e) => e.stopPropagation(), { passive: true }));
             if (a.type === 'image') {
@@ -2089,7 +2116,7 @@
           if (!st.moved) { if (Math.abs(delta) < 2) return; st.moved = true; pushHist(); }
           const w = Math.round(Math.max(30, Math.min(640, st.w0 + delta)));
           st.nw = w;
-          st.img.style.width = `${w}px`; st.img.style.maxHeight = 'none'; st.img.style.height = 'auto';
+          st.img.style.width = `${w}px`; st.img.style.height = 'auto';
           // 카드도 사진에 맞춰 바로 넓어지게
           const cs = getComputedStyle(st.card), pad = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) + parseFloat(cs.borderLeftWidth) + parseFloat(cs.borderRightWidth);
           const need = Math.ceil(w + pad + 2);
@@ -2222,7 +2249,12 @@
         const id = b.dataset.for; if (only && !only.includes(id)) return;
         if (!geo[id]) { const el = document.querySelector(`.mm-node[data-id="${id}"]`); if (!el) return; geo[id] = { l: el.offsetLeft, t: el.offsetTop, w: el.offsetWidth, h: el.offsetHeight }; }
         const g = geo[id];
-        if (b.classList.contains('mm-acts')) { b.style.left = `${g.l + g.w / 2}px`; b.style.top = `${g.t + g.h}px`; }
+        if (b.classList.contains('mm-acts')) {
+          // 아랫면에 선이 붙어 있고 윗면이 비어 있으면(설명 말풍선도 없으면) 버튼을 카드 위로 옮겨 선·화살표를 가리지 않음
+          const up = edgeSides.bottom.has(id) && !edgeSides.top.has(id) && !(map.nodes[id] && map.nodes[id].callout && map.nodes[id].callout.text);
+          b.classList.toggle('at-top', up);
+          b.style.left = `${g.l + g.w / 2}px`; b.style.top = `${up ? g.t : g.t + g.h}px`;
+        }
         else if (b.classList.contains('mm-resize')) { b.style.left = `${g.l + g.w}px`; b.style.top = `${g.t + g.h}px`; }
         else { b.style.left = `${g.l + g.w}px`; b.style.top = `${g.t}px`; }
       });
@@ -2261,6 +2293,37 @@
       panelOpen = false; multi = false; selIds.clear(); delete floatPanel.dataset.manual;
       hideFloatPanel(); syncSel();
     }
+    // 편집창이 카드(및 아래 버튼)를 가리면 지도를 부드럽게 밀어 카드를 빈 곳으로 옮김
+    let clearAnim = 0;
+    function ensurePanelClear(id) {
+      if (floatPanel.classList.contains('hidden')) return;
+      const el = document.querySelector(`.mm-node[data-id="${id}"]`); if (!el) return;
+      const P = floatPanel.getBoundingClientRect(), R = el.getBoundingClientRect(), M = 12;
+      const card = { l: R.left - M, t: R.top - M, r: R.right + M, b: R.bottom + 40 }; // 아래 동그란 버튼까지
+      const hit = !(P.right <= card.l || P.left >= card.r || P.bottom <= card.t || P.top >= card.b);
+      if (!hit) return;
+      const vw = window.innerWidth, vh = window.visualViewport ? window.visualViewport.height : window.innerHeight, top = 70, bot = vh - 80;
+      const cw = card.r - card.l, ch = card.b - card.t;
+      const cand = [];
+      if (P.left - cw >= 4) cand.push({ dx: (P.left - 4) - card.r, dy: 0 });           // 편집창 왼쪽으로
+      if (vw - P.right - cw >= 4) cand.push({ dx: (P.right + 4) - card.l, dy: 0 });    // 오른쪽으로
+      if (P.top - top - ch >= 0) cand.push({ dx: 0, dy: (P.top - 4) - card.b });       // 위로
+      if (bot - P.bottom - ch >= 0) cand.push({ dx: 0, dy: (P.bottom + 4) - card.t }); // 아래로
+      if (!cand.length) cand.push({ dx: 0, dy: (P.top >= vh - P.bottom ? (P.top - 4) - card.b : (P.bottom + 4) - card.t) });
+      // 화면 안에 들어오면서 가장 적게 움직이는 방향
+      cand.forEach(c => { const nl = card.l + c.dx, nr = card.r + c.dx, nt = card.t + c.dy, nb = card.b + c.dy; c.cost = Math.hypot(c.dx, c.dy) + ((nl < 0 || nr > vw || nt < top - 10 || nb > bot + 10) ? 5000 : 0); });
+      cand.sort((a, b) => a.cost - b.cost);
+      const { dx, dy } = cand[0];
+      floatPanel.dataset.manual = '1'; // 편집창은 그 자리에 두고 카드를 옮김
+      cancelAnimationFrame(clearAnim);
+      const sx = view.tx, sy = view.ty, t0 = performance.now(), D = 220;
+      const step = (now) => {
+        const k = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - k, 3);
+        view.tx = sx + dx * e; view.ty = sy + dy * e; applyTransform();
+        if (k < 1) clearAnim = requestAnimationFrame(step);
+      };
+      clearAnim = requestAnimationFrame(step);
+    }
     function clampPanel() {
       const r = floatPanel.getBoundingClientRect(), vw = window.innerWidth, vh = window.innerHeight;
       floatPanel.style.left = `${Math.max(4, Math.min(vw - Math.min(r.width, vw) - 4, r.left))}px`;
@@ -2285,7 +2348,7 @@
         floatPanel.style.left = `${pd.l + e.clientX - pd.sx}px`; floatPanel.style.top = `${pd.t + e.clientY - pd.sy}px`;
         clampPanel();
       });
-      const end = () => { pd = null; };
+      const end = () => { if (pd && selectedId) setTimeout(() => ensurePanelClear(selectedId), 0); pd = null; };
       floatPanel.addEventListener('pointerup', end); floatPanel.addEventListener('pointercancel', end);
     })();
 
@@ -2299,7 +2362,7 @@
       document.getElementById('fp-size').value = typeof n.fontSize === 'number' ? String(n.fontSize) : 'md';
       renderAttachList();
       floatPanel.classList.remove('hidden');
-      if (floatPanel.dataset.manual) { clampPanel(); return; }
+      if (floatPanel.dataset.manual) { clampPanel(); ensurePanelClear(id); return; }
       floatPanel.style.maxHeight = 'calc(100vh - 150px)';
       const nr = nodeEl.getBoundingClientRect();
       const pw = floatPanel.offsetWidth || 262, ph = Math.min(fpHead.offsetHeight + fpBody.scrollHeight + 28, window.innerHeight - 150);
@@ -2313,6 +2376,7 @@
         } else {
           const h = Math.min(ph, Math.max(130, freeBot - 8)); floatPanel.style.maxHeight = `${h}px`; floatPanel.style.top = `${vh - 76 - h}px`;
         }
+        ensurePanelClear(id);
         return;
       }
       let left = nr.right + gap, top = nr.top;
@@ -2325,6 +2389,7 @@
       }
       top = Math.max(70, Math.min(vh - ph - 76, top));
       floatPanel.style.left = `${left}px`; floatPanel.style.top = `${top}px`;
+      ensurePanelClear(id);
     }
 
     function captureSelection() {
@@ -2443,7 +2508,7 @@
         if (selIds.has(id)) selIds.delete(id); else selIds.add(id);
         selectedId = id;
         if (!selIds.size) { multi = false; panelOpen = false; }
-      } else { selectedId = id; panelOpen = true; }
+      } else { if (selectedId !== id) delete floatPanel.dataset.manual; selectedId = id; panelOpen = true; }
       document.querySelectorAll('.mm-edit-btn').forEach(b => b.remove());
       syncSel();
       if (panelOpen) positionFloatPanel(id); else hideFloatPanel();
@@ -2495,7 +2560,7 @@
     // ===== 이미지: 카드 속 크기 조절 + 자르기 =====
     let cropSt = null, sizeHistPushed = false;
     const attOwner = (a) => Object.keys(map.nodes).find(k => (map.nodes[k].att || []).some(x => x.id === a.id));
-    const imgDefaultW = (a) => Math.round(84 * ((a.w && a.h) ? a.w / a.h : 4 / 3));
+    const imgDefaultW = (a) => Math.round(Math.min(400, 84 * ((a.w && a.h) ? a.w / a.h : 4 / 3)));
     function syncSizeUI(a) {
       const v = a.dw || imgDefaultW(a);
       document.getElementById('lb-size').value = v; document.getElementById('lb-size-v').textContent = v;
