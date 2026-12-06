@@ -346,6 +346,7 @@ img,video{max-width:100%;height:auto}
 .bg-amber-600{background-color:#d97706}
 .bg-black\/85{background-color:rgb(0 0 0 / 0.85)}
 .bg-blue-50\/40{background-color:rgb(239 246 255 / 0.4)}
+.bg-blue-50\/60{background-color:rgb(239 246 255 / 0.6)}
 .bg-blue-500{background-color:#3b82f6}
 .bg-blue-600{background-color:#2563eb}
 .bg-current{background-color:currentColor}
@@ -415,6 +416,7 @@ img,video{max-width:100%;height:auto}
 .grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .grid-cols-8{grid-template-columns:repeat(8,minmax(0,1fr))}
 .h-1\.5{height:0.375rem}
+.h-11{height:2.75rem}
 .h-12{height:3rem}
 .h-2{height:0.5rem}
 .h-24{height:6rem}
@@ -475,7 +477,11 @@ img,video{max-width:100%;height:auto}
 .ml-1{margin-left:0.25rem}
 .ml-3{margin-left:0.75rem}
 .mt-0\.5{margin-top:0.125rem}
+.mt-1{margin-top:0.25rem}
 .mt-2{margin-top:0.5rem}
+.mt-2\.5{margin-top:0.625rem}
+.mt-3{margin-top:0.75rem}
+.mt-4{margin-top:1rem}
 .mx-0\.5{margin-left:0.125rem;margin-right:0.125rem}
 .mx-10{margin-left:2.5rem;margin-right:2.5rem}
 .mx-auto{margin-left:auto;margin-right:auto}
@@ -575,6 +581,7 @@ img,video{max-width:100%;height:auto}
 .text-slate-900{color:#0f172a}
 .text-sm{font-size:0.875rem;line-height:1.25rem}
 .text-white{color:#ffffff}
+.text-xl{font-size:1.25rem;line-height:1.75rem}
 .text-xs{font-size:0.75rem;line-height:1rem}
 .top-0{top:0px}
 .top-3{top:0.75rem}
@@ -641,6 +648,7 @@ img,video{max-width:100%;height:auto}
 .sm\:max-w-lg{max-width:32rem}
 .sm\:max-w-xl{max-width:36rem}
 .sm\:p-4{padding:1rem}
+.sm\:p-6{padding:1.5rem}
 .sm\:px-3{padding-left:0.75rem;padding-right:0.75rem}
 .sm\:rounded-3xl{border-radius:1.5rem}
 .sm\:text-sm{font-size:0.875rem;line-height:1.25rem}
@@ -681,6 +689,11 @@ img,video{max-width:100%;height:auto}
       <button id="btn-realign" class="ui-btn flex items-center gap-1.5 px-2.5 h-[42px] rounded-xl text-[13px] font-bold" title="위치 재정렬">
         <span data-icon="refresh" class="w-5 h-5"></span>
         <span>위치 재정렬</span>
+      </button>
+
+      <button id="btn-untangle" class="ui-btn flex items-center gap-1.5 px-2.5 h-[42px] rounded-xl text-[13px] font-bold" title="꼬인 가지선 풀기">
+        <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6c6 0 9 12 18 12"/><path d="M3 18c4 0 6-3 8-6" stroke-dasharray="2.5 3"/><path d="M3 12h4M17 6h4"/><circle cx="21" cy="18" r="1.2" fill="currentColor"/></svg>
+        <span>선 정리</span>
       </button>
 
       <button id="btn-themes" class="flex-shrink-0 whitespace-nowrap flex items-center gap-1.5 px-3.5 h-[42px] rounded-xl text-white text-[13px] font-bold shadow-sm transition active:scale-95" style="background:var(--ui-accent)">
@@ -997,6 +1010,7 @@ img,video{max-width:100%;height:auto}
         </div>
         <div class="flex flex-wrap gap-2">
           <button id="btn-new-map" class="flex-1 py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold">+ 새 마인드맵</button>
+          <button id="btn-open-sample" class="py-2.5 px-3 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-xs font-bold">예시 맵 보기</button>
           <button id="btn-export-json" class="py-2.5 px-3 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-xs font-bold">작업 파일 저장</button>
           <label class="py-2.5 px-3 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-xs font-bold cursor-pointer">
             작업 파일 불러오기<input id="imp-json" type="file" accept=".json,.svg,application/json,image/svg+xml" class="hidden" />
@@ -1047,6 +1061,28 @@ img,video{max-width:100%;height:auto}
   </div>
 
   <!-- ==================== 모달 7: 그림 예시 사용법 ==================== -->
+  <div id="modal-start" class="hidden fixed inset-0 z-[60] bg-slate-900/55 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white text-slate-900 w-full max-w-md rounded-3xl shadow-2xl p-5 sm:p-6">
+      <div class="text-center">
+        <div class="mx-auto w-12 h-12 rounded-2xl bg-blue-600 text-white flex items-center justify-center text-xl font-extrabold shadow-lg">궁</div>
+        <h2 class="mt-3 text-lg font-extrabold">무엇부터 시작할까요?</h2>
+        <p class="mt-1 text-xs text-slate-500">빈 맵으로 바로 쓰거나, 예시로 기능을 먼저 둘러볼 수 있어요.</p>
+      </div>
+      <div class="mt-4 rounded-2xl border-2 border-blue-500 bg-blue-50/60 p-4">
+        <div class="text-sm font-extrabold">빈 맵으로 바로 시작</div>
+        <p class="mt-0.5 text-[11.5px] text-slate-600">중심 주제만 있는 깨끗한 맵을 만듭니다.</p>
+        <div class="mt-2.5 flex gap-2">
+          <input id="start-title" type="text" maxlength="60" placeholder="중심 주제를 입력하세요" class="flex-1 min-w-0 h-11 px-3 rounded-xl border border-slate-300 bg-white font-semibold" style="font-size:16px" outline-none focus:border-blue-500" />
+          <button id="start-blank" class="flex-shrink-0 h-11 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold">시작</button>
+        </div>
+      </div>
+      <button id="start-sample" class="mt-3 w-full text-left rounded-2xl border border-slate-200 hover:bg-slate-50 p-4" style="white-space:normal">
+        <div class="text-sm font-extrabold">예시 맵 둘러보기</div>
+        <p class="mt-0.5 text-[11.5px] text-slate-600 leading-relaxed">말풍선·영역·관계선·첨부 등 기능이 미리 들어 있는 예시입니다. 나중에도 <b>보관함</b>이나 <b>도움말</b>에서 언제든 다시 열 수 있어요.</p>
+      </button>
+    </div>
+  </div>
+
   <div id="modal-help" class="hidden fixed inset-0 z-50 bg-slate-900/55 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white text-slate-900 w-full max-w-3xl max-h-[88vh] rounded-3xl shadow-2xl flex flex-col overflow-hidden">
       <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100">
@@ -1054,7 +1090,10 @@ img,video{max-width:100%;height:auto}
           <h2 class="text-lg font-extrabold">그림으로 보는 사용법</h2>
           <p class="text-xs text-slate-500 mt-0.5">자주 쓰는 기능 10가지를 한눈에 확인하세요.</p>
         </div>
-        <button data-close="modal-help" class="flex-shrink-0 ml-3 px-3.5 py-1.5 rounded-xl bg-slate-100 text-xs font-bold">닫기</button>
+        <div class="flex items-center gap-2 flex-shrink-0 ml-3">
+          <button id="btn-help-sample" class="px-3.5 py-1.5 rounded-xl bg-blue-600 text-white text-xs font-bold">예시 맵 열기</button>
+          <button data-close="modal-help" class="px-3.5 py-1.5 rounded-xl bg-slate-100 text-xs font-bold">닫기</button>
+        </div>
       </div>
       <div class="flex-1 overflow-y-auto thin-scroll p-4 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
         <div class="rounded-2xl border border-slate-200 p-3.5 bg-slate-50/70 space-y-2">
@@ -1590,7 +1629,7 @@ img,video{max-width:100%;height:auto}
     function createSampleMap(title = '궁극의 마인드맵') {
       const r = 'n_root', a = 'n_a', a1 = 'n_a1', a2 = 'n_a2', b = 'n_b', b1 = 'n_b1', c = 'n_c', c1 = 'n_c1', d = 'n_d', d1 = 'n_d1';
       return {
-        id: uid('map'), title, themeId: 'studio', layout: 'mindmap', placement: 'hybrid', updatedAt: Date.now(), rootId: r,
+        id: uid('map'), title, themeId: 'studio', layout: 'mindmap', placement: 'hybrid', updatedAt: Date.now(), rootId: r, isSample: true,
         nodes: {
           [r]:  { id:r, parentId:null, html:'궁극의 마인드맵', children:[a,b,c,d], side:null, collapsed:false, badge:'bulb', fontSize:'lg', bold:true, color:null, callout:null, boundary:null, sketch:null, customPos:false, x:0, y:0 },
           [a]:  { id:a, parentId:r, html:'학습 내용 정리', children:[a1,a2], side:'right', collapsed:false, badge:'book', fontSize:'md', bold:true, color:null, callout:null, boundary:null, sketch:null, customPos:false, x:0, y:0 },
@@ -1610,14 +1649,11 @@ img,video{max-width:100%;height:auto}
     }
 
     function createBlankMap(title = '새 마인드맵') {
-      const r = 'n_root', c1 = uid('n'), c2 = uid('n'), c3 = uid('n');
+      const r = 'n_root';
       return {
         id: uid('map'), title, themeId: map ? map.themeId : 'studio', layout: 'mindmap', placement: 'hybrid', updatedAt: Date.now(), rootId: r,
         nodes: {
-          [r]:  { id:r, parentId:null, html:esc(title), children:[c1,c2,c3], side:null, collapsed:false, badge:'bulb', fontSize:'lg', bold:true, color:null, callout:null, boundary:null, sketch:null, customPos:false, x:0, y:0 },
-          [c1]: { id:c1, parentId:r, html:'첫 번째 생각', children:[], side:'right', collapsed:false, badge:'', fontSize:'md', bold:false, color:null, callout:null, boundary:null, sketch:null, customPos:false, x:0, y:0 },
-          [c2]: { id:c2, parentId:r, html:'두 번째 생각', children:[], side:'right', collapsed:false, badge:'', fontSize:'md', bold:false, color:null, callout:null, boundary:null, sketch:null, customPos:false, x:0, y:0 },
-          [c3]: { id:c3, parentId:r, html:'세 번째 생각', children:[], side:'left', collapsed:false, badge:'', fontSize:'md', bold:false, color:null, callout:null, boundary:null, sketch:null, customPos:false, x:0, y:0 }
+          [r]:  { id:r, parentId:null, html:esc(title), children:[], side:null, collapsed:false, badge:'bulb', fontSize:'lg', bold:true, color:null, callout:null, boundary:null, sketch:null, customPos:false, x:0, y:0 }
         },
         relationships: [], strokes: [], groups: []
       };
@@ -1708,6 +1744,7 @@ img,video{max-width:100%;height:auto}
           map.strokes = map.strokes || []; map.groups = map.groups || []; map.placement = map.placement || 'hybrid';
           if (d.stickers) { try { stickers = JSON.parse(d.stickers) || stickers; } catch (err) {} }
           render(); setTimeout(fitView, 30); toast('웹앱에 보관된 맵을 불러왔습니다.');
+          if (!(map.isSample && !map.sampleTouched)) closeModal('modal-start');
         }
       } catch (err) {}
     });
@@ -1798,6 +1835,7 @@ img,video{max-width:100%;height:auto}
       if (newMap && !h) setTimeout(() => restoreHist(newMap.id), 0);
     }
     function pushHist() {
+      if (map && map.isSample && !map.sampleTouched) map.sampleTouched = true;
       undoStack.push(snap(map));
       redoStack = []; trimHist(); syncUndoBtns(); persistHist();
     }
@@ -2211,14 +2249,187 @@ img,video{max-width:100%;height:auto}
       return { x1: pp.x, y1: d ? pp.y + pp.h / 2 : pp.y - pp.h / 2, x2: cp.x, y2: d ? cp.y - cp.h / 2 : cp.y + cp.h / 2, ori: 'v' };
     }
 
+    /* ===== 선 꼬임 방지 ①: 다른 카드를 가로지르는 가지선은 곡선을 휘어 카드 바깥으로 돌아가게 ===== */
+    let lineObstacles = null;
+    const r1 = (n) => Math.round(n * 10) / 10;
+    function curveSegs(x1, y1, x2, y2, ori, wp) {
+      const H = ori !== 'v';
+      if (!wp) { const mx = (x1 + x2) / 2, my = (y1 + y2) / 2; return H ? [[x1, y1, mx, y1, mx, y2, x2, y2]] : [[x1, y1, x1, my, x2, my, x2, y2]]; }
+      const [wx, wy] = wp;
+      if (H) { const a = (x1 + wx) / 2, b = (wx + x2) / 2; return [[x1, y1, a, y1, a, wy, wx, wy], [wx, wy, b, wy, b, y2, x2, y2]]; }
+      const a = (y1 + wy) / 2, b = (wy + y2) / 2; return [[x1, y1, x1, a, wx, a, wx, wy], [wx, wy, wx, b, x2, b, x2, y2]];
+    }
+    function offSegs(segs, H, o0, o1) {
+      const om = (o0 + o1) / 2, os = segs.length === 1 ? [[o0, o0, o1, o1]] : [[o0, o0, om, om], [om, om, o1, o1]];
+      return segs.map((s, i) => { const r = s.slice(); for (let k = 0; k < 4; k++) { if (H) r[k * 2 + 1] += os[i][k]; else r[k * 2] += os[i][k]; } return r; });
+    }
+    const segD = (segs, move = true) => (move ? `M${r1(segs[0][0])} ${r1(segs[0][1])}` : '') + segs.map(s => ` C${r1(s[2])} ${r1(s[3])},${r1(s[4])} ${r1(s[5])},${r1(s[6])} ${r1(s[7])}`).join('');
+    const revSegs = (segs) => segs.slice().reverse().map(s => [s[6], s[7], s[4], s[5], s[2], s[3], s[0], s[1]]);
+    function segSamples(segs, n = 16) {
+      const out = [];
+      segs.forEach((s, si) => { for (let i = si ? 1 : 0; i <= n; i++) { const t = i / n, u = 1 - t, a = u * u * u, b = 3 * u * u * t, c = 3 * u * t * t, d = t * t * t; out.push([a * s[0] + b * s[2] + c * s[4] + d * s[6], a * s[1] + b * s[3] + c * s[5] + d * s[7]]); } });
+      return out;
+    }
+    function segHits(segs, rects) {
+      const pts = segSamples(segs); let hits = 0;
+      for (const r of rects) { for (const [x, y] of pts) { if (x > r.x0 && x < r.x1 && y > r.y0 && y < r.y1) { hits++; break; } } }
+      return hits;
+    }
+    function buildObstacles() {
+      const ids = Object.keys(posMap);
+      if (ids.length > 700) return null;
+      const out = [];
+      ids.forEach(id => {
+        const p = posMap[id], m = 6;
+        out.push({ p, x0: p.x - p.w / 2 - m, x1: p.x + p.w / 2 + m, y0: p.y - p.h / 2 - m, y1: p.y + p.h / 2 + m });
+        const co = calloutPosMap[id];
+        if (co) out.push({ p, x0: co.x - 4, x1: co.x + co.w + 4, y0: co.y - 4, y1: co.y + co.h + 4 });
+      });
+      return out;
+    }
+    let lineEdges = null, routeBudgetEnd = 0;
+    function buildEdges() {
+      const out = [];
+      Object.keys(posMap).forEach(id => {
+        const pid = map.nodes[id]?.parentId; if (!pid || !posMap[pid]) return;
+        const pp = posMap[pid], cp = posMap[id], q = branchPts(pp, cp);
+        const pts = (q.ori === 'h' || q.ori === 'v') ? segSamples(curveSegs(q.x1, q.y1, q.x2, q.y2, q.ori), 10) : [[q.x1, q.y1], [q.x2, q.y2]];
+        let bx0 = Infinity, bx1 = -Infinity, by0 = Infinity, by1 = -Infinity;
+        pts.forEach(([x, y]) => { bx0 = Math.min(bx0, x); bx1 = Math.max(bx1, x); by0 = Math.min(by0, y); by1 = Math.max(by1, y); });
+        out.push({ id, pid, pp, cp, pts, bx0, bx1, by0, by1 });
+      });
+      return out;
+    }
+    function polyCross(A, B) {
+      for (let s = 0; s < A.length - 1; s++) for (let t = 0; t < B.length - 1; t++) if (segXA(A[s], A[s + 1], B[t], B[t + 1])) return true;
+      return false;
+    }
+    function routeFor(pp, cp, x1, y1, x2, y2, ori) {
+      if (!lineObstacles || (ori !== 'h' && ori !== 'v') || performance.now() > routeBudgetEnd) return null;
+      const bx0 = Math.min(x1, x2) - 360, bx1 = Math.max(x1, x2) + 360, by0 = Math.min(y1, y2) - 360, by1 = Math.max(y1, y2) + 360;
+      const rects = lineObstacles.filter(r => r.p !== pp && r.p !== cp && r.x1 > bx0 && r.x0 < bx1 && r.y1 > by0 && r.y0 < by1);
+      if (!rects.length) return null;
+      const base = curveSegs(x1, y1, x2, y2, ori);
+      const h0 = segHits(base, rects); if (!h0) return null;
+      const others = (lineEdges || []).filter(e => e.pp !== pp && e.cp !== pp && e.pp !== cp && e.cp !== cp && e.bx1 > bx0 && e.bx0 < bx1 && e.by1 > by0 && e.by0 < by1);
+      const crosses = (segs) => {
+        const pts = segSamples(segs, 12); let qx0 = Infinity, qx1 = -Infinity, qy0 = Infinity, qy1 = -Infinity;
+        pts.forEach(([x, y]) => { qx0 = Math.min(qx0, x); qx1 = Math.max(qx1, x); qy0 = Math.min(qy0, y); qy1 = Math.max(qy1, y); });
+        let c = 0; others.forEach(e => { if (e.bx1 < qx0 || e.bx0 > qx1 || e.by1 < qy0 || e.by0 > qy1) return; if (polyCross(pts, e.pts)) c++; }); return c;
+      };
+      const H = ori !== 'v';
+      let best = null, bs = h0 * 100 + crosses(base) * 10;
+      for (const k of [40, -40, 70, -70, 105, -105, 145, -145, 195, -195, 260, -260, 340, -340]) {
+        for (const t of [0.5, 0.35, 0.65]) {
+          const wp = H ? [x1 + (x2 - x1) * t, (y1 + y2) / 2 + k] : [(x1 + x2) / 2 + k, y1 + (y2 - y1) * t];
+          const sg = curveSegs(x1, y1, x2, y2, ori, wp), h = segHits(sg, rects);
+          if (h * 100 >= bs) continue;
+          const sc = h * 100 + crosses(sg) * 10 + Math.abs(k) / 100;
+          if (sc < bs) { bs = sc; best = wp; }
+        }
+        if ((best && bs < 4) || performance.now() > routeBudgetEnd) break;
+      }
+      return best;
+    }
+
+    /* ===== 선 꼬임 방지 ②: 끌어 옮긴 뒤 형제 순서를 실제 위치에 맞게 다시 정렬 (X자 엇갈림 방지) ===== */
+    function syncSiblingOrder(movedIds) {
+      const mode = map.layout || 'mindmap';
+      const vertical = mode === 'org-chart' || mode === 'up-tree';
+      if (!['mindmap', 'right-tree', 'left-tree', 'org-chart', 'up-tree'].includes(mode)) return;
+      const parents = new Set();
+      movedIds.forEach(id => { const n = map.nodes[id]; if (n && n.parentId && map.nodes[n.parentId]) parents.add(n.parentId); });
+      parents.forEach(pid => {
+        const par = map.nodes[pid], pp = posMap[pid]; if (!par || !pp) return;
+        if (mode === 'mindmap' && pid === map.rootId) {
+          movedIds.forEach(id => { const n = map.nodes[id], p = posMap[id]; if (n && n.parentId === pid && p) n.side = p.x >= pp.x ? 'right' : 'left'; });
+        }
+        const key = (c) => { const p = posMap[c]; return p ? (vertical ? p.x : p.y) : 0; };
+        const kids = (par.children || []).slice();
+        const sorted = kids.slice().sort((a, b) => key(a) - key(b));
+        if (sorted.some((c, i) => c !== kids[i])) par.children = sorted;
+      });
+    }
+
+    /* ===== 선 꼬임 방지 ③: '선 정리' — 꼬인 곳을 찾아 카드를 최소한만 움직여 풀기 ===== */
+    function edgePolys() {
+      lineObstacles = buildObstacles(); lineEdges = lineObstacles ? buildEdges() : null; routeBudgetEnd = performance.now() + 60;
+      const out = [];
+      (lineEdges || buildEdges()).forEach(e => {
+        const q = branchPts(e.pp, e.cp), wp = routeFor(e.pp, e.cp, q.x1, q.y1, q.x2, q.y2, q.ori);
+        if (!wp) { out.push(e); return; }
+        const pts = segSamples(curveSegs(q.x1, q.y1, q.x2, q.y2, q.ori, wp), 10);
+        let bx0 = Infinity, bx1 = -Infinity, by0 = Infinity, by1 = -Infinity;
+        pts.forEach(([x, y]) => { bx0 = Math.min(bx0, x); bx1 = Math.max(bx1, x); by0 = Math.min(by0, y); by1 = Math.max(by1, y); });
+        out.push({ ...e, pts, bx0, bx1, by0, by1 });
+      });
+      return out;
+    }
+    function segXA(a, b, c, d) {
+      const o = (p, q, r) => (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]);
+      const o1 = o(a, b, c), o2 = o(a, b, d), o3 = o(c, d, a), o4 = o(c, d, b);
+      return o1 * o2 < 0 && o3 * o4 < 0;
+    }
+    function findCrossings() {
+      const E = edgePolys(), res = [];
+      for (let i = 0; i < E.length; i++) for (let j = i + 1; j < E.length; j++) {
+        const a = E[i], b = E[j];
+        if (a.bx1 < b.bx0 || b.bx1 < a.bx0 || a.by1 < b.by0 || b.by1 < a.by0) continue;
+        if (a.id === b.pid || b.id === a.pid) continue;
+        if (polyCross(a.pts, b.pts)) res.push([a, b]);
+      }
+      return res;
+    }
+    function untangleLines() {
+      const ids = Object.keys(map.nodes);
+      const snap = () => ids.map(k => { const n = map.nodes[k]; return [n.x, n.y, n.customPos, n.side, (n.children || []).slice()]; });
+      const restore = (s) => ids.forEach((k, i) => { const n = map.nodes[k]; [n.x, n.y, n.customPos, n.side] = s[i]; n.children = s[i][4].slice(); });
+      const subtree = (id) => { const out = []; const w = (k) => { out.push(k); (map.nodes[k].children || []).forEach(w); }; w(id); return out; };
+      const vertical = ['org-chart', 'up-tree'].includes(map.layout);
+      const moveSub = (id, dx, dy) => subtree(id).forEach(k => { const p = posMap[k], n = map.nodes[k]; if (!p) return; n.x = p.x + dx; n.y = p.y + dy; n.customPos = true; });
+      const autoSub = (id) => subtree(id).forEach(k => { const n = map.nodes[k]; n.customPos = false; n.x = 0; n.y = 0; });
+      computeLayout();
+      const start = findCrossings().length;
+      if (!start) return { before: 0, after: 0 };
+      const t0 = performance.now();
+      let cur = start, guard = 0;
+      while (cur > 0 && guard++ < 60 && performance.now() - t0 < 2500) {
+        const crosses = findCrossings(); if (!crosses.length) break;
+        let improved = false;
+        for (const [a, b] of crosses.slice(0, 6)) {
+          const base = snap(), cands = [];
+          const pa = posMap[a.id], pb = posMap[b.id];
+          if (a.pid === b.pid && pa && pb) cands.push(() => { const ddx = vertical ? pb.x - pa.x : 0, ddy = vertical ? 0 : pb.y - pa.y; moveSub(a.id, ddx, ddy); moveSub(b.id, -ddx, -ddy); });
+          [a, b].forEach(e => {
+            if (map.nodes[e.id].customPos) cands.push(() => autoSub(e.id));
+            [70, -70, 140, -140, 220, -220, 320, -320].forEach(k => cands.push(() => moveSub(e.id, vertical ? k : 0, vertical ? 0 : k)));
+          });
+          let best = null, bestScore = cur * 1e6;
+          cands.forEach((fn, ci) => {
+            if (performance.now() - t0 > 3000) return;
+            restore(base); computeLayout(); fn(); computeLayout();
+            const c = findCrossings().length; if (c >= cur) return;
+            let mv = 0; ids.forEach((k, i) => { const n = map.nodes[k]; mv += Math.hypot((n.x || 0) - (base[i][0] || 0), (n.y || 0) - (base[i][1] || 0)); });
+            const score = c * 1e6 + mv;
+            if (score < bestScore) { bestScore = score; best = ci; }
+          });
+          restore(base); computeLayout();
+          if (best != null) { cands[best](); computeLayout(); syncSiblingOrder([a.id, b.id]); cur = findCrossings().length; improved = true; break; }
+        }
+        if (!improved) break;
+      }
+      return { before: start, after: cur };
+    }
+
     function buildBranch(pp, cp, theme) {
-      const body = buildBranchBody(pp, cp, theme);
       const { x1, y1, x2, y2, ori } = branchPts(pp, cp);
+      const wp = (theme.br === 'orthogonal' || theme.br === 'circuit') ? null : routeFor(pp, cp, x1, y1, x2, y2, ori);
+      const body = buildBranchBody(pp, cp, theme, wp);
       if (ori === 'tl') return body;
       const col = cp.color || theme.pal[0], sw = cp.level === 1 ? 3.4 : cp.level === 2 ? 2.3 : 1.7;
       // 방향: 가로 연결이면 좌우, 세로 연결이면 위아래, 직선·물결은 실제 방향
       let ux, uy;
-      if (theme.br === 'straight' || theme.br === 'wavy') { const L = Math.hypot(x2 - x1, y2 - y1) || 1; ux = (x2 - x1) / L; uy = (y2 - y1) / L; }
+      if (!wp && (theme.br === 'straight' || theme.br === 'wavy')) { const L = Math.hypot(x2 - x1, y2 - y1) || 1; ux = (x2 - x1) / L; uy = (y2 - y1) / L; }
       else if (ori === 'v') { ux = 0; uy = y2 >= y1 ? 1 : -1; } else { ux = x2 >= x1 ? 1 : -1; uy = 0; }
       const len = 6 + sw * 1.5, hw = 3.2 + sw * 0.9;
       const bx = x2 - ux * len, by = y2 - uy * len;
@@ -2226,10 +2437,22 @@ img,video{max-width:100%;height:auto}
       const dot = `<circle cx="${x1}" cy="${y1}" r="${2.4 + sw * 0.55}" fill="${col}" stroke="${theme.dark ? theme.nBg : '#ffffff'}" stroke-width="1.6"/>`;
       return haloOf(body, theme) + body + dot + arrow;
     }
-    function buildBranchBody(pp, cp, theme) {
+    function buildBranchBody(pp, cp, theme, wp) {
       const { x1, y1, x2, y2, ori } = branchPts(pp, cp);
       const col = cp.color || theme.pal[0], sw = cp.level === 1 ? 3.4 : cp.level === 2 ? 2.3 : 1.7;
       const mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
+      if (wp && (ori === 'h' || ori === 'v')) {
+        const segs = curveSegs(x1, y1, x2, y2, ori, wp), H = ori !== 'v';
+        if (theme.br === 'tapered' || theme.br === 'bezier') {
+          const w0 = cp.level === 1 ? 8 : cp.level === 2 ? 4.4 : 2.8, w1 = cp.level === 1 ? 2.6 : cp.level === 2 ? 1.8 : 1.3;
+          const top = offSegs(segs, H, -w0 / 2, -w1 / 2), bot = revSegs(offSegs(segs, H, w0 / 2, w1 / 2));
+          const d = segD(top) + ` L${r1(bot[0][0])} ${r1(bot[0][1])}` + segD(bot, false) + ' Z';
+          return `<path d="${d}" fill="${col}" fill-opacity="${theme.dark ? 0.9 : 0.82}" stroke="${col}" stroke-opacity="${theme.dark ? 0.9 : 0.82}" stroke-width="0.6" stroke-linejoin="round"/>`;
+        }
+        const d = segD(segs);
+        if (theme.br === 'double') return `<path d="${d}" fill="none" stroke="${col}" stroke-width="${sw+2.2}"/><path d="${d}" fill="none" stroke="${theme.bg}" stroke-width="${Math.max(1.2,sw-1)}"/>`;
+        return `<path d="${d}" fill="none" stroke="${col}" stroke-width="${sw}" ${theme.br === 'dashed' ? 'stroke-dasharray="7 5"' : ''} stroke-linecap="round"/>`;
+      }
       if (ori === 'tl') return `<path d="M${x1} 0 L${x2} 0 L${x2} ${y2}" fill="none" stroke="${col}" stroke-width="${sw}" stroke-linecap="round"/><circle cx="${x2}" cy="0" r="5" fill="${col}" stroke="${theme.bg}" stroke-width="2"/>`;
       if ((theme.br === 'tapered' || theme.br === 'bezier') && (ori === 'h' || ori === 'v')) {
         const w0 = cp.level === 1 ? 8 : cp.level === 2 ? 4.4 : 2.8, w1 = cp.level === 1 ? 2.6 : cp.level === 2 ? 1.8 : 1.3;
@@ -2471,6 +2694,7 @@ img,video{max-width:100%;height:auto}
     let edgeSides = { top: new Set(), bottom: new Set() };
     function renderLines(theme) {
       edgeSides = { top: new Set(), bottom: new Set() };
+      lineObstacles = buildObstacles(); lineEdges = lineObstacles ? buildEdges() : null; routeBudgetEnd = performance.now() + (drag ? 12 : 40);
       // Layer 2: 영역 묶기
       const bndSvg = document.getElementById('world-bounds-svg');
       let bndH = '';
@@ -3627,7 +3851,7 @@ img,video{max-width:100%;height:auto}
       if (dragFrame) { cancelAnimationFrame(dragFrame); dragFrame = 0; }
       document.querySelectorAll('.mm-node.is-drop-target,.mm-node.is-dragging').forEach(el => el.classList.remove('is-drop-target', 'is-dragging'));
       if (!d.moved) { tapNode(d.id); if (d.onText && !multi) startTextEdit(d.id, d.sx, d.sy); return; }
-      if (d.free) { pinnedSet = new Set(d.items.map(it => it.id)); render(); pinnedSet = null; saveStore(); }
+      if (d.free) { syncSiblingOrder(d.items.map(it => it.id)); pinnedSet = new Set(d.items.map(it => it.id)); render(); pinnedSet = null; saveStore(); }
       else if (d.drop) reparent(d.id, d.drop);
       else render();
     }
@@ -4681,6 +4905,14 @@ img,video{max-width:100%;height:auto}
       document.getElementById('export-preview-img').removeAttribute('src');
       setTimeout(refreshExport, 30);
     };
+    document.getElementById('btn-untangle').onclick = () => {
+      pushHist();
+      const r = untangleLines();
+      saveStore(); render();
+      if (!r.before) toast('꼬인 가지선이 없습니다. 깔끔해요!');
+      else if (r.after < r.before) toastUndo(r.after ? `꼬인 곳 ${r.before}곳 중 ${r.before - r.after}곳을 풀었습니다.` : `꼬인 곳 ${r.before}곳을 모두 풀었습니다.`);
+      else toast(`꼬인 곳 ${r.before}곳을 자동으로 풀지 못했습니다. 카드를 직접 옮겨 주세요.`);
+    };
     document.getElementById('btn-realign').onclick = () => {
       pushHist(); Object.values(map.nodes).forEach(n => { n.customPos = false; n.x = 0; n.y = 0; });
       saveStore(); render(); fitView(); toast('모든 카드를 깔끔하게 재정렬했습니다.');
@@ -4741,6 +4973,37 @@ img,video{max-width:100%;height:auto}
       const ta = document.createElement('textarea'); ta.value = lines.join('\n'); document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
       toast('마크다운 텍스트가 복사되었습니다.');
     };
+
+    // 처음 열 때: 빈 맵으로 시작 / 예시 둘러보기
+    const isFreshSample = (m) => !!(m && m.isSample && !m.sampleTouched);
+    function startBlank(title) {
+      const t = (title || '').trim() || '새 마인드맵';
+      const old = isFreshSample(map) ? map.id : null;
+      const st = getUsageStats();
+      if (!old && st.count >= st.maxMaps) { toast(`최대 ${st.maxMaps}개까지 만들 수 있습니다. 보관함에서 정리해 주세요.`, 'warn'); return false; }
+      const nm = createBlankMap(t);
+      if (old) delete store.maps[old];
+      switchHistory(nm); store.maps[nm.id] = nm; store.activeId = nm.id; map = nm; selectedId = null;
+      saveStore(); render(); fitView();
+      return true;
+    }
+    function openSample() {
+      const ex = Object.values(store.maps).find(isFreshSample);
+      if (ex) { switchHistory(ex); store.activeId = ex.id; map = ex; }
+      else {
+        const st = getUsageStats();
+        if (st.count >= st.maxMaps) { toast(`최대 ${st.maxMaps}개까지 만들 수 있습니다. 보관함에서 정리해 주세요.`, 'warn'); return; }
+        const sm = createSampleMap('예시: 궁극의 마인드맵'); switchHistory(sm); store.maps[sm.id] = sm; store.activeId = sm.id; map = sm;
+      }
+      selectedId = null; saveStore(); render(); fitView();
+      closeModal('modal-maps'); closeModal('modal-help'); closeModal('modal-start');
+      toast('예시 맵입니다. 마음껏 눌러 보세요. 새 맵은 보관함의 + 새 마인드맵으로 만들 수 있어요.');
+    }
+    document.getElementById('start-blank').onclick = () => { if (startBlank(document.getElementById('start-title').value)) { closeModal('modal-start'); toast('새 맵을 만들었습니다. 중심 주제 아래 파란 → 버튼으로 가지를 뻗어 보세요.'); } };
+    document.getElementById('start-title').onkeydown = (e) => { if (e.key === 'Enter' && !e.isComposing) document.getElementById('start-blank').click(); };
+    document.getElementById('start-sample').onclick = openSample;
+    document.getElementById('btn-open-sample').onclick = openSample;
+    document.getElementById('btn-help-sample').onclick = openSample;
 
     document.getElementById('btn-new-map').onclick = async () => {
       const st = getUsageStats();
@@ -4804,6 +5067,7 @@ img,video{max-width:100%;height:auto}
     syncUndoBtns();
     render();
     setTimeout(fitView, 60);
+    if (isFreshSample(map) && Object.keys(store.maps).length === 1) openModal('modal-start');
     // 두 손가락 확대가 앱 대신 브라우저 화면 자체를 확대해 상단 메뉴가 밀려나던 문제 방지
     ['gesturestart', 'gesturechange', 'gestureend'].forEach(ev => document.addEventListener(ev, (e) => e.preventDefault(), { passive: false }));
     document.addEventListener('touchmove', (e) => { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
